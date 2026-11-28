@@ -38,17 +38,22 @@ test('navigation exposes the feature, custom-mod and community routes',()=>{
  assert.equal(new Set(iconHashes).size, iconHashes.length, 'Each sidebar entry has distinct artwork');
  dom.window.close();
 });
-test('the Update Log lists dated releases and preserves the 1.0.1 patch notes', () => {
- const updateLog = new JSDOM(route('releases'));
- const patch = new JSDOM(route('releases/1-0-1'));
+test('the dated Update Log and 1.0.1 patch notes link to each other', () => {
+ const logUrl = 'https://mikaaah.github.io/TownsAndKingdoms/releases/';
+ const updateLog = new JSDOM(route('releases'), { url: logUrl });
+ const patch = new JSDOM(route('releases/1-0-1'), { url: `${logUrl}1-0-1/` });
  const doc = updateLog.window.document;
  assert.equal(doc.querySelector('main h1').textContent, 'Update Log');
  const dates = [...doc.querySelectorAll('main article time')].map(time => time.dateTime);
  assert.deepEqual(dates, dates.toSorted().reverse());
  assert.equal(doc.querySelector('#v1-0-1 time').dateTime, '2026-11-28');
  assert.equal(doc.querySelector('#v1-0-0 time').dateTime, '2026-11-27');
- assert.ok(doc.querySelector('#v1-0-1 a[href="/TownsAndKingdoms/releases/1-0-1/"]'));
+ assert.ok([...doc.querySelectorAll('#v1-0-1 a')].some(link => link.href === patch.window.location.href));
  assert.ok(doc.querySelector('#v1-0-0 a[href="https://www.curseforge.com/minecraft/modpacks/towns-kingdoms/files/9851328"]'));
+ const backLink = patch.window.document.querySelector('main a.release-back');
+ assert.equal(backLink.textContent.trim(), 'Back to Update Log');
+ assert.equal(backLink.href, logUrl);
+ assert.ok(backLink.compareDocumentPosition(patch.window.document.querySelector('h1')) & patch.window.Node.DOCUMENT_POSITION_FOLLOWING);
  assert.ok(patch.window.document.getElementById('teleport-cooldowns'));
  updateLog.window.close();
  patch.window.close();

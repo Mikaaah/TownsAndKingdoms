@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import { RELEASE_1_0_1, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
 import { href } from '../../lib/data';
@@ -30,7 +31,9 @@ const changes = [
 ];
 ---
 <Layout title={`Version ${version}`} description="TNK3 1.0.1 release notes, CurseForge client and server downloads, and instructions for updating an existing world.">
-  <p class="eyebrow">Handbook / <a href={href(RELEASE_LOG_PATH)}>Update Log</a></p>
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
   <h1>Beyond the Forge {version}</h1>
   <p><time datetime={date}>{formatReleaseDate(date)}</time></p>
   <p class="intro">The first TNK3 patch fixes crafting and equipment issues, rebalances combat encounters, and shortens teleport cooldowns.</p>
@@ -71,3 +74,7 @@ const changes = [
     </section>
   </div>
 </Layout>
+
+<style>
+  .release-back { margin-bottom: 20px; }
+</style>
