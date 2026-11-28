@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CLIENT_DOWNLOAD, JAVA_VERSION, MINECRAFT_VERSION, NEOFORGE_VERSION, PACK_VERSION, SERVER_DOWNLOAD } from '../../data/release';
+import { href } from '../../lib/data';
+
+const issues = 'https://github.com/Mikaaah/TownsAndKingdoms/issues/';
+const changes = [
+  { id: 'crafting-and-quests', title: 'Crafting and quests', items: [
+    [225, 'Fixed shift-crafting Makeshift Mechanisms with FastWorkbench. Create’s Mechanical Crafters can still automate the recipe.'],
+    [227, 'Added the missing instructions to Claiming Quest Rewards, the final Questing System tutorial step.'],
+    [228, 'Replaced 15 low-value drops across 11 quest crates with emeralds, food and materials.'],
+    [229, 'The guild Identifier drops itself when mined with a pickaxe.'],
+  ] },
+  { id: 'combat-and-equipment', title: 'Combat and equipment', items: [
+    [226, 'Combat Punchy 1.3.7 restores mining with a weapon in the offhand.'],
+    [230, 'Pinnacle Invaders spawn less often and have lighter gear and lower combat stats.'],
+    [231, 'Reduced the Weapons of Miracles skeleton melee weapon roll from 50% to 15%.'],
+    [232, 'Reduced armor by 25% for Sandworm, Yeti, Infernal Dragon, Underworld Knight and Kraken.'],
+    [233, 'Capped pack-defined Epic Fight armor negation at 25%.'],
+    [237, 'Artifacts equipment now uses Curios.'],
+    [239, 'Restored Create’s Engineer’s Goggles renderer in the Curios head slot.'],
+    [238, 'Added a guard for keyless Deepslate Vault interactions to help prevent multiplayer disconnects.'],
+  ] },
+  { id: 'multiplayer-and-performance', title: 'Multiplayer and performance', items: [
+    [234, 'Reduced Streams Reflowing waterfall spray and lowered the cap from 500 to 250 particles per tick.'],
+    [235, 'Desired Servers adds colored official entries while preserving your saved server list.'],
+    [null, 'Disabled Quark’s Automatic Recipe Unlock to reduce recipe processing on login.'],
+  ] },
+];
+---
+<Layout title={`Version ${PACK_VERSION}`} description="TNK3 1.0.1 release notes, CurseForge client and server downloads, and instructions for updating an existing world.">
+  <p class="eyebrow">Handbook / Release notes</p>
+  <h1>Beyond the Forge {PACK_VERSION}</h1>
+  <p class="intro">The first TNK3 patch fixes crafting and equipment issues, rebalances combat encounters, and shortens teleport cooldowns.</p>
+  <p>Minecraft <strong>{MINECRAFT_VERSION}</strong> · NeoForge <strong>{NEOFORGE_VERSION}</strong> · Java <strong>{JAVA_VERSION}</strong></p>
+  <div class="button-row">
+    <a class="button button-primary" href={CLIENT_DOWNLOAD}>Download the client</a>
+    <a class="button" href={SERVER_DOWNLOAD}>Download the full server pack</a>
+    <a class="button" href={href('guides/server-setup/#update')}>Update an existing server</a>
+  </div>
+
+  <div class="prose">
+    <section id="updating" class="section">
+      <h2>Update from 1.0.0</h2>
+      <p>Back up your saves, select <strong>{PACK_VERSION}</strong> for your Towns &amp; Kingdoms 3 profile in CurseForge, then launch it. Multiplayer clients and servers need the same pack version. If you import into a new profile, copy over your local saves and <code>servers.dat</code> from the old profile while the game is closed.</p>
+      <p>Server owners can follow the <a href={href('guides/server-setup/#update')}>server upgrade guide</a> to carry across an existing world and its settings.</p>
+    </section>
+
+    {changes.map(({ id, title, items }) => (
+      <section id={id} class="section">
+        <h2>{title}</h2>
+        <ul>{items.map(([issue, description]) => <li>{description}{issue && <> <a href={`${issues}${issue}`}>#{issue}</a></>}</li>)}</ul>
+      </section>
+    ))}
+
+    <section id="teleport-cooldowns" class="section">
+      <h2>Teleport commands</h2>
+      <p>FTB Essentials teleport commands no longer have a warmup. Servers can override these defaults. <a href={`${issues}236`}>#236</a></p>
+      <div class="table-wrap">
+        <table aria-label="Teleport cooldowns from 1.0.0 to 1.0.1">
+          <thead><tr><th scope="col">Command</th><th scope="col">1.0.0</th><th scope="col">{PACK_VERSION}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/home</code>, <code>/spawn</code>, <code>/playerspawn</code>, <code>/tpa</code>, <code>/warp</code></th><td>10 seconds</td><td>5 seconds</td></tr>
+            <tr><th scope="row"><code>/back</code></th><td>30 seconds</td><td>15 seconds</td></tr>
+            <tr><th scope="row"><code>/rtp</code></th><td>12 hours</td><td>2 hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Layout>
