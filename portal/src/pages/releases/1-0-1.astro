@@ -1,8 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { CLIENT_DOWNLOAD, JAVA_VERSION, MINECRAFT_VERSION, NEOFORGE_VERSION, PACK_VERSION, SERVER_DOWNLOAD } from '../../data/release';
+import { RELEASE_1_0_1, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
 import { href } from '../../lib/data';
 
+const { version, date, clientDownload, serverDownload, javaVersion, minecraftVersion, neoforgeVersion } = RELEASE_1_0_1;
 const issues = 'https://github.com/Mikaaah/TownsAndKingdoms/issues/';
 const changes = [
   { id: 'crafting-and-quests', title: 'Crafting and quests', items: [
@@ -28,21 +29,22 @@ const changes = [
   ] },
 ];
 ---
-<Layout title={`Version ${PACK_VERSION}`} description="TNK3 1.0.1 release notes, CurseForge client and server downloads, and instructions for updating an existing world.">
-  <p class="eyebrow">Handbook / Release notes</p>
-  <h1>Beyond the Forge {PACK_VERSION}</h1>
+<Layout title={`Version ${version}`} description="TNK3 1.0.1 release notes, CurseForge client and server downloads, and instructions for updating an existing world.">
+  <p class="eyebrow">Handbook / <a href={href(RELEASE_LOG_PATH)}>Update Log</a></p>
+  <h1>Beyond the Forge {version}</h1>
+  <p><time datetime={date}>{formatReleaseDate(date)}</time></p>
   <p class="intro">The first TNK3 patch fixes crafting and equipment issues, rebalances combat encounters, and shortens teleport cooldowns.</p>
-  <p>Minecraft <strong>{MINECRAFT_VERSION}</strong> · NeoForge <strong>{NEOFORGE_VERSION}</strong> · Java <strong>{JAVA_VERSION}</strong></p>
+  <p>Minecraft <strong>{minecraftVersion}</strong> · NeoForge <strong>{neoforgeVersion}</strong> · Java <strong>{javaVersion}</strong></p>
   <div class="button-row">
-    <a class="button button-primary" href={CLIENT_DOWNLOAD}>Download the client</a>
-    <a class="button" href={SERVER_DOWNLOAD}>Download the full server pack</a>
+    <a class="button button-primary" href={clientDownload}>Download the client</a>
+    <a class="button" href={serverDownload}>Download the full server pack</a>
     <a class="button" href={href('guides/server-setup/#update')}>Update an existing server</a>
   </div>
 
   <div class="prose">
     <section id="updating" class="section">
       <h2>Update from 1.0.0</h2>
-      <p>Back up your saves, select <strong>{PACK_VERSION}</strong> for your Towns &amp; Kingdoms 3 profile in CurseForge, then launch it. Multiplayer clients and servers need the same pack version. If you import into a new profile, copy over your local saves and <code>servers.dat</code> from the old profile while the game is closed.</p>
+      <p>Back up your saves, select <strong>{version}</strong> for your Towns &amp; Kingdoms 3 profile in CurseForge, then launch it. Multiplayer clients and servers need the same pack version. If you import into a new profile, copy over your local saves and <code>servers.dat</code> from the old profile while the game is closed.</p>
       <p>Server owners can follow the <a href={href('guides/server-setup/#update')}>server upgrade guide</a> to carry across an existing world and its settings.</p>
     </section>
 
@@ -58,7 +60,7 @@ const changes = [
       <p>FTB Essentials teleport commands no longer have a warmup. Servers can override these defaults. <a href={`${issues}236`}>#236</a></p>
       <div class="table-wrap">
         <table aria-label="Teleport cooldowns from 1.0.0 to 1.0.1">
-          <thead><tr><th scope="col">Command</th><th scope="col">1.0.0</th><th scope="col">{PACK_VERSION}</th></tr></thead>
+          <thead><tr><th scope="col">Command</th><th scope="col">1.0.0</th><th scope="col">{version}</th></tr></thead>
           <tbody>
             <tr><th scope="row"><code>/home</code>, <code>/spawn</code>, <code>/playerspawn</code>, <code>/tpa</code>, <code>/warp</code></th><td>10 seconds</td><td>5 seconds</td></tr>
             <tr><th scope="row"><code>/back</code></th><td>30 seconds</td><td>15 seconds</td></tr>

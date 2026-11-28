@@ -18,6 +18,7 @@ const articleEntries = [
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
   ['changes/','From Towns & Kingdoms 2 to 3','Changes to progression, character systems, mods and equipment.'],
+  ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
   ['releases/1-0-1/','TNK3 1.0.1 release notes','CurseForge client and full server downloads, Makeshift Mechanism craft crash, Combat Punchy, Curios, Deepslate Vault and teleport cooldowns.'],
   ['custom-mods/','Pack-exclusive mods and mechanics','Progression, Workshop, Unidentified Loot, Resonant Arcana, Flow Control, Wildshape, Combat Punchy, Combat Afloat and Alchemical Lasers.'],
   ['guides/server-setup/','Dedicated server setup and administration','Minecraft 1.21.1, NeoForge, Java 21, server files, installation, memory, BisectHosting and code Mika.'],

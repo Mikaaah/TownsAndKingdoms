@@ -11,7 +11,7 @@ const route=name=>readFileSync(resolve(root,'dist',name?name+'/index.html':'inde
 test('navigation exposes the feature, custom-mod and community routes',()=>{
  const dom=new JSDOM(route(''));
  const links=new Set(Array.from(dom.window.document.querySelectorAll('#site-sidebar a')).map(a=>a.getAttribute('href')));
- for(const page of ['features/','releases/1-0-1/','custom-mods/','servers/','guides/server-setup/','discord/','support/','faq/'])assert(links.has('/TownsAndKingdoms/'+page),page);
+ for(const page of ['features/','releases/','custom-mods/','servers/','guides/server-setup/','discord/','support/','faq/'])assert(links.has('/TownsAndKingdoms/'+page),page);
  const pagesByGroup = {
   Character: ['guides/epic-fight','weapons','loot','mechanics'],
   Practical: ['recipes','mods','custom-mods','tutorials','guides/player-shops'],
@@ -37,6 +37,21 @@ test('navigation exposes the feature, custom-mod and community routes',()=>{
  });
  assert.equal(new Set(iconHashes).size, iconHashes.length, 'Each sidebar entry has distinct artwork');
  dom.window.close();
+});
+test('the Update Log lists dated releases and preserves the 1.0.1 patch notes', () => {
+ const updateLog = new JSDOM(route('releases'));
+ const patch = new JSDOM(route('releases/1-0-1'));
+ const doc = updateLog.window.document;
+ assert.equal(doc.querySelector('main h1').textContent, 'Update Log');
+ const dates = [...doc.querySelectorAll('main article time')].map(time => time.dateTime);
+ assert.deepEqual(dates, dates.toSorted().reverse());
+ assert.equal(doc.querySelector('#v1-0-1 time').dateTime, '2026-11-28');
+ assert.equal(doc.querySelector('#v1-0-0 time').dateTime, '2026-11-27');
+ assert.ok(doc.querySelector('#v1-0-1 a[href="/TownsAndKingdoms/releases/1-0-1/"]'));
+ assert.ok(doc.querySelector('#v1-0-0 a[href="https://www.curseforge.com/minecraft/modpacks/towns-kingdoms/files/9851328"]'));
+ assert.ok(patch.window.document.getElementById('teleport-cooldowns'));
+ updateLog.window.close();
+ patch.window.close();
 });
 test('mobile navigation opens, closes on Escape and closes after selecting a link',()=>{
  const dom=new JSDOM(route(''),{url:'https://mikaaah.github.io/TownsAndKingdoms/',runScripts:'outside-only'});

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import QuestIcon from '../components/QuestIcon.astro';
-import { PACK_VERSION, RELEASE_PATH } from '../data/release';
+import { RELEASE_LOG_PATH } from '../data/release';
 import { href } from '../lib/data';
 import { tk2Nav } from '../lib/tk2.mjs';
 const { title = 'Handbook', description = 'The official Towns & Kingdoms handbook.', wide = false, edition = 'tk3' } = Astro.props;
@@ -10,7 +10,7 @@ const isTk2 = edition === 'tk2';
 const handbookName = isTk2 ? 'Towns & Kingdoms 2' : 'Towns & Kingdoms';
 const current = Astro.url.pathname.replace(/\/$/, '');
 const groups = isTk2 ? tk2Nav : [
-  { title: 'Handbook', links: [['Overview', '', 'bookred'], ['Getting started', 'guides/', 'rope'], ['Chapters', 'chapters/', 'scroll'], ['Features', 'features/', 'torch'], [`Update ${PACK_VERSION}`, RELEASE_PATH, 'potionblue'], ['What changed', 'changes/', 'hourglass']] },
+  { title: 'Handbook', links: [['Overview', '', 'bookred'], ['Getting started', 'guides/', 'rope'], ['Chapters', 'chapters/', 'scroll'], ['Features', 'features/', 'torch'], ['Update Log', RELEASE_LOG_PATH, 'potionblue'], ['What changed', 'changes/', 'hourglass']] },
   { title: 'Character', links: [['Epic Fight', 'guides/epic-fight/', 'quest_mods'], ['Weapons', 'weapons/', 'job_hunter'], ['Loot & Appraisal', 'loot/', 'satchel'], ['Levels & Origins', 'mechanics/', 'mirror']] },
   { title: 'Practical', links: [['Recipes', 'recipes/', 'paper'], ['Mod index', 'mods/', 'journal'], ['Custom mods', 'custom-mods/', 'pickaxe'], ['Build guides', 'tutorials/', 'bookopen'], ['Player shops', 'guides/player-shops/', 'sack']] },
   { title: 'World', links: [['Boss encounters', 'bosses/', 'horn'], ['Dungeons', 'dungeons/', 'key'], ['Dimensions', 'dimensions/', 'map']] },
