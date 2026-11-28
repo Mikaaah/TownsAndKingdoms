@@ -1,6 +1,7 @@
 ## Handbook
 
 - [Overview](https://mikaaah.github.io/TownsAndKingdoms/)
+- [Version 1.0.1](https://mikaaah.github.io/TownsAndKingdoms/releases/1-0-1/)
 - [Getting Started](https://mikaaah.github.io/TownsAndKingdoms/guides/)
 - [Quest Book](https://mikaaah.github.io/TownsAndKingdoms/guides/tutorial/#questbook)
 - [Chapter Questlines](https://mikaaah.github.io/TownsAndKingdoms/chapters/)
@@ -12,5 +13,6 @@
 - [Loot & Appraisal](https://mikaaah.github.io/TownsAndKingdoms/loot/)
 - [Boss Encounters](https://mikaaah.github.io/TownsAndKingdoms/bosses/)
 - [Servers](https://mikaaah.github.io/TownsAndKingdoms/servers/)
+- [Manage a server](https://mikaaah.github.io/TownsAndKingdoms/guides/server-setup/)
 - [FAQ](https://mikaaah.github.io/TownsAndKingdoms/faq/)
 - [TK2 Handbook](https://mikaaah.github.io/TownsAndKingdoms/tk2/)

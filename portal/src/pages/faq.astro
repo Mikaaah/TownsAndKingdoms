@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { JAVA_VERSION, PACK_VERSION, RELEASE_PATH } from '../data/release';
 import { href } from '../lib/data';
 
 const topics = [
@@ -10,7 +11,8 @@ const topics = [
       {
         id: 'installation',
         question: 'Which version do I install?',
-        answer: 'Search for Towns & Kingdoms in the CurseForge app’s modpack browser and install the Beyond the Forge release, or import the release ZIP as a new profile. The project also hosts TK2 files, so check the edition. For multiplayer, use the exact pack build announced by your server.',
+        answer: `Install Towns & Kingdoms 3: Beyond the Forge ${PACK_VERSION} in CurseForge. Check the edition, since the project also hosts TK2 files. For multiplayer, use the exact pack build announced by your server.`,
+        link: { label: `Downloads and changes in ${PACK_VERSION}`, path: RELEASE_PATH },
       },
       {
         id: 'first-world',
@@ -21,7 +23,7 @@ const topics = [
       {
         id: 'java',
         question: 'Which Java should my launcher use?',
-        answer: 'Use the Java runtime your launcher selects for the pack profile. For a dedicated server, use the runtime specified by the server package.',
+        answer: `Use Java ${JAVA_VERSION} for the ${PACK_VERSION} client and dedicated server. The launcher manages this for most CurseForge installations.`,
         link: { label: 'Dedicated server setup', path: 'guides/server-setup/' },
       },
       {
@@ -46,6 +48,18 @@ const topics = [
         question: 'Where can I find other public worlds?',
         answer: 'Open Multiplayer and look for the BisectHosting public server list. Check each server’s description and rules before joining.',
         link: { label: 'Find a public server', path: 'servers/#public-servers' },
+      },
+      {
+        id: 'server-update',
+        question: 'How do I update a dedicated server and keep the world?',
+        answer: 'Stop the server and make a complete backup. Extract the matching full server pack into a fresh folder, then copy over the existing world and access lists before launching it.',
+        link: { label: 'Follow the server upgrade steps', path: 'guides/server-setup/#update' },
+      },
+      {
+        id: 'server-motd',
+        question: 'How do I change my server’s MOTD?',
+        answer: 'Edit the two text lines in MiniMOTD’s main config, save, and restart the server. Refresh the Multiplayer list to check the result.',
+        link: { label: 'Change the MOTD and server icon', path: 'guides/server-setup/#motd' },
       },
       {
         id: 'multiplayer',

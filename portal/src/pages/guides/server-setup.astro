@@ -1,15 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { href } from '../../lib/data';
-const installer = 'java -jar neoforge-installer.jar --installServer';
-const heap = '-Xms4G\n-Xmx8G';
+import { CLIENT_DOWNLOAD, JAVA_VERSION, MINECRAFT_VERSION, NEOFORGE_VERSION, PACK_VERSION, RELEASE_PATH, SERVER_DOWNLOAD } from '../../data/release';
+
+const motd = [
+  'motd-enabled=true',
+  'icon-enabled=true',
+  'motds=[',
+  '  {',
+  '    icon="my-server"',
+  '    line1="<bold><gradient:#D68299:#9B4D69>Towns & Kingdoms</gradient></bold>"',
+  '    line2="<color:#AEB2CB>Beyond the Forge</color> <green>Survival</green>"',
+  '  }',
+  ']',
+].join('\n');
+const restartTitle = 'title @a title {"text":"Restarting in 10 seconds","color":"gold"}';
 const hostingCode = 'Mika';
 const hostingLink = 'https://www.bisecthosting.com/mika';
 ---
-<Layout title="Dedicated server setup" description="Install a matching NeoForge server, preserve Towns & Kingdoms content and keep a recoverable world.">
+<Layout title="Dedicated server setup" description="Set up or update a Towns & Kingdoms 3 server, preserve your world and change the MOTD, teleport rules and other settings.">
   <p class="eyebrow">Guides / Multiplayer</p>
-  <h1>Set up a dedicated server</h1>
-  <p class="intro">Host your own Towns &amp; Kingdoms 3 world and keep the server and clients on the same pack build.</p>
+  <h1>Set up and manage a dedicated server</h1>
+  <p class="intro">Install Towns &amp; Kingdoms 3, update an existing world, and customize your server. Version {PACK_VERSION} uses Minecraft {MINECRAFT_VERSION}, NeoForge {NEOFORGE_VERSION} and Java {JAVA_VERSION}.</p>
   <aside id="hosting" class="callout hosting-option" aria-labelledby="hosting-title">
     <div>
       <h2 id="hosting-title">Host with BisectHosting</h2>
@@ -18,20 +30,96 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
     </div>
     <a class="button" href={hostingLink} target="_blank" rel="sponsored noopener">View BisectHosting plans</a>
   </aside>
-  <nav class="toc-inline" aria-label="Server setup steps"><a href="#files">Pack files</a><a href="#java">Java</a><a href="#install">NeoForge</a><a href="#parity">Content parity</a><a href="#launch">First launch</a><a href="#operations">Running the world</a></nav>
+  <nav class="toc-inline" aria-label="Server guide contents">
+    <a href="#files">Pack files</a>
+    <a href="#launch">First launch</a>
+    <a href="#update">Update an existing server</a>
+    <a href="#motd">MOTD and icon</a>
+    <a href="#settings">Server settings</a>
+    <a href="#operations">Maintenance</a>
+  </nav>
   <div class="prose">
-    <section id="files"><p class="eyebrow section">01 / Prepare</p><h2>Choose the matching files</h2><p>Obtain the <strong>Towns & Kingdoms 3: Beyond the Forge</strong> file supplied for your installation. The <a href="https://www.curseforge.com/minecraft/modpacks/towns-kingdoms" target="_blank" rel="noopener">official CurseForge project</a> covers multiple editions, so check the edition and exact pack file before downloading. A TK2 server archive belongs to another Minecraft installation.</p><p>Use the matching dedicated server package when one is provided. If you have only a launcher export, obtain the server installation instructions through the <a href="https://discord.gg/CRYk3uDPVt" target="_blank" rel="noopener">official Discord</a>. A manifest ZIP is an installation description, not a ready-to-run server, and a client mod folder can contain renderers or menu mods that do not belong on a dedicated server.</p><p>Create an empty server directory. For an existing world, stop the old server and take a complete backup before replacing any files.</p></section>
-    <section id="java"><p class="eyebrow section">02 / Runtime</p><h2>Check the server’s Java runtime</h2><p>For Minecraft 1.21.1, NeoForge’s baseline is 64-bit Java 21. Use the runtime specified by your dedicated server package if it gives one. Check the Java executable used by your server panel or start script.</p><div class="command"><pre><code>java -version</code></pre><button type="button" data-copy-code="java -version" aria-label="Copy Java version command">Copy</button></div><p>If several Java versions are installed, select the required executable in the host panel or by its full path in the start script.</p></section>
-    <section id="install"><p class="eyebrow section">03 / Loader</p><h2>Install NeoForge</h2><p>If your server package supplies startup scripts, follow its instructions. For a manual loader installation, download the installer for the NeoForge version listed in your pack profile from the <a href="https://projects.neoforged.net/neoforged/neoforge" target="_blank" rel="noopener">NeoForge downloads page</a>. Save it as <code>neoforge-installer.jar</code> in the server directory and run it from there.</p><div class="command"><pre><code>{installer}</code></pre><button type="button" data-copy-code={installer} aria-label="Copy NeoForge installation command">Copy</button></div><p>The installer creates <code>run.sh</code>, <code>run.bat</code>, <code>user_jvm_args.txt</code> and the loader libraries. Keep those generated files together. Use the loader required by the pack instead of substituting an unrelated newer build.</p></section>
-    <section id="parity"><p class="eyebrow section">04 / Pack content</p><h2>Keep the common content together</h2><p>Install the dedicated package’s content, configuration and data as instructed. Preserve the complete common KubeJS structure: <code>startup_scripts</code>, <code>server_scripts</code>, <code>config</code>, <code>pack_data</code> and <code>data</code>. Custom items registered at startup must match the clients.</p><p>Keep shared mod configuration and any supplied <code>defaultconfigs</code> alongside the matching mods. Client assets and client scripts remain on the clients. Do not remove a content mod because its name sounds visual; use the server package’s supplied list or the mod’s documented environment.</p><div class="table-wrap"><table><thead><tr><th scope="col">Content</th><th scope="col">What must stay in step</th></tr></thead><tbody><tr><td>Content mods and custom registrations</td><td>Matching common mods and KubeJS startup definitions</td></tr><tr><td>Recipes, tags, loot and weapon capabilities</td><td>The matching server scripts, <code>pack_data</code> and <code>kubejs/data</code></td></tr><tr><td>Textures, models, trails and client UI</td><td>The matching client assets and client-side installation</td></tr><tr><td>World and per-world configuration</td><td>Preserve the existing world and its configuration during updates</td></tr></tbody></table></div></section>
-    <section id="launch"><p class="eyebrow section">05 / First start</p><h2>Launch and accept the EULA</h2><p>Start with <code>./run.sh</code> on Linux or <code>.\run.bat</code> on Windows. Read the <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener">Minecraft EULA</a> and, if you agree, set <code>eula=true</code> in <code>eula.txt</code>, then start again.</p><p>Set the Java heap in <code>user_jvm_args.txt</code>. The following is an example allocation, not a statement of the host’s total RAM:</p><div class="command"><pre><code>{heap}</code></pre><button type="button" data-copy-code={heap} aria-label="Copy example Java heap settings">Copy</button></div><p>Leave memory for the operating system and Java’s non-heap allocations. Watch actual use before changing the limit. Wait for the server’s <code>Done</code> message and check the first-start log for missing mods or failed scripts.</p><p>Keep <code>online-mode=true</code> for a normal authenticated server. Enable a whitelist for a private group. Use the game port configured in <code>server.properties</code>; the default is TCP 25565. Open only the required game port in the host and network firewall.</p></section>
-    <section id="operations"><p class="eyebrow section">06 / Keep the world healthy</p><h2>Test before inviting everyone</h2><ol><li><strong>Join with a matching client.</strong> Confirm that custom items, recipes and the character systems appear without registry errors.</li><li><strong>Test a small shared workshop.</strong> Craft a basic component, use a weapon and identify a piece of equipment before importing large builds.</li><li><strong>Back up a recoverable installation.</strong> Keep the world, its server configuration, pack configuration and KubeJS content together. Test the restore process on a separate copy.</li><li><strong>Update the whole required set.</strong> Stop the server, follow the patch’s merge or replacement instructions, update clients and fully restart. Keep the previous working backup until the update has been tested.</li><li><strong>Measure a slowdown.</strong> Note what was running and collect the relevant logs or a Spark profile. Change one cause at a time.</li></ol><p>For access to an official world, use the <a href={href('servers/')}>official servers page</a>. For an installation failure, collect the logs described in <a href={href('support/#logs')}>the support guide</a>.</p><p class="reference-link">Platform reference: <a href="https://docs.neoforged.net/user/docs/server/" target="_blank" rel="noopener">NeoForge server installation</a> · <a href="https://docs.neoforged.net/user/docs/" target="_blank" rel="noopener">Java requirements</a></p></section>
-  </div><p id="command-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+    <section id="files">
+      <h2>Choose the matching files</h2>
+      <p>Download the <a href={SERVER_DOWNLOAD}>full {PACK_VERSION} Personal Server package</a> and have players install the <a href={CLIENT_DOWNLOAD}>matching {PACK_VERSION} CurseForge profile</a>. Use the full server package for a new installation or when replacing the server’s pack files. The universal overwrite ZIP updates an existing 1.0.0 installation. See the <a href={href(RELEASE_PATH)}>{PACK_VERSION} release notes</a>.</p>
+      <p>Extract the dedicated package. Use the extracted <code>TNK3-1.0.1-Personal-Server/</code> folder as your server root. If you already have a world, follow the <a href="#update">update instructions</a> before starting it.</p>
+    </section>
+    <section id="java">
+      <h2>Check Java 21</h2>
+      <p>Select 64-bit Java 21 in your host panel or make it available through <code>JAVA_HOME</code> or <code>PATH</code> for the startup script. On a machine you manage directly, check the executable you plan to use.</p>
+      <div class="command"><pre><code>java -version</code></pre><button type="button" data-copy-code="java -version" aria-label="Copy Java version command">Copy</button></div>
+    </section>
+    <section id="install">
+      <h2>Use the supplied startup files</h2>
+      <p>From the server root, run <code>.\start.bat</code> in Windows PowerShell or <code>bash start.sh</code> on Linux. The scripts install the bundled NeoForge {NEOFORGE_VERSION} loader when needed. On managed hosting, select Java {JAVA_VERSION} and have the panel use the package’s startup command or its matching NeoForge template.</p>
+    </section>
+    <section id="parity">
+      <h2>Keep the pack files together</h2>
+      <p>Use the dedicated package’s <code>mods/</code>, <code>config/</code>, <code>kubejs/</code> and any supplied <code>defaultconfigs/</code>. Preserve <code>kubejs/startup_scripts</code> for shared registrations and keep <code>kubejs/server_scripts</code>, <code>kubejs/config</code>, <code>kubejs/pack_data</code> and <code>kubejs/data</code> together for server recipes and gameplay. Install the separate client profile on each player’s launcher.</p>
+    </section>
+    <section id="launch">
+      <h2>Start the server for the first time</h2>
+      <ol>
+        <li>Run the startup script or start the server from the panel. Read the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>. If you agree, set <code>eula=true</code> in the generated <code>eula.txt</code> and start again.</li>
+        <li>Set heap size in your panel if it manages Java memory. For direct launches, the package sets <code>-Xms4G</code> and <code>-Xmx8G</code> in <code>user_jvm_args.txt</code>. Leave memory for the operating system and Java’s non-heap allocations.</li>
+        <li>Wait for <code>Done</code> in the console. Join with a 1.0.1 client using the host’s address and game port. For self-hosting, allow the configured game port through your firewall and router as needed. Minecraft Java defaults to TCP 25565.</li>
+      </ol>
+    </section>
+    <section id="update">
+      <h2>Update an existing server to 1.0.1</h2>
+      <p>Stop the 1.0.0 server and back up the entire installation, including the folder named by <code>level-name</code> in <code>server.properties</code>. That folder holds dimension saves, player data, world datapacks and per-world mod configuration.</p>
+      <h3>Full server package</h3>
+      <ol>
+        <li>Extract the <a href={SERVER_DOWNLOAD}>full 1.0.1 server package</a> into a fresh directory.</li>
+        <li>Copy in the entire existing world folder, <code>server.properties</code>, <code>whitelist.json</code>, <code>ops.json</code> and any <code>banned-players.json</code> or <code>banned-ips.json</code> you use. Confirm <code>level-name</code> points to the copied world.</li>
+        <li>Reapply your server-specific settings, such as the port, the MiniMOTD file and any custom values in mod configs, to the 1.0.1 files. Point the panel or startup script at the new directory and select Java 21.</li>
+      </ol>
+      <h3>Universal overwrite ZIP</h3>
+      <p>If you have the universal overwrite ZIP for 1.0.1, extract it over the existing 1.0.0 server root with the server stopped. Merge the archive’s directories in place and accept file replacements. Keep the world, mods, <code>kubejs/assets</code> and local scripts in the existing installation.</p>
+      <p>Start the server and join with the updated 1.0.1 client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
+      <p>For an existing world, apply the new skeleton balance from the server console:</p>
+      <div class="command"><pre><code>gamerule skeletonMoreMelee 15</code></pre><button type="button" data-copy-code="gamerule skeletonMoreMelee 15" aria-label="Copy the skeleton balance command">Copy</button></div>
+    </section>
+    <section id="motd">
+      <h2>Change the server list MOTD and icon</h2>
+      <p>Open <code>config/MiniMOTD/main.conf</code> and edit <code>line1</code> and <code>line2</code> within the existing <code>motds</code> entry. The Personal Server package has MiniMOTD enabled. Use <a href="https://docs.advntr.dev/minimessage/format.html">MiniMessage formatting</a> for colors and gradients.</p>
+      <div class="command"><pre><code>{motd}</code></pre><button type="button" data-copy-code={motd} aria-label="Copy the MiniMOTD example">Copy</button></div>
+      <p>To use the example icon, save a 64×64 PNG to <code>config/MiniMOTD/icons/my-server.png</code> and set <code>icon-enabled=true</code>. Set <code>icon</code> to the filename without <code>.png</code>. Restart the server and refresh the multiplayer list to check both lines and the icon.</p>
+      <p>If you run without MiniMOTD, use <code>motd=Your server name</code> in <code>server.properties</code> and put a 64×64 <code>server-icon.png</code> in the server root. Players set the label for a saved server in their client.</p>
+    </section>
+    <section id="settings">
+      <h2>Change server settings</h2>
+      <p>Stop the server before editing configuration files. Change the values in the relevant file, save it, and restart to apply the edits.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Where to change it</th></tr></thead>
+        <tbody>
+          <tr><td>World, port and player limit</td><td>Set <code>level-name</code>, <code>server-port</code> and <code>max-players</code> in <code>server.properties</code>. Keep the configured port in sync with your host panel and firewall.</td></tr>
+          <tr><td>Difficulty, PvP and spawn protection</td><td>Set <code>difficulty</code>, <code>pvp</code> and <code>spawn-protection</code> in <code>server.properties</code>. Spawn protection is measured in blocks. Set it to <code>0</code> to disable it.</td></tr>
+          <tr><td>Private server access</td><td>Keep <code>online-mode=true</code> for a normal direct connection. While the server is running, enter <code>whitelist add PLAYER</code> and <code>whitelist on</code> in the console.</td></tr>
+          <tr><td>View and simulation distance</td><td>Use <code>view-distance</code> and <code>simulation-distance</code> in <code>server.properties</code>. If Dynamic View is installed and enabled, check its ranges in <code>config/dynamicview.json</code>.</td></tr>
+          <tr><td>Teleports and RTP</td><td>Edit <code>config/ftbessentials.snbt</code> under <code>teleportation</code>. The <code>warmup</code> and <code>cooldown</code> values are in seconds. See the <a href={href(`${RELEASE_PATH}#teleport-cooldowns`)}>{PACK_VERSION} teleport defaults</a>.</td></tr>
+          <tr><td>Mod settings for an existing world</td><td>Check <code>&lt;world&gt;/serverconfig/</code> for world-specific values. The pack’s <code>defaultconfigs/</code> files seed new worlds.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="operations">
+      <h2>Backups, scheduled restarts and troubleshooting</h2>
+      <p>Take regular backups, and check that you can restore one in a separate directory. For scheduled restarts, use the panel’s scheduler to send <code>say Server restarting in 60 seconds.</code>, then a title at the 10-second mark, then the panel’s restart action at zero. You can repeat the title at 3, 2 and 1 seconds with the matching countdown text.</p>
+      <div class="command"><pre><code>{restartTitle}</code></pre><button type="button" data-copy-code={restartTitle} aria-label="Copy the 10-second restart title command">Copy</button></div>
+      <p>If startup or joining fails, check the console and <code>logs/latest.log</code> for missing mods, registry errors or failed scripts. For lag during normal play, collect a <a href="https://spark.lucko.me/docs/Command-Usage">spark profile</a> while the slowdown is happening. See the <a href={href('support/#logs')}>support guide</a> for what to include when reporting an issue.</p>
+      <p class="reference-link">Platform resources include the <a href="https://docs.neoforged.net/user/docs/server/">NeoForge installation guide</a> and the <a href="https://github.com/jpenilla/MiniMOTD/wiki">MiniMOTD configuration guide</a>.</p>
+    </section>
+  </div>
+  <p id="command-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
   <script>
     document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach(button => button.addEventListener('click', async () => {
       const feedback = document.getElementById('command-feedback');
-      try { await navigator.clipboard.writeText(button.dataset.copyCode || ''); if (feedback) feedback.textContent = 'Command copied.'; }
-      catch { if (feedback) feedback.textContent = 'Select the command text and copy it.'; }
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyCode || '');
+        if (feedback) feedback.textContent = 'Copied to clipboard.';
+      } catch {
+        if (feedback) feedback.textContent = 'Select the text and copy it.';
+      }
     }));
   </script>
 </Layout>

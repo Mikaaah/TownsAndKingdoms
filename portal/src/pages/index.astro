@@ -2,6 +2,7 @@
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
 import Layout from '../layouts/Layout.astro';
 import QuestIcon from '../components/QuestIcon.astro';
+import { PACK_VERSION, RELEASE_PATH } from '../data/release';
 import { href } from '../lib/data';
 
 const handbookLinks = [
@@ -32,6 +33,7 @@ const startingGuides = [
       <div class="button-row">
         <a class="button button-primary" href={href('guides/')}>Getting started</a>
         <a class="button" href={href('features/')}>Explore the pack</a>
+        <a class="button" href={href(RELEASE_PATH)}>What’s new in {PACK_VERSION}</a>
       </div>
     </div>
     <ScreenshotGallery />
