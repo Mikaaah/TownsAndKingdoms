@@ -1,7 +1,7 @@
 ## Handbook
 
 - [Overview](https://mikaaah.github.io/TownsAndKingdoms/)
-- [Version 1.0.1](https://mikaaah.github.io/TownsAndKingdoms/releases/1-0-1/)
+- [Update Log](https://mikaaah.github.io/TownsAndKingdoms/releases/)
 - [Getting Started](https://mikaaah.github.io/TownsAndKingdoms/guides/)
 - [Quest Book](https://mikaaah.github.io/TownsAndKingdoms/guides/tutorial/#questbook)
 - [Chapter Questlines](https://mikaaah.github.io/TownsAndKingdoms/chapters/)

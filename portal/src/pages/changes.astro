@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { PACK_VERSION, RELEASE_PATH } from '../data/release';
+import { RELEASE_LOG_PATH } from '../data/release';
 import {data, href} from '../lib/data';
 
 const chapterNames = data('chapter-questlines', []).map((chapter: { title: string }) => chapter.title);
@@ -36,7 +36,7 @@ const removals=[
  <p class="eyebrow">Handbook / What changed</p>
  <h1>From TK2 to TK3</h1>
  <p class="intro">Create, action combat, magic and exploration remain central to Towns & Kingdoms. TK3 rebuilds the production route, introduces a character progression system and changes how equipment discoveries become part of a build.</p>
- <p>Already playing TNK3? See the <a href={href(RELEASE_PATH)}>{PACK_VERSION} release notes</a>.</p>
+ <p>For TNK3 patches and release dates, see the <a href={href(RELEASE_LOG_PATH)}>Update Log</a>.</p>
  <nav class="toc-inline" aria-label="Changelog sections"><a href="#overview">System comparison</a><a href="#production">Production</a><a href="#character">Character and combat</a><a href="#equipment">Equipment</a><a href="#worlds">Exploration</a><a href="#lineup">Mod lineup</a></nav>
  <section id="overview" class="section">
   <h2>System comparison</h2>
