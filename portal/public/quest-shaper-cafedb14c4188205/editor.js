@@ -1,7 +1,7 @@
 import {
   LayoutModel, boundsFor, fitBounds, isEditableDecoration, marqueeRect, marqueeSelection,
   round, screenToWorld, snap, worldToScreen, zoomAt,
-} from "./editor_model.js?v=quest-update-v1";
+} from "./editor_model.js?v=tnk-1-0-3-rc2";
 
 const byId = (id) => document.getElementById(id);
 const canvas = byId("map-canvas");
@@ -846,10 +846,14 @@ function questCopy(quest) {
   const copy = el("div", undefined, "node-description quest-copy");
   if (colorPattern.test(quest.copyAccent)) copy.style.setProperty("--copy-accent", quest.copyAccent);
   for (const { label, parts } of quest.descriptionSections) {
-    const paragraph = el("p", undefined, label ? "quest-copy-section" : "quest-copy-request");
+    const paragraph = el("p", undefined, label || parts.some((part) => part.bold || part.color) ? "quest-copy-section" : "quest-copy-request");
     if (label) paragraph.append(el("strong", `${label}: `, "quest-copy-accent"));
     for (const part of parts) {
-      paragraph.append(part.accent ? el("span", part.text, "quest-copy-accent") : document.createTextNode(part.text));
+      const glyph = part.color || part.bold || part.accent
+        ? el(part.bold ? "strong" : "span", part.text, "quest-copy-accent")
+        : document.createTextNode(part.text);
+      if (colorPattern.test(part.color)) glyph.style.color = part.color;
+      paragraph.append(glyph);
     }
     copy.append(paragraph);
   }
@@ -1257,7 +1261,7 @@ function bindEditor() {
 async function start() {
   try {
     const [response, icons] = await Promise.all([
-      fetch("./quest_data.json.gz?v=tnk-quest-copy-v1", { cache: "no-cache" }),
+      fetch("./quest_data.json.gz?v=tnk-1-0-3-rc2", { cache: "no-cache" }),
       fetch("./item-icons.json?v=golden-collection-v1")
         .then((r) => r.ok ? r.json() : {})
         .catch(() => ({})),

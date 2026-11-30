@@ -148,6 +148,7 @@ function exportChanges(group) {
 
 export class LayoutModel {
   #pack;
+  #compatiblePacks;
   #sourceId;
   #retiredChapters;
   #chapters = new Map();
@@ -156,6 +157,7 @@ export class LayoutModel {
 
   constructor(dataset) {
     this.#pack = dataset.pack;
+    this.#compatiblePacks = new Set(dataset.compatiblePacks ?? []);
     this.#sourceId = dataset.sourceId;
     this.#retiredChapters = new Set(dataset.retiredChapterIds ?? []);
     for (const chapter of dataset.chapters) {
@@ -263,7 +265,7 @@ export class LayoutModel {
     if (!layout || layout.format !== LAYOUT_FORMAT || layout.version !== LAYOUT_VERSION) {
       throw new Error("This file is not a supported TNK quest layout.");
     }
-    if (layout.pack !== this.#pack || layout.sourceId !== this.#sourceId) {
+    if ((layout.pack !== this.#pack && !this.#compatiblePacks.has(layout.pack)) || layout.sourceId !== this.#sourceId) {
       throw new Error("This layout was exported for a different quest dataset.");
     }
     if (!Array.isArray(layout.chapters)) {
