@@ -1,0 +1,82 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { RELEASE_1_0_3_H1, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
+import { href } from '../../lib/data';
+
+const { version, date, clientDownload, javaVersion, minecraftVersion, neoforgeVersion } = RELEASE_1_0_3_H1;
+const mechanismBatches = [
+  ['I', '4 Makeshift Mechanisms'],
+  ['II–IV', '16 each of Rotation, Sealed, and Precision Mechanisms'],
+  ['V–VII', '12 each of Calculation, Reinforced, and Industrial Mechanisms'],
+  ['VIII–IX', '8 each of Arcane and Eclipse Mechanisms'],
+];
+const changes = [
+  { id: 'mobs-and-farming', title: 'Mobs and farming', items: [
+    'Restored 30 tuned Apotheosis Invader variants, removed several Cataclysm minibosses from the Invader pool, and stopped Thaumaturge’s Angry Zombies from rolling Champion bonuses.',
+    'Blocked the Artifacts Mimic and selected bosses from Containment Jars and Drygmy farming, including all 16 Eye bosses. Iron Golems now yield iron through Drygmy farming.',
+    'Removed the legacy Eye drops from vanilla Evokers and Elder Guardians. Their regular loot still includes totems and sponges.',
+  ] },
+  { id: 'audio-and-performance', title: 'Audio and performance', items: [
+    'Removed Ex Meteor Shower to address server hitches on player joins and Sound Physics: Aeronautics to address stutter near rain and waterfalls.',
+    'Added Presence Footsteps for surface-specific footsteps. AmbientSounds 6 provides environmental ambience.',
+  ] },
+  { id: 'world-and-compatibility', title: 'World and compatibility', items: [
+    'Restored a missing Foundry structure pool in new world generation, corrected 14 Integrated Dungeons explorer-map icons, and cleaned up stale Dread Citadel loot and spawners.',
+    'Fixed invalid Nether placements for Apotheosis deep dungeons and spawners, and repaired Jaden’s Nether Expansion’s Big Brain Time advancement.',
+    'Cleaned up invalid DawnDay recipe and capability entries, a stale Witchery censer entry, and malformed KubeJS Ars Nouveau metadata in the server overlay.',
+    'Workshop 1.1.5 fixes the Epic Fight Compat Suite mob-rendering crash. Thaumic Punchy 1.0.3 adds Jacaranda compatibility. Spiral Abyss updates to 2.0.8.',
+  ] },
+];
+---
+<Layout title="Versions 1.0.3 and 1.0.3h1" description="TNK3 1.0.3 patch notes and the 1.0.3h1 client download.">
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <h1>Beyond the Forge 1.0.3 and {version}</h1>
+  <p><time datetime={date}>{formatReleaseDate(date)}</time></p>
+  <p class="intro">The 1.0.3 update adds skill resets, reworks quest rewards and chapter handoffs, and fixes mob, audio, and world issues. The {version} hotfix repairs the client manifest and includes the missing mod updates.</p>
+  <p>Minecraft <strong>{minecraftVersion}</strong> · NeoForge <strong>{neoforgeVersion}</strong> · Java <strong>{javaVersion}</strong></p>
+  <div class="button-row">
+    <a class="button button-primary" href={clientDownload}>Download the {version} client</a>
+    <a class="button" href="#updating">Update an existing installation</a>
+  </div>
+
+  <div class="prose">
+    <section id="progression-and-quests" class="section">
+      <h2>Progression and quests</h2>
+      <ul>
+        <li>Choose <strong>Respec Skills</strong> at the top of the character skill tree and confirm with <strong>Reset Skills</strong>. It refunds all spent skill points for 30 vanilla XP levels. <a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-progression/files/9878542">Progression 1.1.10 release notes</a></li>
+        <li>Fixed the Story handoffs after Chapters IV, VI, and VIII. <strong>Quartz and All</strong> in Chapter VI accepts vanilla Nether Quartz.</li>
+        <li>Reworked Getting Started guides and chapter finales, updated all 16 Eye hints, and replaced 128 quest crate reward slots that overlapped with Useful &amp; Unique Items.</li>
+        <li>Added and expanded English tooltips for spells, glyphs, and enchantments.</li>
+      </ul>
+      <p>Chapters I–IX now check your inventory for batches of mechanisms. The items stay in your inventory.</p>
+      <div class="table-wrap">
+        <table aria-label="Mechanism quantities for Chapters I–IX">
+          <thead><tr><th scope="col">Chapters</th><th scope="col">Required batch</th></tr></thead>
+          <tbody>{mechanismBatches.map(([chapter, requirement]) => (
+            <tr><th scope="row">{chapter}</th><td>{requirement}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </section>
+
+    {changes.map(({ id, title, items }) => (
+      <section id={id} class="section">
+        <h2>{title}</h2>
+        <ul>{items.map(change => <li>{change}</li>)}</ul>
+      </section>
+    ))}
+
+    <section id="updating" class="section">
+      <h2>Updating your installation</h2>
+      <p>Back up your saves and select <strong>{version}</strong> for your Towns &amp; Kingdoms 3 profile in CurseForge. For multiplayer, use the pack version your server specifies. When updating manually, remove any leftover Sound Physics: Aeronautics and Ex Meteor Shower JARs.</p>
+      <p>For a dedicated server, stop it and back up the installation and world. The 1.0.3 server overwrite applies to the <a href={href('guides/server-setup/#files')}>1.0.1 dedicated server base</a>. Follow <code>README-1.0.3.txt</code> in the overwrite ZIP for the files to replace or remove before restarting.</p>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .release-back { margin-bottom: 20px; }
+</style>

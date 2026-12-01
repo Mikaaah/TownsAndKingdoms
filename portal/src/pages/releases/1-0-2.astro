@@ -1,0 +1,22 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { RELEASE_1_0_2, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
+import { href } from '../../lib/data';
+
+const { version, date, summary, clientDownload } = RELEASE_1_0_2;
+---
+<Layout title={`Version ${version}`} description={summary}>
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <h1>Beyond the Forge {version}</h1>
+  <p><time datetime={date}>{formatReleaseDate(date)}</time></p>
+  <p class="intro">{summary}</p>
+  <div class="button-row">
+    <a class="button button-primary" href={clientDownload}>Download the client</a>
+  </div>
+  <div class="prose">
+    <p>Dedicated servers could keep the 1.0.1 server package for this client update. <a href="https://github.com/Mikaaah/TownsAndKingdoms/issues/244">Crash report and fix</a></p>
+  </div>
+</Layout>

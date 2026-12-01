@@ -18,7 +18,7 @@ import { href } from '../../lib/data';
         <p class="release-links">
           <a href={href(notes.path)}>{notes.label}</a>
           <a href={clientDownload}>Client download</a>
-          <a href={serverDownload}>Server download</a>
+          {serverDownload && <a href={serverDownload}>Server download</a>}
         </p>
       </article>
     ))}
