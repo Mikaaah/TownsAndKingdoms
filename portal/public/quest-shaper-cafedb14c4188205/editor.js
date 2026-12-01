@@ -1,7 +1,7 @@
 import {
   LayoutModel, boundsFor, fitBounds, isEditableDecoration, marqueeRect, marqueeSelection,
   round, screenToWorld, snap, worldToScreen, zoomAt,
-} from "./editor_model.js?v=tnk-1-0-3-rc2";
+} from "./editor_model.js?v=tnk-1-0-3h1-walkers";
 
 const byId = (id) => document.getElementById(id);
 const canvas = byId("map-canvas");
@@ -1261,8 +1261,8 @@ function bindEditor() {
 async function start() {
   try {
     const [response, icons] = await Promise.all([
-      fetch("./quest_data.json.gz?v=tnk-1-0-3-rc2", { cache: "no-cache" }),
-      fetch("./item-icons.json?v=golden-collection-v1")
+      fetch("./quest_data.json.gz?v=tnk-1-0-3h1-walkers", { cache: "no-cache" }),
+      fetch("./item-icons.json?v=tnk-1-0-3h1-walkers")
         .then((r) => r.ok ? r.json() : {})
         .catch(() => ({})),
     ]);
