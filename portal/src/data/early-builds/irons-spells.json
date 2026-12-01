@@ -26,7 +26,7 @@
     {
       "id": "cast",
       "title": "Equip the journal and cast",
-      "text": "Equip the journal in the Spell Book slot in Curios. Hold R to open the Spell Wheel, point at your spell and release. Press V to cast the selected spell. These are the default bindings. Search Controls for Spell Wheel Hold and Cast Selected Spell if you changed them or another mod shares the key. Start somewhere safe, then add a second spell for movement, recovery or another useful effect."
+      "text": "Equip the journal in the Spell Book slot in Curios. Hold R to open the Spell Wheel, point at your spell and release. Press V to cast the selected spell. Search Controls for Spell Wheel Hold and Cast Selected Spell if the default keys clash with another mod. Iron’s Spells and Ars Nouveau draw from the same mana pool in TNK3. Set aside enough mana for a recovery or movement spell."
     },
     {
       "id": "craft-scrolls",
@@ -49,9 +49,16 @@
       "id": "forge-empty",
       "title": "The Scroll Forge has no output",
       "text": "Check that the focus matches the spell’s school and that the ink meets its minimum rarity. Common Ink works for Firebolt. Heal is a Holy spell and starts at Uncommon, so it needs a Divine Pearl and at least Uncommon Ink."
+    },
+    {
+      "id": "casting-scrolls",
+      "title": "A scroll asks for mana",
+      "text": "TNK3 enables full scroll casting costs through Ars ’n Spells. Casting straight from a scroll consumes the scroll and charges the spell’s mana cost. Inscribe a scroll at the Inscription Table when you want to keep casting the spell."
     }
   ],
   "links": [
+    { "label": "Spellcasting and shared mana", "path": "guides/spellcasting/" },
+    { "label": "Spell tooltip reference", "path": "guides/tooltips/#spell" },
     { "label": "Skilltree planner", "path": "skills/" },
     { "label": "Origins and titles", "path": "mechanics/#origins" },
     { "label": "Iron’s Spells progression guide", "path": "https://iron.wiki/progression/" },

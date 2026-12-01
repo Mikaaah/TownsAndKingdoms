@@ -1,0 +1,59 @@
+{
+  "title": "Spellcasting and shared mana",
+  "description": "Equip your first spell loadout, build Ars Nouveau glyph chains, and use the Glyph Press and Spell Loom to cast across both systems.",
+  "icon": "bookopen",
+  "keywords": ["Ars Nouveau", "Iron’s Spells ’n Spellbooks", "Ars ’n Spells", "Resonant Arcana", "shared mana", "Source", "arcane anvil", "Glyph Press", "Spell Loom", "Firebolt", "Heal", "Harvest", "Arcane Step"],
+  "materials": [
+    { "label": "Flimsy Journal", "item": "irons_spellbooks:copper_spell_book", "description": "An early Iron’s spell book. Inscribe a spell scroll and equip the journal in Curios." },
+    { "label": "Novice Spell Book", "item": "ars_nouveau:novice_spell_book", "description": "Write and cast Tier 1 Ars spells." },
+    { "label": "Glyph Press", "item": "ars_n_spells:glyph_press", "description": "Convert an eligible Iron’s scroll into a learnable Ars glyph." },
+    { "label": "Spell Loom", "item": "ars_n_spells:spell_loom", "description": "Bind a written Ars spell onto a Blank Scroll for an Iron’s spell book." }
+  ],
+  "steps": [
+    {
+      "id": "shared-mana",
+      "title": "Plan around one mana bar",
+      "text": "Ars ’n Spells uses Iron’s mana bar for both mods in TNK3. Every cast draws from that pool, including casting directly from an Iron’s scroll. Max Mana gives you room for expensive spells, and Mana Regeneration helps between casts. Ars Source is the resource your Source Jars collect for machines and rituals."
+    },
+    {
+      "id": "choose-spells",
+      "title": "Pick spells for damage, recovery and movement",
+      "text": "Firebolt deals damage and sets its target on fire. Heal restores your own health when the cast finishes, and Fortify gives temporary absorption hearts to you and nearby allies. For movement, look for Resonant Arcana’s Arcane Step, which blinks toward clear ground along your aim. Check mana cost, cast time and cooldown in the spell tooltip. The Arcane Anvil raises a scroll’s level with matching ink."
+    },
+    {
+      "id": "combine-glyphs",
+      "title": "Start an Ars chain with a form",
+      "text": "The first glyph tells the spell where to act. Projectile delivers the following glyphs when it hits, while Touch acts on a nearby block or creature and Self acts on you. Start with Projectile followed by Harm for ranged damage. Learn Harvest and Pickup, then use Touch followed by Harvest and Pickup to gather ripe crops and collect their drops. Heal is Tier 2 and uses some of the healed player’s food reserves."
+    },
+    {
+      "id": "glyph-press",
+      "title": "Turn an Iron’s scroll into an Ars glyph",
+      "text": "Load a filled Iron’s scroll, a Blank Glyph Plate and Source Gems into the Glyph Press. Feed the press from a nearby Source Jar or a Source Relay. Preview the cost, start the job and use the finished glyph to learn it. The imported glyph keeps the scroll’s spell and level. Its rarity determines the Ars tier, so check that your book supports it. Look in the imported glyph library to select a learned spell and level."
+    },
+    {
+      "id": "spell-loom",
+      "title": "Put an Ars spell on the Iron’s Spell Wheel",
+      "text": "Place a written Ars spell from a spell book, focus or parchment into the Spell Loom and add an Ars ’n Spells Blank Scroll. Choose a name and inscribe it, then bind the result to your Iron’s spell book at the Inscription Table. Equip the book in Curios and choose the spell from the Spell Wheel."
+    }
+  ],
+  "tips": [
+    {
+      "id": "glyph-automation",
+      "title": "An imported glyph does not fire from a turret or rune",
+      "text": "Imported Iron’s glyphs require a player caster. Build your automated Ars spells with glyphs supported by that caster, such as Touch, Harvest and Pickup in a harvesting turret."
+    },
+    {
+      "id": "spell-unlearned",
+      "title": "The spell is marked Unlearned",
+      "text": "Check the spell’s discovery requirement before spending ink or converting a scroll. Compare the tooltip with the relevant spell quest or JEI entry, then unlock the spell before trying it in either book."
+    }
+  ],
+  "links": [
+    { "label": "Start with Iron’s Spells", "path": "guides/irons-spells/" },
+    { "label": "Start with Ars Nouveau", "path": "guides/ars-nouveau/" },
+    { "label": "Spell tooltip reference", "path": "guides/tooltips/#spell" },
+    { "label": "Glyph tooltip reference", "path": "guides/tooltips/#glyph" },
+    { "label": "Ars ’n Spells 3.4.2 release", "path": "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells/files/9699893" },
+    { "label": "Ars ’n Spells Glyph Press reference", "path": "https://github.com/otectus/ars-n-spells/blob/main/docs/3.4.0/glyph-press.md" }
+  ]
+}

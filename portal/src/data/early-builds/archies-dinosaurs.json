@@ -1,0 +1,54 @@
+{
+  "title": "Find and tame Archie’s dinosaurs",
+  "description": "Make Archie’s Guidebook, tame your first Lushsaur, and learn what to bring for the dinosaurs in other biomes.",
+  "icon": "horn",
+  "keywords": ["archie", "archie's dinosaurs", "dinosaur", "tame", "ride", "amber", "totem", "lushsaur", "therimoss", "coralosaur", "obsidiceratops", "sculkraptor", "chorusoatl", "sculksaur"],
+  "materials": [
+    { "label": "Book", "item": "minecraft:book", "count": 1, "description": "Craft the Guidebook or trade the Book to Archie." },
+    { "label": "Kelp", "item": "minecraft:kelp", "count": 1, "description": "For crafting the Guidebook." },
+    { "label": "Cobblestone", "item": "minecraft:cobblestone", "count": 1, "description": "For crafting the Guidebook." },
+    { "label": "Glow Berries", "item": "minecraft:glow_berries", "count": "5+", "description": "Bring extra for the first Lushsaur. The fifth successful feed starts the taming rolls." },
+    { "label": "Saddle", "item": "minecraft:saddle", "count": 1, "description": "Equip it after taming to ride the Lushsaur." }
+  ],
+  "steps": [
+    {
+      "id": "guidebook",
+      "title": "Make Archie’s Guidebook",
+      "text": "Combine a Book, Cobblestone and Kelp in any crafting grid. Archie can also swap one Book for a Guidebook. Look for his chat message while exploring dinosaur habitats. Interact with him for local hints, ask him to follow you or browse his trades. Spotting, defeating and taming dinosaurs unlocks additional trades."
+    },
+    {
+      "id": "lushsaur",
+      "title": "Tame and saddle a Lushsaur",
+      "text": "Search Lush Caves for a Lushsaur den. Crouch as you approach and feed it Glow Berries while it is above ground. From the fifth accepted berry onward, each feed has a one-in-five chance to tame it. Look for hearts, then equip a Saddle. Feed two tamed adults Glow Berries to get an egg."
+    },
+    {
+      "id": "therimoss-coralosaur",
+      "title": "Meet the jungle and reef dinosaurs",
+      "text": "Find Therimoss in jungle biomes. Set out a pile of food blocks, such as Melons or Pumpkins, and feed it Bamboo by hand after it has eaten at least two blocks. In Warm Oceans and Hybrid Aquatic coral reefs, check for bubbles rising from the seabed. Follow them to a buried Coralosaur and feed its head five servings of Coral Stew. Make the stew with Tube Coral, Fire Coral and Bubble Coral across a row and a Bowl underneath the Fire Coral. Both dinosaurs can use a Saddle after taming."
+    },
+    {
+      "id": "obsidiceratops-chorusoatl",
+      "title": "Find mounts in the Nether and End",
+      "text": "Search Crimson Forests and Soul Sand Valleys for Obsidiceratops. Feed Magma Blocks while it is calm and glowing with lava. Taming has a one-in-ten chance per feed from the fourteenth accepted block. On the outer End islands, crouch near a landed Chorusoatl with Chorus Fruit and feed it. Saddle a tamed Chorusoatl and use jump to take off."
+    },
+    {
+      "id": "deep-dark",
+      "title": "Explore the Deep Dark",
+      "text": "Look for a Sculkraptor nest in the Deep Dark. Hatch its egg where both block light and sky light are 5 or lower to raise your own raptor, then use a Raptor Talon to direct it. For the Sculksaur boss, let a Warden emerge in an Ancient City and give it time to draw the boss out. Aim arrows at the growths on the Sculksaur’s back to weaken its protection before closing in."
+    },
+    {
+      "id": "amber-and-totems",
+      "title": "Collect Amber and unlock Totems",
+      "text": "Mine Amber Ore in Overworld meteor craters and check fossil dig sites in desert and badlands biomes. A stone pickaxe can mine Amber Ore, and Fortune applies to its drops. Use the Guidebook to track mastery. A Master advancement unlocks that dinosaur’s Totem recipe. Craft the Totem with Amber and use the matching dinosaur material to power it, such as a Lush Core for the Lush Totem."
+    }
+  ],
+  "tips": [
+    { "id": "no-dinosaurs", "title": "Where should I keep looking?", "text": "Look in more of the matching habitat. Lushsaur, Therimoss, Coralosaur and Obsidiceratops have structures generated with the terrain, so areas first explored before the mod was installed can lack their sites." },
+    { "id": "feeding", "title": "The Lushsaur will not accept berries", "text": "Approach while crouching and wait for it to come out of camouflage. Feed it while it is above ground." }
+  ],
+  "links": [
+    { "label": "Official Archie’s Dinosaurs wiki", "path": "https://www.archieblocks.com/wiki/" },
+    { "label": "Archie’s Dinosaurs 1.0.8 for NeoForge", "path": "https://www.curseforge.com/minecraft/mc-mods/archies-dinosaurs/files/9723792" },
+    { "label": "Towns & Kingdoms dimensions", "path": "dimensions/" }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Relics and Artifacts",
+  "description": "Find wearable treasures, equip them in Curios, and learn how Relics and Reliquified Artifacts grow with use.",
+  "icon": "satchel",
+  "keywords": ["Relics", "Artifacts", "Reliquified Artifacts", "Curios", "Mimic", "campsite", "Cloud in a Bottle", "Research Relic Under Cursor", "ability XP", "rank points", "constellation", "stacking group"],
+  "materials": [
+    { "label": "A relic or artifact", "icon": "media/quest-icons/satchel.png", "description": "Start with a treasure from exploration or a piece of identified accessory loot." },
+    { "label": "Cloud in a Bottle", "item": "artifacts:cloud_in_a_bottle", "description": "An example to look for. Its Air Jump ability gains experience when you use an extra jump." }
+  ],
+  "steps": [
+    {
+      "id": "find-treasures",
+      "title": "Find your first accessory",
+      "text": "Relics adds its own treasures to loot pools. Artifacts adds wearables you can find through exploration, including structure chests, archaeology and underground campsites. A Mimic can be waiting where a campsite chest would appear. Defeat it to claim an artifact. TNK3 can also roll relics and artifacts in its unidentified accessory pools."
+    },
+    {
+      "id": "equip-curio",
+      "title": "Equip it in Curios and inspect it",
+      "text": "Use the Curios button in your inventory and match the item to its listed slot. Reliquified Artifacts gives compatible Artifacts items the Relics ability and leveling screens. Hover over the item and hold the Research Relic Under Cursor binding to see its abilities. Check Controls under Relics for that binding and the Active Abilities Menu."
+    },
+    {
+      "id": "level-and-research",
+      "title": "Level the relic through its own abilities",
+      "text": "Open an unlocked ability and look at Ability Experience Sources to see which actions count for that item. Those actions earn relic XP, which automatically strengthens unlocked abilities as the relic levels up. Locked abilities can require a certain level, rank or a constellation in the research screen. For constellation research, match the star pattern to the ability illustration and check the connection hints around each star."
+    },
+    {
+      "id": "compare-copies",
+      "title": "Compare copies before ranking up",
+      "text": "Shattering a spare copy of the same relic gives rank points. Raising the rank increases its maximum level and can help open more abilities. Read the rank and ability screens before using a spare copy. If you equip more than one, inspect the stacking tooltip. Depending on the stat, copies may have diminishing returns, use only the best value or trigger independently."
+    }
+  ],
+  "tips": [
+    {
+      "id": "ability-inactive",
+      "title": "An ability is not gaining experience",
+      "text": "Check that the item is equipped in the correct Curios slot and that the ability is unlocked and enabled. Open Ability Experience Sources and check for rank and action requirements. Relic XP is tracked per item. Vanilla XP can pay for research hints and attribute rerolls."
+    },
+    {
+      "id": "mimic-farms",
+      "title": "A Drygmy setup will not farm the Mimic",
+      "text": "TNK3 blocks Artifacts Mimics from Containment Jars and Drygmy farming. Explore underground campsites or check the artifact's other loot sources."
+    }
+  ],
+  "links": [
+    { "label": "Unidentified accessory pools", "path": "loot/pools/" },
+    { "label": "Epic Fight and Curios compatibility", "path": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-relics-artifacs/files/9384906" },
+    { "label": "Relics progression update", "path": "https://www.curseforge.com/minecraft/mc-mods/relics-mod/files/9916916" },
+    { "label": "Relics build used in TNK3", "path": "https://www.curseforge.com/minecraft/mc-mods/relics-mod/files/9929862" },
+    { "label": "Artifacts loot and exploration", "path": "https://www.curseforge.com/minecraft/mc-mods/artifacts" },
+    { "label": "Reliquified Artifacts integration", "path": "https://www.curseforge.com/minecraft/mc-mods/reliquified-artifacts" }
+  ]
+}

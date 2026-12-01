@@ -41,8 +41,8 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
   <div class="prose">
     <section id="files">
       <h2>Choose the matching files</h2>
-      <p>The <a href={RELEASE_1_0_1.serverDownload}>full 1.0.1 Personal Server package</a> is the base installation. For newer releases, see the <a href={href(RELEASE_PATH)}>{PACK_VERSION} release notes</a> before applying a server update. The <a href={CLIENT_DOWNLOAD}>{PACK_VERSION} CurseForge profile</a> is the current client download.</p>
-      <p>Extract the dedicated package. Use the extracted <code>TNK3-1.0.1-Personal-Server/</code> folder as your server root. If you already have a world, follow the <a href="#update">update instructions</a> before starting it.</p>
+      <p>Use a dedicated server package for the pack version your players run. The <a href={CLIENT_DOWNLOAD}>{PACK_VERSION} CurseForge profile</a> is the current client download. The <a href={href(RELEASE_PATH)}>release notes</a> explain how to use the 1.0.3 overwrite with the <a href={RELEASE_1_0_1.serverDownload}>1.0.1 Personal Server base package</a>.</p>
+      <p>Extract the dedicated package to your server root. If you already have a world, follow the <a href="#update">update instructions</a> before starting it.</p>
     </section>
     <section id="java">
       <h2>Check Java 21</h2>
@@ -62,23 +62,21 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
       <ol>
         <li>Run the startup script or start the server from the panel. Read the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>. If you agree, set <code>eula=true</code> in the generated <code>eula.txt</code> and start again.</li>
         <li>Set heap size in your panel if it manages Java memory. For direct launches, the package sets <code>-Xms4G</code> and <code>-Xmx8G</code> in <code>user_jvm_args.txt</code>. Leave memory for the operating system and Java’s non-heap allocations.</li>
-        <li>Wait for <code>Done</code> in the console. Join with a 1.0.1 client using the host’s address and game port. For self-hosting, allow the configured game port through your firewall and router as needed. Minecraft Java defaults to TCP 25565.</li>
+        <li>Wait for <code>Done</code> in the console. Join with a client on the same pack version using the host’s address and game port. Minecraft Java uses TCP 25565 by default.</li>
       </ol>
     </section>
     <section id="update">
-      <h2>Update an existing server to 1.0.1</h2>
-      <p>Stop the 1.0.0 server and back up the entire installation, including the folder named by <code>level-name</code> in <code>server.properties</code>. That folder holds dimension saves, player data, world datapacks and per-world mod configuration.</p>
+      <h2>Update an existing server</h2>
+      <p>Stop the server and back up the installation, including the folder named by <code>level-name</code> in <code>server.properties</code>. That folder holds dimension saves, player data, world datapacks and per-world mod configuration.</p>
       <h3>Full server package</h3>
       <ol>
-        <li>Extract the <a href={RELEASE_1_0_1.serverDownload}>full 1.0.1 server package</a> into a fresh directory.</li>
+        <li>Extract the server package for your target version into a fresh directory. Check its release notes for the required loader and any extra steps.</li>
         <li>Copy in the entire existing world folder, <code>server.properties</code>, <code>whitelist.json</code>, <code>ops.json</code> and any <code>banned-players.json</code> or <code>banned-ips.json</code> you use. Confirm <code>level-name</code> points to the copied world.</li>
-        <li>Reapply your server-specific settings, such as the port, the MiniMOTD file and any custom values in mod configs, to the 1.0.1 files. Point the panel or startup script at the new directory and select Java 21.</li>
+        <li>Reapply server-specific settings such as the port, MiniMOTD and custom mod settings to the updated files. Point the panel or startup script at the new directory and select Java {JAVA_VERSION}.</li>
       </ol>
-      <h3>Universal overwrite ZIP</h3>
-      <p>If you have the universal overwrite ZIP for 1.0.1, extract it over the existing 1.0.0 server root with the server stopped. Merge the archive’s directories in place and accept file replacements. Keep the world, mods, <code>kubejs/assets</code> and local scripts in the existing installation.</p>
-      <p>Start the server and join with the updated 1.0.1 client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
-      <p>For an existing world, apply the new skeleton balance from the server console:</p>
-      <div class="command"><pre><code>gamerule skeletonMoreMelee 15</code></pre><button type="button" data-copy-code="gamerule skeletonMoreMelee 15" aria-label="Copy the skeleton balance command">Copy</button></div>
+      <h3>Server overwrite ZIP</h3>
+      <p>Check that your current server version matches the overwrite ZIP’s required base. Follow the ZIP’s README for the directories to merge and the JARs to remove or replace. The <a href={href(`${RELEASE_PATH}#updating`)}>1.0.3 update instructions</a> name the matching base and README.</p>
+      <p>Start the server and join with the matching client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
     </section>
     <section id="motd">
       <h2>Change the server list MOTD and icon</h2>

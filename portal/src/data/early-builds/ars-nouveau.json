@@ -58,7 +58,7 @@
     {
       "id": "first-glyph",
       "title": "Write a spell and learn more glyphs",
-      "text": "Start a spell with a Form such as Projectile, then add an Effect such as Harm. Name and save the spell, select it, then use the book to cast it. To learn another glyph, use the spell book on a Scribe’s Table, select the glyph, and supply the displayed ingredients. Use the finished Glyph to learn it."
+      "text": "Start a spell with a Form such as Projectile, then add an Effect such as Harm. Name and save the spell, select it, then use the book to cast it. To learn another glyph, use the spell book on a Scribe’s Table, select the glyph, and supply the displayed ingredients. Use the finished Glyph to learn it. Ars casts draw from the same personal mana bar as Iron’s Spells in TNK3."
     },
     {
       "id": "source-gems",
@@ -68,7 +68,7 @@
     {
       "id": "source-farm",
       "title": "Collect Source from crop growth",
-      "text": "Plant a crop patch, put the Agronomic Sourcelink alongside it, and place a Source Jar next to the Sourcelink. Put the Imbuement Chamber on the other side of the jar. Growing crops feed the Sourcelink, the jar stores its output, and the nearby chamber draws from the jar. Use an Amethyst Block in the chamber when you want a Source Gem Block, which crafts back into four gems.",
+      "text": "Plant a crop patch, put the Agronomic Sourcelink alongside it, and place a Source Jar next to the Sourcelink. Put the Imbuement Chamber on the other side of the jar. Crop and tree growth within 15 blocks feeds the Sourcelink, which sends Source into jars within five blocks. The nearby chamber draws from the jar. Use an Amethyst Block in the chamber when you want a Source Gem Block, which crafts back into four gems.",
       "figure": {
         "src": "media/early-builds/ars-source.webp",
         "width": 880,
@@ -90,6 +90,8 @@
     }
   ],
   "links": [
+    { "label": "Spellcasting and shared mana", "path": "guides/spellcasting/" },
+    { "label": "Glyph tooltip reference", "path": "guides/tooltips/#glyph" },
     {
       "label": "Ars Nouveau in-game book reference",
       "path": "https://ars.guide/book/"

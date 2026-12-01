@@ -10,6 +10,7 @@ const guideEntries = [
 const articleEntries = [
   ['guides/walking-machines/','Build a walking machine','Let It Walk, Aeronautics, Chapter VI, Light Engineering, Reinforced Mechanisms and walker controls.'],
   ['features/','Features and world showcase','Exploration, building, combat, magic and factory automation.'],
+  ['guides/tooltips/','Spells, glyphs and enchantments','English tooltip reference for spell effects, Ars glyphs, enchanted books and pack level caps.'],
   ['guides/epic-fight/','Epic Fight combat','Light, heavy, sprint and jump attacks, weapon innate skills, skill books, Skill Editor, dodge, parry, Demolition Leap, stagger and Combat Punchy automatic switching.'],
   ['guides/tutorial/','In-game tutorial','Quest Book, Story progression, quest rewards, JEI recipe lookup, claiming, travel, Lootr, Ultimine, combat, character progression and spells.'],
   ['tutorials/','Build guides','Tutorials for Cobblestone Generators, tree farms, AE2, Nuclear, Riftborne, Iron’s Spells, Ars Nouveau, Witchery, Thaumaturge, Let It Walk, portals and boss respawning.'],
@@ -22,7 +23,7 @@ const articleEntries = [
   ['releases/1-0-1/','TNK3 1.0.1 release notes','CurseForge client and full server downloads, Makeshift Mechanism craft crash, Combat Punchy, Curios, Deepslate Vault and teleport cooldowns.'],
   ['custom-mods/','Pack-exclusive mods and mechanics','Progression, Workshop, Unidentified Loot, Resonant Arcana, Flow Control, Wildshape, Combat Punchy, Combat Afloat and Alchemical Lasers.'],
   ['guides/server-setup/','Dedicated server setup and administration','Minecraft 1.21.1, NeoForge, Java 21, server files, installation, memory, BisectHosting and code Mika.'],
-  ['guides/server-setup/#update','Update a dedicated server','Upgrade from 1.0.0 to 1.0.1, full server pack, overwrite patch, copy world and player data, backup, rollback.'],
+  ['guides/server-setup/#update','Update a dedicated server','Match client and server pack versions, replace mods and configs, apply an overwrite patch, back up your world and player data.'],
   ['guides/server-setup/#motd','Change the server MOTD and icon','MiniMOTD, MiniMessage, server list description, colors, server-icon.png, server.properties.'],
   ['guides/server-setup/#settings','Customize server settings','Whitelist, difficulty, view distance, simulation distance, permissions, FTB Essentials and teleport cooldowns.'],
   ['guides/player-shops/','Player shops','Shop Teleporter, Trading Hub, market, Create shops, Table Cloth, Stock Ticker and selling items.'],
@@ -33,7 +34,7 @@ const articleEntries = [
   ['faq/','Frequently asked questions','Getting started, server access, recipes, shops, character progression and troubleshooting.']
 ];
 export function buildSearchDocuments(datasets, base) {
-  const { weapons=[], recipes=[], mods=[], chapters=[], bosses=[], skills={}, mechanics={}, families=[], eyes=[], productionRules=[], buildGuides=[] }=datasets;
+  const { weapons=[], recipes=[], mods=[], chapters=[], bosses=[], skills={}, mechanics={}, families=[], eyes=[], productionRules=[], buildGuides=[], tooltips=[] }=datasets;
   const docs=[];
   const add=(category,id,name,description,url,subtitle='',extra={})=>docs.push({_key:category+':'+id,category,id,name:clean(name)||words(id),description:clean(description),url,subtitle:clean(subtitle),...extra});
   for(const w of weapons)add('Weapons',w.id,w.name,[w.styleName,w.archetype,w.grip,w.modName].join(' '),base+'weapons/#item='+encodeURIComponent(w.id),w.modName+' · '+w.styleName,{mod:w.modName,style:w.styleName});
@@ -47,6 +48,11 @@ export function buildSearchDocuments(datasets, base) {
   for(const n of skills.nodes||[])add('Skills',n.id,n.title,n.description,base+'skills/#node='+encodeURIComponent(n.id),n.branch+' · '+n.cost+' point'+(n.cost===1?'':'s'));
   for(const [id,title,description]of guideEntries)add('Guides',id,title,description,base+'guides/#'+id,'Practical handbook');
   for(const [route,title,description]of articleEntries)add('Guides',route,title,description,base+route,'Official handbook');
+  const tooltipCategories = {spell:'Spells',glyph:'Glyphs',enchantment:'Enchantments'};
+  for(const entry of tooltips){
+    const anchor=`${entry.kind}-${entry.id.replace(':','-')}`;
+    add(tooltipCategories[entry.kind],entry.id,entry.name,[entry.description,entry.source,entry.id],base+'guides/tooltips/#'+anchor,entry.source);
+  }
   for(const guide of buildGuides){
     const route='guides/'+guide.id+'/';
     add('Guides',route,guide.title,[guide.description,guide.keywords,guide.materials],base+route,'Build guide');

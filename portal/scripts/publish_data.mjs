@@ -14,6 +14,7 @@ for(const key of ['weapons','recipes','mods','bosses','skills','ponder','mechani
  try { datasets[key] = JSON.parse(await readFile(resolve(destination,key+'.json'),'utf8')); } catch { datasets[key] = ['skills','ponder','mechanics'].includes(key)?{}:[]; }
 }
 datasets.chapters=JSON.parse(await readFile(resolve(source,'chapter-questlines.json'),'utf8'));
+datasets.tooltips=JSON.parse(await readFile(resolve(source,'tooltips.json'),'utf8'));
 try { datasets.families=JSON.parse(await readFile(resolve(source,'recipe-families.json'),'utf8')); } catch {datasets.families=[];}
 try { datasets.eyes=JSON.parse(await readFile(resolve(source,'end-eyes.json'),'utf8')); } catch {datasets.eyes=[];}
 try { datasets.productionRules=JSON.parse(await readFile(resolve(source,'production-rules.json'),'utf8')); } catch {datasets.productionRules=[];}

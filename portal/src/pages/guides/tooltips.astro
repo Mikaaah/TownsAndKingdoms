@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { href } from '../../lib/data';
+import tooltips from '../../data/tooltips.json';
+import { PACK_VERSION } from '../../data/release';
+
+const sections = [
+  { id: 'spell', label: 'Spells' },
+  { id: 'glyph', label: 'Ars glyphs' },
+  { id: 'enchantment', label: 'Enchantments' },
+];
+const sources = [...new Set(tooltips.map(tooltip => tooltip.source))].sort((a, b) => a.localeCompare(b));
+const caps = [
+  ['Protection, Blast Protection, Fire Protection, Projectile Protection, Sharpness, Power', 'VII'],
+  ['Fortune, Looting', 'V'],
+  ['Efficiency, Unbreaking', 'X'],
+  ['Quick Charge', 'IV'],
+];
+---
+
+<Layout title="Spells, glyphs and enchantments" description="Look up spell effects, Ars glyphs and enchantments from TNK3’s English in-game tooltips.">
+  <p class="eyebrow">Handbook / Reference</p>
+  <h1>Spells, glyphs and enchantments</h1>
+  <p class="intro">Look up what an effect does before spending mana, ink or experience. This reference uses the English tooltip text shipped in {PACK_VERSION}.</p>
+  <nav class="toc-inline" aria-label="Reference sections">
+    {sections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
+    <a href="#pack-rules">Pack rules</a>
+  </nav>
+
+  <section id="pack-rules" class="section" aria-labelledby="pack-rules-heading">
+    <h2 id="pack-rules-heading">Using enchantments in TNK3</h2>
+    <p>Hover over an enchanted book in game to read its effect. Use JEI to check applicable recipes, and check the enchanting table or anvil for the options available to your item.</p>
+    <p>Apothic Enchanting applies these level caps in {PACK_VERSION}.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Enchantments</th><th scope="col">Cap</th></tr></thead>
+        <tbody>{caps.map(([effects, cap]) => <tr><th scope="row">{effects}</th><td>{cap}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Use the <a href={href('guides/spellcasting/')}>spellcasting guide</a> for mana and casting, or the <a href={href('guides/apotheosis/')}>Apotheosis guide</a> for gear, gems and reforging.</p>
+  </section>
+
+  <div class="lookup" data-tooltip-controls hidden>
+    <label>Search effects <input type="search" data-tooltip-search placeholder="Name, effect or ID" /></label>
+    <label>Mod <select data-tooltip-source><option value="">All mods</option>{sources.map(source => <option value={source}>{source}</option>)}</select></label>
+    <p role="status" data-tooltip-status>{tooltips.length} effects</p>
+  </div>
+
+  {sections.map(({ id, label }) => (
+    <section id={id} class="section tooltip-section" data-tooltip-section aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`}>{label}</h2>
+      <dl class="tooltip-list">
+        {tooltips.filter(tooltip => tooltip.kind === id).map(tooltip => (
+          <div id={`${id}-${tooltip.id.replace(':', '-')}`} data-tooltip-entry data-source={tooltip.source} data-effect-id={tooltip.id}>
+            <dt>{tooltip.name} <span>{tooltip.source}</span></dt>
+            <dd>{tooltip.description}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</Layout>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('[data-tooltip-controls]');
+  const search = controls?.querySelector<HTMLInputElement>('[data-tooltip-search]');
+  const source = controls?.querySelector<HTMLSelectElement>('[data-tooltip-source]');
+  const status = controls?.querySelector<HTMLElement>('[data-tooltip-status]');
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-tooltip-section]')].map(section => ({
+    section,
+    entries: [...section.querySelectorAll<HTMLElement>('[data-tooltip-entry]')].map(element => ({
+      element,
+      searchable: `${element.textContent} ${element.dataset.effectId}`.toLowerCase(),
+    })),
+  }));
+
+  function filterEffects() {
+    const words = search?.value.trim().toLowerCase().split(/\s+/).filter(Boolean) ?? [];
+    let total = 0;
+    for (const { section, entries } of groups) {
+      let visible = 0;
+      for (const { element, searchable } of entries) {
+        const match = (!source?.value || element.dataset.source === source.value) && words.every(word => searchable.includes(word));
+        element.hidden = !match;
+        if (match) visible++;
+      }
+      section.hidden = !visible;
+      total += visible;
+    }
+    if (status) status.textContent = total ? `${total} ${total === 1 ? 'effect' : 'effects'}` : 'No matching effects';
+  }
+
+  if (controls) controls.hidden = false;
+  search?.addEventListener('input', filterEffects);
+  source?.addEventListener('change', filterEffects);
+  filterEffects();
+</script>
+
+<style>
+  .lookup { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 16px; max-width: 760px; margin: 24px 0; }
+  .lookup label { display: grid; gap: 5px; }
+  .lookup :is(input, select) { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; }
+  .lookup p { color: var(--muted); grid-column: 1 / -1; margin: 0; }
+  .lookup[hidden], .tooltip-section[hidden], .tooltip-list [hidden] { display: none; }
+  .tooltip-list { margin: 0; }
+  .tooltip-list > div { padding: 12px 0; border-top: 1px solid var(--border); }
+  .tooltip-list > div:target { padding-inline: 12px; background: var(--surface-raised); }
+  .tooltip-list dt { font-weight: 650; }
+  .tooltip-list dt span { display: inline-block; margin-inline-start: .45rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
+  .tooltip-list dd { margin: 3px 0 0; color: var(--muted); }
+  .tooltip-list > div, .tooltip-section, #pack-rules { scroll-margin-top: calc(var(--header-height) + 16px); }
+  @media (max-width: 580px) { .lookup { grid-template-columns: 1fr; } }
+</style>

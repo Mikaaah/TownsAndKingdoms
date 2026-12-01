@@ -1,0 +1,63 @@
+{
+  "title": "Apotheosis gear and gems",
+  "description": "Read affixes, socket gems, and use the Apotheosis workstations to improve equipment for your build.",
+  "icon": "hammer",
+  "keywords": ["Apotheosis", "Pinnacle", "World Tier", "affix", "socket", "gem purity", "invader", "Salvaging Table", "Reforging Table", "Gem Cutting Table", "Sigil of Withdrawal", "Chronicle of Shadows"],
+  "materials": [
+    { "label": "Book", "count": 1, "item": "minecraft:book", "description": "Combine with one Gold Ingot for the Chronicle of Shadows." },
+    { "label": "Gold Ingot", "count": 1, "item": "minecraft:gold_ingot" },
+    { "label": "Salvaging Table", "count": 1, "item": "apotheosis:salvaging_table", "description": "Breaks down unwanted affix gear and gems." },
+    { "label": "Gem Cutting Table", "count": 1, "item": "apotheosis:gem_cutting_table", "description": "Improves the purity of gems you plan to use." }
+  ],
+  "steps": [
+    {
+      "id": "read-your-drops",
+      "title": "Read your gear before equipping it",
+      "text": "Affixes are bonuses rolled on equipment. Rarity sets the pool and strength of its rolls. Read the actual bonuses and any gem sockets before keeping an item. A weapon with bonuses that fit your moveset or an armor piece with a useful defense can be worth keeping through several upgrades. Take sealed drops to an Identifier to reveal the equipment first."
+    },
+    {
+      "id": "world-tier",
+      "title": "Understand Pinnacle in TNK3",
+      "text": "TNK3 sets Apotheosis to Pinnacle automatically. The usual World Tier advancement ladder can appear in the Chronicle of Shadows. Character progression and loot sources still shape the equipment you find. Apothic Invaders can announce their arrival with a message, sound and light beam. TNK3 lowers their spawn rates and tones down their equipment and combat bonuses."
+    },
+    {
+      "id": "socket-gems",
+      "title": "Match the gem to the item",
+      "text": "Gem tooltips list compatible gear and the effect for each slot or weapon type. Combine a compatible gem with equipment that has an open socket at a Smithing Table, or pick up the gem and right-click the equipment in your inventory. A Sigil of Socketing can add space where the item allows it. A Sigil of Withdrawal at a Smithing Table returns the socketed gems."
+    },
+    {
+      "id": "make-workstations",
+      "title": "Turn spare drops into upgrades",
+      "text": "Crush spare gems under a falling anvil for your first Gem Dust, then build a Salvaging Table. It turns unwanted affix gear into rarity materials. Check gem upgrade recipes in JEI and use the Gem Cutting Table to raise purity. A Reforging Table uses rarity materials and Sigils of Rebirth to offer new affix rolls. Check the preview and recover valuable gems before committing to a reforge."
+    }
+  ],
+  "tips": [
+    {
+      "id": "salvage-output",
+      "title": "Which salvaging station should I use?",
+      "text": "Use the Apotheosis Salvaging Table for crafting materials for reforges and gem upgrades. Use Salvage at the TNK Identifier when you want credit toward manual appraisal. Review the output and cost before confirming either action."
+    },
+    {
+      "id": "reforge-rarity",
+      "title": "The Reforging Table offers no roll",
+      "text": "Check the equipment type, fuel, rarity material and your progression. TNK3 applies your unlocked rarity ceiling to reforging. Some special dungeon equipment can only be reforged at its existing rarity."
+    },
+    {
+      "id": "spawner-rules",
+      "title": "A spawner will not drop with Silk Touch",
+      "text": "TNK3 disables Silk Touch harvesting for spawners and removes several spawner runes, including the ones that ignore nearby players and disable mob AI. Use JEI to check which modifiers the pack makes available."
+    },
+    {
+      "id": "potion-charms",
+      "title": "A Potion Charm will not activate",
+      "text": "Equip the charm in Curios. The pack requires an equipped charm for its effect to run."
+    }
+  ],
+  "links": [
+    { "label": "Loot and appraisal", "path": "loot/" },
+    { "label": "Boss encounters", "path": "bosses/" },
+    { "label": "Relics and Artifacts", "path": "guides/relics-and-artifacts/" },
+    { "label": "Apotheosis mod guide", "path": "https://www.curseforge.com/minecraft/mc-mods/apotheosis" },
+    { "label": "Apotheosis build used in TNK3", "path": "https://www.curseforge.com/minecraft/mc-mods/apotheosis/files/8993983" }
+  ]
+}

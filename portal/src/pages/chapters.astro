@@ -192,7 +192,7 @@ function boardEdges(chapter: Chapter) {
                 <summary>What you’ll build</summary>
                 <div class="chapter-info-body">
                   <p>{info.purpose}</p>
-                  {chapter.number === 10 && <p>Complete <strong>Chapter IX | Completed</strong> in The Story to open this chapter. After you craft the <a href="#quest-2B78AB16ED738866">Creation Core</a>, check off <strong>Chapter Completed</strong> here. Then finish <strong>Chapter X | Completed</strong> in The Story to raise the character ceiling to 100 and earn 5,000 character XP. Its <strong>Beyond the Forge</strong> finale awards the Monarch title and cape.</p>}
+                  {chapter.number === 10 && <p>Complete <strong>Chapter IX | Completed</strong> in The Story to open this chapter. After you craft the <a href="#quest-2B78AB16ED738866">Creation Core</a>, check off <strong>Chapter Completed</strong> here. Finish <strong>Chapter X | Completed</strong> in The Story to raise the character ceiling to 100 and earn 15,000 character XP. The <strong>Beyond the Forge</strong> finale awards another 20,000 character XP, the Monarch title and its cape.</p>}
                   {info.machines.length > 0 && <p class="chapter-machines">
                     <strong>{info.machineSource ? `Machines using ${info.machineSource}` : 'Machines'}</strong>
                     {info.machines.map(machine => machine.title).join(' · ')}
