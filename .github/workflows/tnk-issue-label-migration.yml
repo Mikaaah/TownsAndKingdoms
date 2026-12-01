@@ -31,7 +31,7 @@ jobs:
               "Authorization": "Bearer " + os.environ["GH_TOKEN"],
               "Accept": "application/vnd.github+json",
               "User-Agent": "tnk-issue-label-migration",
-              "X-GitHub-Api-Version": "2022-11-28",
+              "X-GitHub-Api-Version": "2026-03-10",
               "Content-Type": "application/json",
           }
           
@@ -97,4 +97,17 @@ jobs:
           used = {label["name"] for row in verified.values() for label in row["labels"]}
           print(f"Verified {len(plan['issues'])} issues and {len(plan['labels'])} canonical labels")
           print("Retired label definitions are ready to archive:", [name for name in plan["legacy"] if name not in used])
+          archived = 0
+          live_labels = {item["name"]: item for item in all_rows("/labels")}
+          for name in plan["legacy"]:
+              if name in used:
+                  raise RuntimeError(f"Legacy label still assigned: {name}")
+              if name not in live_labels or live_labels[name].get("archived_at"):
+                  continue
+              result = api("PATCH", "/labels/" + urllib.parse.quote(name, safe=""), {"archived": True})
+              if not result.get("archived_at"):
+                  raise RuntimeError(f"GitHub did not archive {name}")
+              archived += 1
+              time.sleep(1)
+          print(f"Archived {archived} legacy label definitions.")
           PY
