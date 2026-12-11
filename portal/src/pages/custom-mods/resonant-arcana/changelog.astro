@@ -1,0 +1,109 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { href } from '../../../lib/data';
+import changelog from '../../../data/resonant-arcana-changelog.html?raw';
+
+const overviewUrl = href('custom-mods/#resonant-arcana');
+const changelogUrl = href('custom-mods/resonant-arcana/changelog/');
+---
+<Layout title="Resonant Arcana changelog" description="Every Resonant Arcana change between 1.2.2 and 1.3.11 for NeoForge 1.21.1, with all 254 spells and the full Stellar audio update.">
+  <p class="eyebrow"><a href={href('custom-mods/')}>Custom mods</a> / Resonant Arcana</p>
+  <h1>Resonant Arcana changelog</h1>
+  <p class="intro">From 1.2.2 to 1.3.11, with the balance and effects rework, all 21 new spells, changes to all 233 returning spells, and the Stellar audio updates.</p>
+
+  <nav class="toc-inline mod-tabs" aria-label="Resonant Arcana sections">
+    <a href={overviewUrl}>Overview</a>
+    <a href={changelogUrl} aria-current="page">Changelog</a>
+  </nav>
+
+  <nav class="toc-inline" aria-label="Changelog contents">
+    <a href="#v1311">1.3.11 release</a>
+    <a href="#v131-development">Development history</a>
+    <a href="#v130">1.3.0 rework</a>
+    <a href="#v130-new-spells">New spells</a>
+    <a href="#v130-returning-spells">Returning spells</a>
+  </nav>
+
+  <article class="prose arcana-changelog" set:html={changelog}></article>
+</Layout>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>('#arcana-spell-search');
+  const filterBar = document.querySelector<HTMLElement>('#arcana-spell-filter');
+  const result = document.querySelector<HTMLElement>('#arcana-spell-count');
+
+  if (filter && filterBar && result) {
+    const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-arcana-spell-group]')].map(group => ({
+      group,
+      spells: [...group.querySelectorAll<HTMLElement>('.arcana-spell-list > li')].map(spell => ({
+        spell,
+        text: [...spell.querySelectorAll(':scope > strong, :scope > code')]
+          .map(label => label.textContent?.toLowerCase().replaceAll('_', ' '))
+          .join(' '),
+      })),
+    }));
+
+    filterBar.hidden = false;
+    filter.addEventListener('input', () => {
+      const query = filter.value.trim().toLowerCase().replaceAll('_', ' ');
+      let total = 0;
+      for (const { group, spells } of groups) {
+        let matches = 0;
+        for (const { spell, text } of spells) {
+          const match = text.includes(query);
+          spell.hidden = !match;
+          if (match) matches += 1;
+        }
+        total += matches;
+        group.hidden = matches === 0;
+        if (query && matches) group.open = true;
+      }
+      result.textContent = `${total} ${total === 1 ? 'spell' : 'spells'}`;
+    });
+
+    function openLinkedGroup() {
+      const item = document.getElementById(location.hash.slice(1));
+      const group = item?.closest<HTMLDetailsElement>('[data-arcana-spell-group]');
+      if (group && !group.open) {
+        group.open = true;
+        requestAnimationFrame(() => item?.scrollIntoView());
+      }
+    }
+
+    openLinkedGroup();
+    addEventListener('hashchange', openLinkedGroup);
+  }
+</script>
+
+<style>
+  .mod-tabs a[aria-current='page'] {
+    color: var(--text);
+    background: var(--surface-raised);
+    border-color: var(--accent);
+  }
+  .arcana-changelog :global(.table-wrap) { margin: 20px 0; }
+  .arcana-changelog :global(.table-wrap table) { margin: 0; border: 0; min-width: 425px; }
+  .arcana-changelog :global(.arcana-spell-group) {
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .arcana-changelog :global(.arcana-spell-group > summary) {
+    padding: 12px 16px;
+    color: var(--text);
+    font-weight: 550;
+    min-height: 44px;
+  }
+  .arcana-changelog :global(.arcana-spell-group[open] > summary) { margin: 0; }
+  .arcana-changelog :global(.arcana-spell-list) { margin: 0; padding: 0; list-style: none; }
+  .arcana-changelog :global(.arcana-spell-list > li) {
+    border-top: 1px solid var(--border-soft);
+    padding: 14px 16px;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .arcana-changelog :global(.arcana-spell-list > li > ul) { margin: 6px 0 0; padding-inline-start: 18px; }
+  .arcana-changelog :global(.arcana-spell-list > li code) { font-size: .83em; }
+  .arcana-changelog :global(#arcana-spell-filter[hidden]) { display: none; }
+</style>

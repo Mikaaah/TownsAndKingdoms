@@ -43,6 +43,12 @@ const categories=['Character & rewards','Factory & world','Combat & magic'];
         width="1456" height="250" loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
       </h3>
       <div class="custom-mod-content">
+       {entry.id === 'resonant-arcana' && (
+        <nav class="toc-inline custom-mod-tabs" aria-label="Resonant Arcana sections">
+         <a href={href('custom-mods/#resonant-arcana')} aria-current="page">Overview</a>
+         <a href={href('custom-mods/resonant-arcana/changelog/')}>Changelog</a>
+        </nav>
+       )}
        <p>{entry.summary}</p>
        <ul>{entry.details.map(detail => <li>{detail}</li>)}</ul>
        <div class="custom-mod-links">
@@ -93,6 +99,12 @@ const categories=['Character & rewards','Factory & world','Combat & magic'];
  }
  .custom-mod-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 550; }
  .custom-mod-links a:not(:first-child) { color: var(--muted); }
+ .custom-mod-tabs { margin: 0 0 16px; }
+ .custom-mod-tabs a[aria-current='page'] {
+  color: var(--text);
+  background: var(--surface-raised);
+  border-color: var(--accent);
+ }
  .callout p { margin: 0; }
  @media (max-width: 1080px) {
   .custom-mod-list { grid-template-columns: minmax(0, 1fr); }
