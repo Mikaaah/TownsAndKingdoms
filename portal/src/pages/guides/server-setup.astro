@@ -82,9 +82,8 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
     </section>
     <section id="preview-1-1-2">
       <h2>Apply the 1.1.2 Dragon R3 preview</h2>
-      <p><strong>Already running R2?</strong> Stop the server and close Minecraft. Back up and replace <code>kubejs/server_scripts/05_gameplay/04_ender_dragon.js</code> on each installation using the R3 hotfix, then restart. This changes the crystal waves and preserves spent waves on an existing dragon.</p>
-      <h3>Upgrading from 1.1.1</h3>
-      <p>Use the manual patches only on a complete 1.1.1 installation. Update any 1.1.0 server to 1.1.1 first. The November CB-1.1.3 build uses a different script layout and is incompatible. Both ZIPs contain changed files only and omit <code>mods/</code>. Extract them directly into the matching installation.</p>
+      <p><strong>Fresh client</strong> · Import the full R3 CurseForge ZIP into a new profile. Its manifest already selects the required mod versions. Skip the manual client patch.</p>
+      <p><strong>Existing 1.1.1 server or client</strong> · Apply the matching R3 patch directly to a complete 1.1.1 installation. Each patch includes all changes since 1.1.1. Both ZIPs omit <code>mods/</code> and require separate mod updates. The November CB-1.1.3 build uses a different script layout and is incompatible.</p>
       <ol>
         <li>Stop the server and close Minecraft. Back up the world, <code>mods/</code>, <code>config/</code> and <code>kubejs/</code> together. Test on a copy first.</li>
         <li>On the server and each client, move the older Workshop and Unidentified Loot JARs into the backup. If present, move the standalone Mob Jar Health Bar Fix there too. Workshop now includes that fix.</li>
