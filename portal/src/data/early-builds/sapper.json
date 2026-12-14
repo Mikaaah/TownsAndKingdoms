@@ -40,7 +40,7 @@
     {
       "id": "compressor-speed",
       "title": "The Compressor runs slowly",
-      "text": "The 1.1.2 preview cuts each 500 mB batch from 100 to 50 work units. At the same RPM, the Compressor can make Raw Rubber twice as fast. If it waits between batches, check the Resin supply. One batch takes 20 full cycles from an oak Sapper."
+      "text": "Version 1.1.2 cuts each 500 mB batch from 100 to 50 work units. At the same RPM, the Compressor can make Raw Rubber twice as fast. If it waits between batches, check the Resin supply. One batch takes 20 full cycles from an oak Sapper."
     },
     {
       "title": "Pick a supported tree",

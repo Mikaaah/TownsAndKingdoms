@@ -127,8 +127,9 @@ test('Nether and End cards open their own exploration sections', () => {
  dom.window.close();
 });
 
-test('release history includes all public versions, verified downloads and a separate preview', () => {
+test('release history starts with The Dragon Returns and links only verified files', () => {
   const versions = [
+    ['1.1.2', '2026-12-14', 'all', null],
     ['1.1.1', '2026-12-13', '10270980', null],
     ['1.1.0', '2026-12-11', '10225868', '10270254'],
     ['1.0.4', '2026-12-01', '9955710', '9963556'],
@@ -148,19 +149,28 @@ test('release history includes all public versions, verified downloads and a sep
     const [notes, ...files] = article.querySelectorAll('.release-links a');
     assert.deepEqual(files.map(a => a.href.split('/').pop()), [client, server].filter(Boolean));
     assert.ok(search.some(doc => doc.url === notes.href && doc.name.includes(version)), version);
-    if (index >= 3) continue;
+    if (index >= 4) continue;
     const page = new JSDOM(route(notes.href.split('/TownsAndKingdoms/')[1].slice(0, -1)));
     const main = page.window.document.querySelector('main');
     assert.ok(main.querySelectorAll('section h2').length >= 3);
+    assert.equal(main.querySelector('time').dateTime, date);
+    if (client === 'all') {
+      assert.equal(files[0].textContent, 'Browse CurseForge files');
+      assert.equal(files[0].href, 'https://www.curseforge.com/minecraft/modpacks/towns-kingdoms/files/all');
+      assert.equal(main.querySelector('.button-row a').textContent, files[0].textContent);
+    }
     assert.deepEqual([...main.querySelectorAll('.button-row a')].map(a => a.href), files.map(a => a.href));
     page.window.close();
   }
-  const preview = new JSDOM(route('releases/1-1-2'));
-  assert.ok(log.window.document.querySelector('main aside a[href$="/releases/1-1-2/"]'));
-  assert.equal(preview.window.document.querySelector('main a[href*="/files/"]'), null);
-  assert.match(preview.window.document.querySelector('main').textContent, /1\.1\.2 preview/);
+  assert.match(published[0].querySelector('h2').textContent, /1\.1\.2 · The Dragon Returns/);
+  assert.equal(search.filter(doc => doc.url.endsWith('/releases/1-1-2/')).length, 1);
+  assert.doesNotMatch(JSON.stringify(search), /1\.1\.2 preview/i);
+  for (const routeName of ['releases', 'releases/1-1-2', 'bosses', 'mechanics', 'guides/server-setup']) {
+    const page = new JSDOM(route(routeName));
+    assert.doesNotMatch(page.window.document.querySelector('main').textContent, /1\.1\.2 (?:R4 )?preview|in testing|preview the dragon returns/i);
+    page.window.close();
+  }
   assert.ok(search.some(doc => doc.url.endsWith('/bosses/#ender-dragon') && doc.description.includes('Sky Snare')));
-  preview.window.close();
   log.window.close();
 });
 
@@ -184,7 +194,7 @@ test('searching an exact dotted pack version puts its own notes first', async ()
   }
 });
 
-test('Story caps distinguish released milestones from the 1.1.2 preview', () => {
+test('Story caps compare the 1.1.1 and 1.1.2 milestones', () => {
   const { document } = new JSDOM(route('mechanics')).window;
   const rows = [...document.querySelectorAll('#campaign-ceilings tbody tr')];
   const column = i => rows.map(row => row.cells[i].textContent);

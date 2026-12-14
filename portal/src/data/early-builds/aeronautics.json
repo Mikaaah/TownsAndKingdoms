@@ -44,7 +44,7 @@
     {
       "id": "spring-drops",
       "title": "A spring drops an unidentified accessory",
-      "text": "The 1.1.2 preview of Unidentified Loot lets broken springs drop as springs again. It applies to future drops. Items you already picked up keep their original data."
+      "text": "In 1.1.2, broken springs drop as springs again. Items you already picked up keep their original data."
     },
     {
       "id": "balloon-wont-lift",

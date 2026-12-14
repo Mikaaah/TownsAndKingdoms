@@ -56,7 +56,7 @@
   "tips": [
     {
       "title": "The structure will not form",
-      "text": "Release Shift and check the two blue machine positions, the wheel alignment and the Standard Steel Scaffolding. The 1.1.2 preview checks the other horizontal faces for you when you hammer the correct block on a complete structure.",
+      "text": "Release Shift and check the two blue machine positions, the wheel alignment and the Standard Steel Scaffolding. Version 1.1.2 checks the other horizontal faces for you when you hammer the correct block on a complete structure.",
       "id": "structure-wont-form"
     },
     {

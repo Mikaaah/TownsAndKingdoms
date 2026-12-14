@@ -1,16 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { RELEASES, formatReleaseDate } from '../../data/release';
+import { CURSEFORGE_FILES, RELEASES, formatReleaseDate } from '../../data/release';
 import { href } from '../../lib/data';
 ---
 <Layout title="Update Log" description="Dated release history for Towns & Kingdoms 3 — Beyond the Forge, with patch notes and CurseForge downloads.">
   <p class="eyebrow">Handbook</p>
   <h1>Update Log</h1>
   <p class="intro">Public releases of Towns &amp; Kingdoms 3 — Beyond the Forge, newest first.</p>
-  <aside class="callout">
-    <strong>In testing · 1.1.2</strong>
-    <p><a href={href('releases/1-1-2/')}>Preview The Dragon Returns</a> for the reworked fight, new armor, Dragon Egg automation and farm fixes.</p>
-  </aside>
   <div class="prose update-log">
     {RELEASES.map(({ version, date, title, summary, notes, clientDownload, serverDownload }) => (
       <article id={`v${version.replaceAll('.', '-')}`}>
@@ -21,7 +17,7 @@ import { href } from '../../lib/data';
         <p>{summary}</p>
         <p class="release-links">
           <a href={href(notes.path)}>{notes.label}</a>
-          <a href={clientDownload}>Client download</a>
+          <a href={clientDownload ?? CURSEFORGE_FILES}>{clientDownload ? 'Client download' : 'Browse CurseForge files'}</a>
           {serverDownload && <a href={serverDownload}>Server download</a>}
         </p>
       </article>

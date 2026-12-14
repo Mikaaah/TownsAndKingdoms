@@ -72,14 +72,14 @@ const badgeStyle = (id: string) => {
         <p>Check off the completed chapter in <strong>The Story</strong> to raise your cap. You still earn each level through XP.</p>
         <div class="table-wrap">
           <table aria-label="Character level cap after each Story milestone">
-            <thead><tr><th scope="col">After</th><th scope="col">1.1.1</th><th scope="col">1.1.2 preview</th></tr></thead>
-            <tbody>{storyCaps.map(([chapter, release, preview]) => (
-              <tr><th scope="row">{chapter}</th><td>{release}</td><td>{preview}</td></tr>
+            <thead><tr><th scope="col">After</th><th scope="col">1.1.1</th><th scope="col">1.1.2</th></tr></thead>
+            <tbody>{storyCaps.map(([chapter, previous, current]) => (
+              <tr><th scope="row">{chapter}</th><td>{previous}</td><td>{current}</td></tr>
             ))}</tbody>
           </table>
         </div>
         <p>Chapter X opens the path to 105. At level 100, the five prestige levels unlock automatically.</p>
-        <p>Upgrading to the preview? On login you keep a higher cap if you already earned it. Completed milestones also count toward the new caps.</p>
+        <p>When you update to 1.1.2, completed milestones count toward the new caps on login. You keep any higher cap you already earned.</p>
       </div>
     </div>
     <div class="mechanics-reference" aria-label="Leveling reference">

@@ -3603,7 +3603,7 @@
       },
       {
         "title": "Rarity ceilings",
-        "body": "These are the 1.1.1 loot brackets. In the 1.1.2 preview, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.",
+        "body": "These are the 1.1.1 loot brackets. In 1.1.2, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.",
         "rows": [
           {
             "Character ceiling": 10,

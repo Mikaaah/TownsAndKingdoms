@@ -1,5 +1,6 @@
 const curseforgeFiles = 'https://www.curseforge.com/minecraft/modpacks/towns-kingdoms/files/';
 
+export const CURSEFORGE_FILES = `${curseforgeFiles}all`;
 export const RELEASE_LOG_PATH = 'releases/';
 
 export const RELEASE_1_0_3_H1 = {
@@ -171,8 +172,23 @@ export const PATCH_RELEASES = [
   },
 ] as const;
 
-// Keep public releases newest first. The first entry supplies the current download links.
+// This release has a dedicated page with links to the encounter and progression guides.
+export const RELEASE_1_1_2 = {
+  version: '1.1.2',
+  date: '2026-12-14',
+  title: 'The Dragon Returns',
+  summary: 'Face a level 75 Ender Dragon with returning crystals and seven attacks. Use the Dragon Egg to make Boss Respawn Tokens, unlock a new level cap after every chapter and produce Raw Rubber twice as fast.',
+  notes: { path: 'releases/1-1-2/', label: 'Read the patch notes' },
+  clientDownload: null,
+  serverDownload: null,
+  minecraftVersion: '1.21.1',
+  neoforgeVersion: '21.1.267',
+  javaVersion: 21,
+} as const;
+
+// Keep the newest changelog first. Only link specific files once their IDs are verified.
 export const RELEASES = [
+  RELEASE_1_1_2,
   ...PATCH_RELEASES,
   RELEASE_1_0_3_H1,
   RELEASE_1_0_2,
@@ -195,7 +211,7 @@ export const MINECRAFT_VERSION = latestRelease.minecraftVersion;
 export const NEOFORGE_VERSION = latestRelease.neoforgeVersion;
 export const JAVA_VERSION = latestRelease.javaVersion;
 export const RELEASE_PATH = latestRelease.notes.path;
-export const CLIENT_DOWNLOAD = latestRelease.clientDownload;
+export const CLIENT_DOWNLOAD = latestRelease.clientDownload ?? CURSEFORGE_FILES;
 
 const releaseDateFormatter = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 

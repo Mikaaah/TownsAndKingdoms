@@ -323,7 +323,7 @@ loot={
    section('Special rarity rolls',[
      'These sources use their own odds independently of ordinary rarity ceilings. A dedicated miniboss pool always uses miniboss odds. Other dedicated boss pools use tier 7 odds at tier 7 and standard boss odds below that.'
    ],special_rows),
-   section('Rarity ceilings','These are the 1.1.1 loot brackets. In the 1.1.2 preview, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.',ceilings),
+   section('Rarity ceilings','These are the 1.1.1 loot brackets. In 1.1.2, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.',ceilings),
    section('Identification prices',[
      'For affix-capable equipment and native jewellery, identification cost is the loot-tier base price multiplied by the rarity multiplier, rounded up to a whole vanilla XP point. Other compatibility items retain their base price.',
      'At the manual station, stored salvage credit reduces the bill before vanilla XP is charged. The table shows the full price before credit.',
