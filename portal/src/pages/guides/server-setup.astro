@@ -81,7 +81,9 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
       <p>Start the server and join with the matching client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
     </section>
     <section id="preview-1-1-2">
-      <h2>Apply the 1.1.2 Dragon R2 preview to 1.1.1</h2>
+      <h2>Apply the 1.1.2 Dragon R3 preview</h2>
+      <p><strong>Already running R2?</strong> Stop the server and close Minecraft. Back up and replace <code>kubejs/server_scripts/05_gameplay/04_ender_dragon.js</code> on each installation using the R3 hotfix, then restart. This changes the crystal waves and preserves spent waves on an existing dragon.</p>
+      <h3>Upgrading from 1.1.1</h3>
       <p>Use the manual patches only on a complete 1.1.1 installation. Update any 1.1.0 server to 1.1.1 first. The November CB-1.1.3 build uses a different script layout and is incompatible. Both ZIPs contain changed files only and omit <code>mods/</code>. Extract them directly into the matching installation.</p>
       <ol>
         <li>Stop the server and close Minecraft. Back up the world, <code>mods/</code>, <code>config/</code> and <code>kubejs/</code> together. Test on a copy first.</li>
