@@ -10,7 +10,12 @@ const { leveling, origins, originGuide, titles } = data('mechanics', {});
 const sectionByTitle = (sections: any[], title: string) => sections.find(section => section.title === title);
 const milestones = sectionByTitle(leveling.sections, 'Levels and skill points').rows;
 const sampleLevel = milestones.find((row: any) => row.Level === 25);
-const ceilings = sectionByTitle(leveling.sections, 'Campaign ceilings').rows;
+// Story rewards can skip intermediate brackets from the loot config.
+const storyCaps = [
+  ['Start', 10, 10], ['I', 30, 20], ['II', 30, 30], ['III', 50, 50],
+  ['IV', 50, 60], ['V', 70, 70], ['VI', 80, 80], ['VII', 80, 85],
+  ['VIII', 94, 90], ['IX', 94, 95], ['X', 105, 105],
+];
 const titleBadges: Record<string, {width: number, offset: number}> = badgeArt.entries;
 const featuredTitles = ['tnk:apprentice', 'tnk:technician', 'tnk:engineer'].map(id => titles.catalog.find((title: any) => title.id === id)).filter(Boolean);
 const nav = [
@@ -62,12 +67,19 @@ const badgeStyle = (id: string) => {
         </dl>
         <a class="button button-primary" href={href('skills/')}>Open skill planner</a>
       </div>
-      <div class="level-ceilings">
-        <h3>Campaign ceilings</h3>
-        <p>Your campaign ceiling sets a rarity limit. Your character level also determines which grades can roll.</p>
-        <ol class="ceiling-list">
-          {ceilings.map((row: any) => <li><span>Level <strong>{row['Character ceiling']}</strong></span><span>{row['Highest ordinary rarity']}</span></li>)}
-        </ol>
+      <div id="campaign-ceilings">
+        <h3>Story level caps</h3>
+        <p>Check off the completed chapter in <strong>The Story</strong> to raise your cap. You still earn each level through XP.</p>
+        <div class="table-wrap">
+          <table aria-label="Character level cap after each Story milestone">
+            <thead><tr><th scope="col">After</th><th scope="col">1.1.1</th><th scope="col">1.1.2 preview</th></tr></thead>
+            <tbody>{storyCaps.map(([chapter, release, preview]) => (
+              <tr><th scope="row">{chapter}</th><td>{release}</td><td>{preview}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p>Chapter X opens the path to 105. At level 100, the five prestige levels unlock automatically.</p>
+        <p>Upgrading to the preview? On login you keep a higher cap if you already earned it. Completed milestones also count toward the new caps.</p>
       </div>
     </div>
     <div class="mechanics-reference" aria-label="Leveling reference">
@@ -208,30 +220,11 @@ const badgeStyle = (id: string) => {
     font-variant-numeric: tabular-nums;
     font-weight: 600;
   }
-  .ceiling-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
-    gap: 10px 6px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .ceiling-list li {
-    border-top: 2px solid var(--gold-border);
-    padding: 6px 0;
-    line-height: 1.4;
-  }
-  .ceiling-list li span {
-    display: block;
-    font-size: 13px;
-    color: var(--subtle);
-  }
-  .ceiling-list li span:first-child {
-    color: var(--text);
-  }
-  .ceiling-list strong {
-    font-size: 17px;
-  }
+  #campaign-ceilings { scroll-margin-top: 6rem; }
+  #campaign-ceilings table { width: 100%; margin: 12px 0; font-variant-numeric: tabular-nums; }
+  #campaign-ceilings :is(td, th) { padding: 4px 8px; text-align: center; }
+  #campaign-ceilings th:first-child { text-align: left; }
+  #campaign-ceilings td:last-child { color: var(--gold-text); font-weight: 600; }
   .mechanics-reference.mechanic-list { margin-top: 12px; }
   .origin-controls {
     display: flex;

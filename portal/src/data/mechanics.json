@@ -114,9 +114,9 @@
       {
         "title": "Campaign ceilings",
         "body": [
-          "Characters begin with a level ceiling of 10. Campaign unlocks raise that ceiling through the following brackets.",
+          "Characters begin with a level ceiling of 10. These are the configured loot brackets for 1.1.1. The Story skips some brackets.",
           "At a ceiling below level 100, XP pauses until you unlock the next bracket. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending remain personal.",
-          "Character ceilings and production chapters are separate systems. Exploration dimensions and the Wither remain accessible."
+          "Mark completed chapters in The Story to unlock the next cap. Exploration dimensions and the Wither remain accessible."
         ],
         "rows": [
           {
@@ -3603,7 +3603,7 @@
       },
       {
         "title": "Rarity ceilings",
-        "body": "Your campaign ceiling sets an upper limit. Check your character level for the grades that can actually roll.",
+        "body": "These are the 1.1.1 loot brackets. In the 1.1.2 preview, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.",
         "rows": [
           {
             "Character ceiling": 10,

@@ -19,6 +19,7 @@ const articleEntries = [
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
   ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
+  ['mechanics/#campaign-ceilings','Story level caps by chapter','Compare the 1.1.1 and 1.1.2 preview chapter unlocks, character level ceilings and prestige at 100–105.'],
   ['releases/1-1-2/','TNK3 1.1.2 preview · The Dragon Returns','Ender Dragon, recipes, farms, rubber, updates to Workshop and Unidentified Loot.'],
   ['bosses/#ender-dragon','Ender Dragon fight · 1.1.2 preview','Crystal Link, Sky Snare, Updraft, Wingbeat, Riftstorm, Shulker’s Call, Voidfire, Dragonfire, End Crystal waves, armor and the Dragon Egg.'],
   ['bosses/#crystal-link','Crystal Link and returning End Crystals','Interrupt the grounded dragon’s heal at half health. 1.1.2 preview.'],

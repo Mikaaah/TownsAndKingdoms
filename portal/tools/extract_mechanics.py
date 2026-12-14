@@ -132,9 +132,9 @@ leveling={
      'Level 105 also grants the Eternal Sovereign title and permanent bonuses to mining speed, maximum mana and damage reduction.'
    ],anchor='prestige'),
    section('Campaign ceilings',[
-     f'Characters begin with a level ceiling of {progression["ceilings"][0]}. Campaign unlocks raise that ceiling through the following brackets.',
+     f'Characters begin with a level ceiling of {progression["ceilings"][0]}. These are the configured loot brackets for 1.1.1. The Story skips some brackets.',
      'At a ceiling below level 100, XP pauses until you unlock the next bracket. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending remain personal.',
-     'Character ceilings and production chapters are separate systems. Exploration dimensions and the Wither remain accessible.'
+     'Mark completed chapters in The Story to unlock the next cap. Exploration dimensions and the Wither remain accessible.'
    ],ceilings),
    section('Combat rewards',[
      f'Base combat character XP is ({number(xp["combatBase"])} + {number(xp["combatPerLevel"])} × enemy level), multiplied by enemy category and your share of the damage.',
@@ -323,7 +323,7 @@ loot={
    section('Special rarity rolls',[
      'These sources use their own odds independently of ordinary rarity ceilings. A dedicated miniboss pool always uses miniboss odds. Other dedicated boss pools use tier 7 odds at tier 7 and standard boss odds below that.'
    ],special_rows),
-   section('Rarity ceilings','Your campaign ceiling sets an upper limit. Check your character level for the grades that can actually roll.',ceilings),
+   section('Rarity ceilings','These are the 1.1.1 loot brackets. In the 1.1.2 preview, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.',ceilings),
    section('Identification prices',[
      'For affix-capable equipment and native jewellery, identification cost is the loot-tier base price multiplied by the rarity multiplier, rounded up to a whole vanilla XP point. Other compatibility items retain their base price.',
      'At the manual station, stored salvage credit reduces the bill before vanilla XP is charged. The table shows the full price before credit.',

@@ -183,3 +183,15 @@ test('searching an exact dotted pack version puts its own notes first', async ()
     if (globals.self === undefined) delete globalThis.self;
   }
 });
+
+test('Story caps distinguish released milestones from the 1.1.2 preview', () => {
+  const { document } = new JSDOM(route('mechanics')).window;
+  const rows = [...document.querySelectorAll('#campaign-ceilings tbody tr')];
+  const column = i => rows.map(row => row.cells[i].textContent);
+  assert.deepEqual(column(0), 'Start I II III IV V VI VII VIII IX X'.split(' '));
+  assert.deepEqual(column(1), '10 30 30 50 50 70 80 80 94 94 105'.split(' '));
+  assert.deepEqual(column(2), '10 20 30 50 60 70 80 85 90 95 105'.split(' '));
+  for (const page of ['releases/1-1-2', 'guides/server-setup', 'faq']) {
+    assert.ok(route(page).includes('mechanics/#campaign-ceilings'), page);
+  }
+});

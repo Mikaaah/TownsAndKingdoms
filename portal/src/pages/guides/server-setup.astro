@@ -81,15 +81,16 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
       <p>Start the server and join with the matching client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
     </section>
     <section id="preview-1-1-2">
-      <h2>Apply the 1.1.2 Dragon R3 preview</h2>
-      <p><strong>Fresh client</strong> · Import the full R3 CurseForge ZIP into a new profile. Its manifest already selects the required mod versions. Skip the manual client patch.</p>
-      <p><strong>Existing 1.1.1 server or client</strong> · Apply the matching R3 patch directly to a complete 1.1.1 installation. Each patch includes all changes since 1.1.1. Both ZIPs omit <code>mods/</code> and require separate mod updates. The November CB-1.1.3 build uses a different script layout and is incompatible.</p>
+      <h2>Apply the 1.1.2 R4 preview</h2>
+      <p><strong>Fresh client</strong> · Import the full R4 CurseForge ZIP into a new profile. Its manifest already selects the required mod versions. Skip the manual client patch.</p>
+      <p><strong>Existing 1.1.1 server or client</strong> · Apply the matching R4 patch directly to a complete 1.1.1 installation. Each patch includes all changes since 1.1.1. Both ZIPs omit <code>mods/</code> and require separate mod updates. The November CB-1.1.3 build uses a different script layout and is incompatible.</p>
       <ol>
         <li>Stop the server and close Minecraft. Back up the world, <code>mods/</code>, <code>config/</code> and <code>kubejs/</code> together. Test on a copy first.</li>
         <li>On the server and each client, move the older Workshop and Unidentified Loot JARs into the backup. If present, move the standalone Mob Jar Health Bar Fix there too. Workshop now includes that fix.</li>
         <li>Install <a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-workshop/files/10299150">Workshop 1.1.13</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/unidentified-loot-a-towns-kingdoms-mod/files/10299151">Unidentified Loot 1.1.7</a> in <code>mods/</code> on both sides. Keep TNK Progression 1.1.14.</li>
-        <li>Merge the <strong>Server Patch</strong> into the dedicated server root. Its 20 files update <code>config/</code> and <code>kubejs/</code>. Overwrite matching files, keep unrelated files and reapply local settings. Preserve the server’s network and proxy configuration.</li>
-        <li>Merge the <strong>Client Patch</strong> into each player’s instance folder, including single-player and LAN hosts. It contains the same 20 files plus 17 client files. Keep the resource pack and its setup helper on the client.</li>
+        <li>Merge the <strong>Server Patch</strong> into the dedicated server root. Its 24 files update <code>config/</code> and <code>kubejs/</code>. Overwrite matching files, keep unrelated files and reapply local settings. Preserve the server’s network and proxy configuration.</li>
+        <li>Merge the <strong>Client Patch</strong> into each player’s instance folder, including single-player and LAN hosts. It contains the same 24 files plus 18 client files. Keep the resource pack and its setup helper on the client.</li>
+        <li>Keep the Story chapter, its English text, <code>config/tnkprogression.json</code> and the login script together. Existing players keep higher caps. Check the <a href={href('mechanics/#campaign-ceilings')}>Story cap table</a> after login.</li>
         <li>Check for duplicate JARs and restart both sides fully. Test a login, recipe registration and quest XP on the copied world before reopening the server.</li>
       </ol>
     </section>
