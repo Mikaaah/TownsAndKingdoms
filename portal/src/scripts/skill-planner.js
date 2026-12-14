@@ -34,7 +34,7 @@ function mountPlanner(root){
   const searchResults=get('results');
   const branchName=id=>skills.branches.find(b=>b.id===id)?.title||human(id);
   const base=root.dataset.base || '/';
-  let selected=new Set(),budget=model.pointCap,level=100,currentId='',history=[];
+  let selected=new Set(),budget=model.pointCap,level=levelForPoints(model.pointCap),currentId='',history=[];
   let planning=false,routeTarget='',route=null;
   let width=1,height=1,fitScale=.25,camera={x:0,y:0,scale:.25},paint=0,initialFit=true;
   const graphics=new Map(),lines=[];
@@ -300,7 +300,7 @@ function mountPlanner(root){
     checkpoint();const before=selected.size;budget=next;level=null;selected=validateSelection(model,selected,budget).selection;update();announce(before>selected.size?'Budget changed; '+(before-selected.size)+' skills refunded to fit.':'Point budget changed to '+budget+'.');
   });
   levelInput.addEventListener('change',()=>{
-    const next=Math.max(1,Math.min(100,Math.floor(Number(levelInput.value)||1)));checkpoint();level=next;budget=Math.min(model.pointCap,pointsForLevel(level));const before=selected.size;selected=validateSelection(model,selected,budget).selection;update();announce('Level '+level+' provides '+budget+' points.'+(before>selected.size?' '+(before-selected.size)+' skills refunded to fit.':''));
+    const next=Math.max(1,Math.min(levelForPoints(model.pointCap),Math.floor(Number(levelInput.value)||1)));checkpoint();level=next;budget=Math.min(model.pointCap,pointsForLevel(level));const before=selected.size;selected=validateSelection(model,selected,budget).selection;update();announce('Level '+level+' provides '+budget+' points.'+(before>selected.size?' '+(before-selected.size)+' skills refunded to fit.':''));
   });
   get('share').addEventListener('click',async()=>{
     const url=new URL(location.href),params=new URLSearchParams();params.set('build',encodeBuild(model,selected,budget));if(currentId)params.set('node',currentId);url.hash=params.toString();historyReplace(url);

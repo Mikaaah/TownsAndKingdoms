@@ -5,16 +5,50 @@ import json
 import re
 from pathlib import Path
 
-# LevelTierRoll chooses an equipment tier before filtering by category and origin.
+# ProgressionMath.rollTier in TNK Progression 1.1.14, called by LevelTierRoll.
 LEVEL_GROUPS = (
-    (1, 10, ((0, 75), (1, 25))),
-    (11, 30, ((0, 50), (1, 35), (2, 15))),
-    (31, 50, ((1, 50), (2, 35), (3, 15))),
-    (51, 70, ((2, 50), (3, 35), (4, 15))),
-    (71, 80, ((3, 50), (4, 35), (5, 15))),
-    (81, 94, ((4, 50), (5, 35), (6, 15))),
+    (1, 10, ((0, 20), (1, 80))),
+    (11, 20, ((1, 55), (2, 45))),
+    (21, 30, ((2, 70), (3, 30))),
+    (31, 50, ((3, 60), (4, 40))),
+    (51, 70, ((3, 25), (4, 55), (5, 20))),
+    (71, 80, ((4, 40), (5, 50), (6, 10))),
+    (81, 94, ((4, 15), (5, 55), (6, 30))),
     (95, 100, ((5, 60), (6, 35), (7, 5))),
 )
+# TNK Loot 1.1.5 applies LootRuleSet after reading the configured tier ranges.
+RESERVED = {
+    'ars_nouveau:apprentice_spell_book', 'ars_nouveau:archmage_spell_book', 'ars_nouveau:summon_focus',
+    'cataclysm:astrape', 'cataclysm:bulwark_of_the_flame', 'cataclysm:ceraunus',
+    'cataclysm:ignitium_elytra_chestplate', 'cataclysm:meat_shredder', 'cataclysm:the_annihilator',
+    'cataclysm:the_immolator', 'cataclysm:unbreakable_skull', 'legendary_monsters:anchor_handle',
+    'legendary_monsters:buckler_of_annihilation',
+}
+MINIMUM_TIER = {
+    'artifacts:crystal_heart': 4, 'artifacts:vampiric_glove': 5,
+    'celestisynth:celestial_spell_book': 6, 'witchery:death_protection_poppet': 6, 'witchery:death_sickle': 6,
+}
+# The level groups above already limit tiers 1 and 2 to levels below 21 and 31.
+FIXED_TIERS = {
+    f'{prefix}_{part}': rank
+    for rank, prefix, parts in (
+        (1, 'minecraft:copper', 'axe boots chestplate helmet hoe leggings pickaxe shovel spear sword'),
+        (2, 'minecraft:iron', 'axe boots chestplate helmet leggings pickaxe shovel spear sword'),
+        (2, 'epicfight:iron', 'dagger greatsword longsword spear tachi'),
+        (2, 'farmersdelight:iron', 'knife'),
+        (2, 'simplyswords:iron', 'chakram claymore cutlass glaive greataxe greathammer halberd katana longsword rapier sai scythe spear twinblade warglaive'),
+        (2, 'wom:iron', 'greataxe staff'),
+    ) for part in parts.split()
+}
+REQUIRED_ORIGIN = {
+    'knavesneeds:twilightforest/': 'twilightforest:twilight_forest',
+    'knavesneeds:deeperdarker/': 'deeperdarker:otherside',
+}
+# BossRewards.token excludes these from new tokens when the pool has other items.
+CRAFT_ONLY_BOOKS = {
+    'cataclysm_spellbooks:ignis_spell_book', 'cataclysm_spellbooks:abyss_spell_book',
+    'cataclysm_spellbooks:codex_of_malice_spell_book',
+}
 DIMENSION_NAMES = {
     'aether:the_aether': 'Aether',
     'twilightforest:twilight_forest': 'Twilight Forest',
@@ -52,15 +86,24 @@ def catalog(pack: Path, metadata_path: Path, tiers_config: dict, boss_config: di
         item = row['item']
         if item in excluded or item in dedicated or not row.get('enabled', True) or row['weight'] <= 0:
             continue
+        if item in RESERVED or item.startswith('cataclysm_spellbooks:'):
+            continue
+        low = max(row['min_tier'], MINIMUM_TIER.get(item, 0), FIXED_TIERS.get(item, 0))
+        high = min(row['max_tier'], FIXED_TIERS.get(item, 7))
+        if low > high:
+            continue
         namespace = item.split(':', 1)[0]
         routes = [
             route['dimension'] for route in dimension_routes
             if namespace in route['item_namespaces'] or
             any(item.startswith(prefix) for prefix in route['item_prefixes'])
         ]
+        for prefix, dimension in REQUIRED_ORIGIN.items():
+            if item.startswith(prefix):
+                routes = [dimension]
         equipment.append({
             'id': item, 'name': name_of(item), 'category': row['category'],
-            'minTier': row['min_tier'], 'maxTier': row['max_tier'], 'dimensions': routes,
+            'minTier': low, 'maxTier': high, 'dimensions': routes,
         })
 
     bosses = []
@@ -71,6 +114,8 @@ def catalog(pack: Path, metadata_path: Path, tiers_config: dict, boss_config: di
             {'id': row['item'], 'name': name_of(row['item']), 'category': row['category'], 'weight': row['weight']}
             for row in pool['items'] if row['item'] not in excluded and row['weight'] > 0
         ]
+        if any(row['id'] not in CRAFT_ONLY_BOOKS for row in items):
+            items = [row for row in items if row['id'] not in CRAFT_ONLY_BOOKS]
         if items:
             bosses.append({
                 'id': pool['entity'], 'name': pool['name'], 'tier': pool['tier'],

@@ -28,7 +28,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/old_eye.json",
       "Native structure sandworm_nest.nbt contains block_factorys_bosses:sandworm; sandworm_nest biome tag selects minecraft:desert.",
       "SandwormEntity PATROL_STATE starts fight with a Player target; bite applies Poison.",
@@ -91,7 +92,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/nether_eye.json",
       "Native burning_arena worldgen and biome tag; burning_arena2.nbt contains altar_of_fire.",
       "AltarOfFire_Block_Entity.tick checks BURNING_ASHES, creates IGNIS and clears the offering.",
@@ -155,7 +157,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/cold_eye.json",
       "Native Snow Queen entity and Aurora Palace structures; native snow_queen entity loot table.",
       "data/twilightforest/loot_table/entities/snow_queen.json"
@@ -190,7 +193,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/rogue_eye.json",
       "Native mossy_temple.nbt and mossy_ruins.nbt contain overgrown_colossus; native loot table includes nature_crystal.",
       "data/legendary_monsters/loot_table/entities/overgrown_colossus.json"
@@ -227,7 +231,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/black_eye.json",
       "Native ancient_factory worldgen; the_harbinger structure.",
       "The_Harbinger_Entity.mobInteract checks Items.NETHER_STAR while inactive and consumes one.",
@@ -239,14 +244,14 @@
     "name": "Magical Eye",
     "bossId": "archaion:last_of_deepslate",
     "bossName": "Last of Deepslate",
-    "minimumLevel": 65,
+    "minimumLevel": 55,
     "classification": "Boss",
     "icon": "images/eyes/magical_eye.png",
     "url": "/bosses/#eye-magical_eye",
     "dimension": "Overworld",
-    "location": "Ancient Keep.",
-    "activation": "Feed the sleeping guardian four Echo Charges. The fourth begins its awakening.",
-    "preparation": "Carry four Echo Charges and prepare before offering the last charge.",
+    "location": "Ancient Keep. Search Ancient City chests for a map to the keep.",
+    "activation": "Use four Echo Charges on the sleeping guardian, one at a time. The fourth starts the fight.",
+    "preparation": "Deepslate Vaults can reward Echo Charges. Finish preparing before you offer the last one.",
     "summonItems": [
       "archaion:echo_charge"
     ],
@@ -269,10 +274,12 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/magical_eye.json",
-      "Native advancement kill_last_of_deepslate identifies the guardian of Ancient Keep.",
-      "LastOfDeepslate.mobInteract/feedEchoCharge consumes EchoChargeItem; requiredEchoCharges = 4.",
+      "The kill_last_of_deepslate advancement names the Ancient Keep. The ancient_keep_map_in_ancient_city loot modifier adds its map to the possible rewards in Ancient City chests.",
+      "data/archaion/loot_table/chests/deepslate_vault.json",
+      "LastOfDeepslate.mobInteract consumes one EchoChargeItem. On the fourth charge, feedEchoCharge calls beginWaking.",
       "data/archaion/loot_table/entities/last_of_deepslate.json"
     ],
     "animation": {
@@ -311,7 +318,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/lost_eye.json",
       "Native Cave Compendium primordial_caves/luxtructosaurus describes volcano, Ominous Catalyst, destructive attacks and Tectonic Shards.",
       "Native luxtructosaurus loot table includes tectonic_shard.",
@@ -356,7 +364,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/corrupted_eye.json",
       "Native wrought_chamber structure and wroughtnaut_chamber.nbt contain ferrous_wroughtnaut.",
       "Native ferrous_wroughtnaut loot table gives wrought_axe and wrought_helmet with killed_by_player conditions.",
@@ -389,7 +398,8 @@
     "rewardPool": [],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/wither_eye.json",
       "Vanilla Wither summoning pattern; TK3 has no added Wither summon gate.",
       "Pack gameplay_drops_191 guarantees the eye; entity modifier removes previous Wither Eye rolls before adding one."
@@ -490,10 +500,11 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/guardian_eye.json",
       "ValkyrieQueen.finalizeSpawn uses AetherStructures.SILVER_DUNGEON.",
-      "ValkyrieQueen.handleNpcInteraction requires and consumes10 VICTORY_MEDAL; refuses challenge on Peaceful.",
+      "ValkyrieQueen.handleNpcInteraction consumes 10 Victory Medals and refuses the challenge on Peaceful.",
       "data/aether/loot_table/entities/valkyrie_queen.json"
     ]
   },
@@ -507,9 +518,9 @@
     "icon": "images/eyes/witch_eye.png",
     "url": "/bosses/#eye-witch_eye",
     "dimension": "Ritual summon",
-    "location": "A Ritual Brazier at a site chosen for the ritual.",
-    "activation": "Run the Summon Wilden ritual and augment it with one Wilden Horn, one Wilden Wing and one Wilden Spike. Without all three, it summons ordinary Wilden instead.",
-    "preparation": "Keep the ritual away from valuable blocks: the Chimera’s summon clears space around the brazier.",
+    "location": "A Ritual Brazier in an open area.",
+    "activation": "Augment the Summon Wilden ritual with one Wilden Horn, one Wilden Wing and one Wilden Spike before activating it. Without all three, the ritual summons ordinary Wilden.",
+    "preparation": "Set up away from buildings. Summoning the Chimera can destroy blocks around the brazier.",
     "summonItems": [
       "ars_nouveau:ritual_wilden_summon",
       "ars_nouveau:wilden_horn",
@@ -525,11 +536,12 @@
     "rewardPool": [],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/witch_eye.json",
-      "RitualWildenSummoning.isBossSpawn checks all three Wilden drops; tick creates WildenChimera and clears eligible nearby blocks.",
+      "RitualWildenSummoning.isBossSpawn checks all three Wilden drops. The ritual creates WildenChimera and clears eligible nearby blocks.",
       "Native entity translation is Wilden Chimera, although entity ID is wilden_boss.",
-      "Native tooltip.ars_nouveau.wilden_tribute explicitly identifies defeating the Wilden Chimera as acquisition."
+      "WildenChimera.dropCustomDeathLoot drops a Wilden Tribute."
     ]
   },
   {
@@ -591,7 +603,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/cursed_eye.json",
       "Native frosted_prison biome tag selects snowy_plains; frosted_prison_bottom_7.nbt contains cursed_tombstone.",
       "Cursed_Tombstone_Block.useItemOn checks POWERED then sets LIT. Cursed_tombstone_Entity summons Maledictus and destroys the tombstone.",
@@ -638,7 +651,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/exotic_eye.json",
       "Native sunken_city worldgen and biome tags; sunken_city_lower.nbt contains altar_of_abyss.",
       "AltarOfAbyss_Block_Entity.tick consumes ABYSSAL_SACRIFICE and creates THE_LEVIATHAN.",
@@ -701,7 +715,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/evil_eye.json",
       "Native cursed_pyramid worldgen and kill_remnant advancement description identify suspicious sand excavation.",
       "Ancient_Remnant_Entity.mobInteract consumes NECKLACE_OF_THE_DESERT while getNecklace false.",
@@ -759,7 +774,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/undead_eye.json",
       "Native underworld_arena biome tag and spawn_overrides; underworld_arena_1.nbt contains underworld_knight.",
       "data/block_factorys_bosses/loot_table/entities/underworld_knight.json",
@@ -800,7 +816,8 @@
     ],
     "sourceNotes": [
       "TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191",
-      "TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes",
+      "TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1",
+      "TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes",
       "TK3/config/EndRemastered-NeoForge/Eyes/cryptic_eye.json",
       "Native collapsed_kingdom_arena.nbt contains posessed_paladin. ModEntities maps this ID to IAnimatedBoss.PossessedPaladin.PossessedPaladinEntity.",
       "Native posessed_paladin entity loot table includes corrupted_soul and soul_great_sword.",

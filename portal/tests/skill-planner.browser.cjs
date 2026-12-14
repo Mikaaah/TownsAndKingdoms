@@ -11,7 +11,7 @@ const fs=require('node:fs');
  await page.goto(url);await page.waitForSelector('[data-skill-planner][data-skill-ready="true"] .sp-node');
  assert.equal(await page.locator('.sp-node').count(),588);assert.equal(await page.locator('.sp-connection').count(),669);
  assert.equal(await page.locator('[data-skill-spent]').textContent(),'0');
- assert.equal(await page.locator('[data-skill-available]').textContent(),'175');
+ assert.equal(await page.locator('[data-skill-available]').textContent(),'200');
  await page.locator('[data-node-id="alchemist_class"]').click();
  await page.locator('[data-node-id="alchemist_crafting_1"]').click();
  await page.locator('[data-node-id="miner_class"]').click();

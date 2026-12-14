@@ -23,7 +23,7 @@ const credits = eyes.filter((eye: any) => portraits[eye.bossId]);
  <p class="eyebrow">Handbook / Adventure</p>
  <h1>Bosses & the End</h1>
  <p class="intro">Sixteen boss encounters each award a different End Remastered eye. Collect any twelve to open the End portal.</p>
- <nav class="toc-inline" aria-label="Boss guide sections"><a href="#end-portal">Opening the portal</a><a href="#eye-routes">Boss eye drops</a><a href="#eye-guide">Boss encounter guide</a><a href="#encounters">All encounters</a><a href={href('loot/pools/#bosses')}>Unidentified boss drops</a><a href={href('guides/boss-respawning/')}>Boss respawning</a></nav>
+ <nav class="toc-inline" aria-label="Boss guide sections"><a href="#end-portal">Opening the portal</a><a href="#eye-routes">Boss eye drops</a><a href="#eye-guide">Boss encounter guide</a><a href="#ender-dragon">Ender Dragon</a><a href="#encounters">All encounters</a><a href={href('loot/pools/#bosses')}>Unidentified boss drops</a><a href={href('guides/boss-respawning/')}>Boss respawning</a></nav>
 
  <section id="end-portal" class="section prose">
   <p class="eyebrow">End Remastered / The journey</p><h2>Twelve different eyes</h2>
@@ -73,6 +73,45 @@ const credits = eyes.filter((eye: any) => portraits[eye.bossId]);
   </details>}
  </section>
 
+ <section id="ender-dragon" class="section prose">
+  <p class="eyebrow">The End / 1.1.2 preview</p><h2>Fighting the Ender Dragon</h2>
+  <p>The dragon has <strong>3,000 HP at its minimum level of 75</strong> and more at higher levels. It deals <strong>25% more damage</strong> than in 1.1.1. Bring a ranged weapon for the crystals and save high-impact attacks for the dragon’s stun shield.</p>
+  <h3 id="crystal-link">Interrupting Crystal Link</h3>
+  <p>When the bell tolls, check the pillars and destroy any returning End Crystals. Each wave can happen only once, even if the dragon heals to full.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th scope="col">Dragon health</th><th scope="col">HP at level 75</th><th scope="col">Crystals that can return</th></tr></thead>
+   <tbody>
+    <tr><td>75%</td><td>2,250</td><td>Up to 2</td></tr>
+    <tr><td>50%</td><td>1,500</td><td>Up to 3</td></tr>
+    <tr><td>25%</td><td>750</td><td>Up to 4</td></tr>
+   </tbody>
+  </table></div>
+  <p>At <strong>50% health or below</strong>, a grounded dragon can fold its wings and draw power from a surviving crystal. The linked crystal is invulnerable during this animation. Hit the dragon with high-impact attacks to <strong>break its stun shield within seven seconds</strong>. If Epic Fight’s Crystal Link finishes, the dragon recovers all its health.</p>
+  <h3 id="dragon-attacks">Dodging the dragon’s attacks</h3>
+  <p>The six regular attacks give you <strong>two seconds to react</strong>. They come more often as the dragon loses health and pause during Crystal Link and stuns. Watch for a shorter warning when gliding.</p>
+  <div class="encounter-notes">
+   <div class="callout"><strong>Updraft</strong><p>Step out of the swirling wind. It launches you about six blocks into the air. Slow Falling can soften the landing.</p></div>
+   <div class="callout"><strong>Dragonfire</strong><p>Move clear of all three marks before the dragon spits its fireballs. Avoid the lingering clouds of Dragon’s Breath.</p></div>
+   <div class="callout"><strong>Wingbeat</strong><p>Sidestep the gust. If you’re close to the edge, crouch or block to reduce the shove.</p></div>
+   <div class="callout"><strong>Riftstorm</strong><p>Violet lightning strikes the middle mark first, then the two outer marks. Move off the entire line.</p></div>
+   <div class="callout"><strong>Shulker’s Call</strong><p>Leave the rift to avoid 2.5 seconds of Levitation II. Wearing Anchor Greaves keeps you grounded.</p></div>
+   <div class="callout"><strong>Voidfire</strong><p>Three trails of purple fire sweep across the ground. Stand in either gap between the claw marks.</p></div>
+   <div class="callout"><strong>Sky Snare · Elytra</strong><p>Gliding within 28 blocks of the dragon’s head can draw a violet tether. <strong>Turn at least 60° within 0.8 seconds</strong> to escape. If caught, you’re pulled toward its jaws and dropped. The grab interrupts gliding for up to 1.2 seconds.</p></div>
+  </div>
+  <h3 id="dragon-armor">Netherite armor from the End</h3>
+  <p>When a player defeats the arena dragon, <strong>one random piece drops for the group</strong>. Look for a glowing item near the player credited with the kill. Each piece has an amethyst Spire trim and works on its own.</p>
+  <ul>
+   <li><strong>Veil of the End</strong> lets you look at Endermen without provoking them.</li>
+   <li><strong>Heart of the Rift</strong> adds 15% Ender spell power.</li>
+   <li><strong>Anchor Greaves</strong> prevent levitation from shulker bullets and Shulker’s Call. Bullets still deal damage.</li>
+   <li><strong>Pearlstriders</strong> remove the landing damage from Ender Pearls.</li>
+  </ul>
+  <p>Shulkers can also drop shells again. Looting increases your chance of finding one.</p>
+  <h3 id="dragon-egg">Using the Dragon Egg</h3>
+  <p>Give the Dragon Egg to a Create Deployer. Send <strong>one Echo Shard</strong> underneath on a Depot or Belt to make <a href={href('guides/boss-respawning/')}>one Boss Respawn Token</a>. The Deployer keeps the egg for the next craft.</p>
+  <p>Save the tokens for supported boss cages and offerings. To summon the dragon again, place <strong>four End Crystals</strong> around the central End shrine, one on each side.</p>
+ </section>
+
  <section id="encounters" class="section">
   <p class="eyebrow">Reference / {bosses.length} encounters</p><h2>Encounter registry</h2>
   <p>Browse bosses and elite enemies across the pack. Reward pools list possible equipment selections; their entries are alternatives rather than a promise that every item drops together. Appraisal reveals sealed equipment.</p>
@@ -101,6 +140,7 @@ const credits = eyes.filter((eye: any) => portraits[eye.bossId]);
  .eye-pool button{font-size:14px}
  .encounter-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
  .encounter-notes .callout{margin:0}
+ #ender-dragon .encounter-notes .callout:last-child{grid-column:1/-1}
  .encounter-notes p{font-size:16px;margin-bottom:0}
 
  /* Use the dark violet outline from the pack logo and chapter title artwork. */

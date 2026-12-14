@@ -126,3 +126,60 @@ test('Nether and End cards open their own exploration sections', () => {
  }
  dom.window.close();
 });
+
+test('release history includes all public versions, verified downloads and a separate preview', () => {
+  const versions = [
+    ['1.1.1', '2026-12-13', '10270980', null],
+    ['1.1.0', '2026-12-11', '10225868', '10270254'],
+    ['1.0.4', '2026-12-01', '9955710', '9963556'],
+    ['1.0.3h1', '2026-11-30', '9938004', null],
+    ['1.0.2', '2026-11-29', '9887299', null],
+    ['1.0.1', '2026-11-28', '9876454', '9876644'],
+    ['1.0.0', '2026-11-27', '9851328', '9851935'],
+  ];
+  const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
+  const log = new JSDOM(route('releases'));
+  const published = [...log.window.document.querySelectorAll('main article')];
+  assert.equal(published.length, versions.length);
+  for (const [index, [version, date, client, server]] of versions.entries()) {
+    const article = published[index];
+    assert.equal(article.id, 'v' + version.replaceAll('.', '-'));
+    assert.equal(article.querySelector('time').dateTime, date);
+    const [notes, ...files] = article.querySelectorAll('.release-links a');
+    assert.deepEqual(files.map(a => a.href.split('/').pop()), [client, server].filter(Boolean));
+    assert.ok(search.some(doc => doc.url === notes.href && doc.name.includes(version)), version);
+    if (index >= 3) continue;
+    const page = new JSDOM(route(notes.href.split('/TownsAndKingdoms/')[1].slice(0, -1)));
+    const main = page.window.document.querySelector('main');
+    assert.ok(main.querySelectorAll('section h2').length >= 3);
+    assert.deepEqual([...main.querySelectorAll('.button-row a')].map(a => a.href), files.map(a => a.href));
+    page.window.close();
+  }
+  const preview = new JSDOM(route('releases/1-1-2'));
+  assert.ok(log.window.document.querySelector('main aside a[href$="/releases/1-1-2/"]'));
+  assert.equal(preview.window.document.querySelector('main a[href*="/files/"]'), null);
+  assert.match(preview.window.document.querySelector('main').textContent, /1\.1\.2 preview/);
+  assert.ok(search.some(doc => doc.url.endsWith('/bosses/#ender-dragon') && doc.description.includes('Sky Snare')));
+  preview.window.close();
+  log.window.close();
+});
+
+test('searching an exact dotted pack version puts its own notes first', async () => {
+  const docs = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
+  const client = { postMessage(response) { this.response = response; } };
+  const globals = { self: globalThis.self, fetch: globalThis.fetch };
+  try {
+    globalThis.self = client;
+    globalThis.fetch = async () => ({ ok: true, json: async () => docs });
+    await import('../src/scripts/search.worker.js');
+    await client.onmessage({ data: { type: 'init', base: '/TownsAndKingdoms/' } });
+    assert.equal(client.response.type, 'ready');
+    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2']) {
+      await client.onmessage({ data: { type: 'search', query: version } });
+      assert.ok(client.response.items[0].name.startsWith('TNK3 ' + version + ' '), version);
+    }
+  } finally {
+    Object.assign(globalThis, globals);
+    if (globals.self === undefined) delete globalThis.self;
+  }
+});

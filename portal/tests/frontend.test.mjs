@@ -340,6 +340,15 @@ test('Chapters shows each authored quest and includes the final chapter in searc
    for(const machine of machineInfo[chapter.id].machines)assert.ok(info.textContent.includes(machine.title),machine.title);
   }
  }
+ for(const [number,intro,completion,xp,crates] of [
+  [8,'54DE0CE3FEAB25E8','6EBA4E5FDF65F49E','7,500',27],
+  [9,'3ED02605484BF863','279FC224EA95EA13','9,000',43],
+ ]){
+  const quests=questlines[number-1].quests;
+  assert.equal(quests.find(q=>q.id===intro).rewards,undefined);
+  assert.deepEqual(quests.find(q=>q.id===completion).rewards.map(r=>r.label),[xp+' Character XP']);
+  assert.equal(quests.flatMap(q=>q.rewards??[]).filter(r=>r.item==='ftbquests:lootcrate').length,crates);
+ }
  const final=doc.getElementById('chapter-10');
  const finalChapter=questlines.at(-1);
  assert.equal(finalChapter.title,'The Final Chapter');

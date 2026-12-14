@@ -13,7 +13,7 @@
     { "label": "Super Glue", "count": 1, "item": "create:super_glue" },
     { "label": "Chest", "count": 1, "item": "minecraft:chest" },
     { "label": "Dirt", "count": "1 per plot", "item": "minecraft:dirt", "description": "Start with one planting plot." },
-    { "label": "Oak Sapling", "count": "1 per plot", "item": "minecraft:oak_sapling" },
+    { "label": "Oak Sapling", "count": "1 per plot", "item": "minecraft:oak_sapling", "description": "On 1.1.1, craft each one into an Origin Sapling before planting near the bearing." },
     { "label": "Andesite Machine", "count": 2, "item": "kubejs:tk3_rotation_machine", "description": "If crafting the bearing and saw, stonecut one for each." },
     { "label": "Deployer", "count": 1, "item": "create:deployer", "description": "Optional later upgrade for automatic replanting." }
   ],
@@ -34,17 +34,22 @@
     },
     {
       "title": "Test one tree and replant",
-      "text": "With the bearing parked, place a dirt plot one block in front of the blade and plant an Oak Sapling. Leave the area above the plot open so the tree can grow. Once it has grown, use the powered bearing to assemble the arm. Let the blade sweep through the lowest log, stop the arm at a clear position, and collect the drops from the attached Chest. Replant the plot and add more plots along the same sweep once the first one works."
+      "text": "Park the bearing and place a dirt plot one block in front of the blade. On 1.1.1, put one Oak Sapling alone in your crafting grid and plant the resulting Origin Sapling. With the 1.1.2 preview, you can plant the Oak Sapling directly. Leave room overhead. Once the tree grows, assemble the arm and let the blade sweep through the lowest log. Stop the arm clear of the plot, collect the drops from the Chest and replant. Add more plots along the same sweep."
     }
   ],
   "tips": [
+    {
+      "id": "oak-growth",
+      "title": "A growing oak replaced the bearing",
+      "text": "Stop the drive, clear the stray blocks and replace the bearing. The 1.1.2 preview gives planted oaks a straight trunk four to six logs tall and prevents branches from growing down into the drive. Wild trees keep their original shapes. Keep flowers away from the plots if you want to avoid bee nests."
+    },
     {
       "title": "If the saw passes without cutting",
       "text": "Check the blade faces forward as the arm moves and lines up with the first log above dirt. A saw mounted on this moving arm works as a contraption actor, powered through the bearing."
     },
     {
       "title": "Add replanting later",
-      "text": "Glue a downward-facing Deployer to the moving arm so it passes over each plot after the Saw. Mount it two blocks above the sapling space, leave it in Use mode and set its filter to Oak Sapling. Keep saplings in the attached Chest so the Deployer can pick them up."
+      "text": "Glue a downward-facing Deployer to the moving arm so it passes over each plot after the Saw. Mount it two blocks above the sapling space and leave it in Use mode. Match its filter to the saplings in the attached Chest. Choose Origin Sapling for the workaround or Oak Sapling for a patched oak farm."
     },
     {
       "title": "Keep a separate resin tree",
@@ -52,6 +57,7 @@
     }
   ],
   "links": [
+    { "label": "Oak to Origin Sapling recipe", "path": "recipes/#recipe=tnk%3Acrafting%2Forigin_sapling_from_oak" },
     { "label": "Rotations & Andesite quest board", "path": "chapters/#chapter-02" },
     { "label": "Mechanical Saw recipe", "path": "recipes/#recipe=tnk%3Amachines%2Ftier_01%2Fcrafting%2Fcreate%2Fmechanical_saw" },
     { "label": "Mechanical Bearing recipe", "path": "recipes/#recipe=tnk%3Amachines%2Ftier_01%2Fstonecutting%2Fcreate%2Fmechanical_bearing" }

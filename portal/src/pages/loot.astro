@@ -50,10 +50,10 @@ const steps = [
         <output class="loot-price" for="loot-tier loot-rarity loot-route" data-loot-result><strong data-loot-price>{sampleTier[sampleRarity]}</strong> <span data-loot-unit>vanilla XP points</span></output>
       </div>
       <div class="rarity-chart" id="rarity">
-        <h2>Full-range rarity odds</h2>
-        <p>Your unlocked rarity ceiling limits progression-aware drops. Ordinary loot and boss rewards use separate weights.</p>
-        <table aria-label="Full-range rarity odds by loot source">
-          <thead><tr><th scope="col">Rarity</th><th scope="col">Ordinary</th><th scope="col">Boss</th></tr></thead>
+        <h2>Prestige and boss rarity odds</h2>
+        <p>Compare ordinary prestige drops with standard boss pools. See Loot reference below for every level bracket and special pool.</p>
+        <table aria-label="Ordinary prestige and standard boss rarity odds">
+          <thead><tr><th scope="col">Rarity</th><th scope="col">Level 101–105</th><th scope="col">Boss</th></tr></thead>
           <tbody>{rarityRows.map((row: any, index: number) => <tr style={`--rarity-color:${loot.rarities[index].color}`}>
             <th scope="row"><span class="rarity-dot"></span>{row.Rarity}</th>
             <td><span class="rarity-bar" style={`--odds:${row['Ordinary roll']}`}>{row['Ordinary roll']}</span></td>
@@ -71,7 +71,7 @@ const steps = [
       </figure>
     </section>
     <div class="mechanics-reference">
-      <div class="reference-heading"><h2>Loot reference</h2><span>{fmt(loot.equipmentEntries)} equipment pool entries</span></div>
+      <div class="reference-heading"><h2>Loot reference</h2><span>{fmt(loot.equipmentEntries)} ordinary pool entries</span></div>
       <div class="mechanic-list">{loot.sections.map((section: any) => <MechanicSection section={section} collapsible />)}</div>
     </div>
   </section>

@@ -18,9 +18,11 @@ const articleEntries = [
   ['dimensions/','Dimensions','Travel to the Aether, Twilight Forest, the Otherside, Nether and End.'],
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
-  ['changes/','From Towns & Kingdoms 2 to 3','Changes to progression, character systems, mods and equipment.'],
   ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
-  ['releases/1-0-1/','TNK3 1.0.1 release notes','CurseForge client and full server downloads, Makeshift Mechanism craft crash, Combat Punchy, Curios, Deepslate Vault and teleport cooldowns.'],
+  ['releases/1-1-2/','TNK3 1.1.2 preview · The Dragon Returns','Ender Dragon, recipes, farms, rubber, updates to Workshop and Unidentified Loot.'],
+  ['bosses/#ender-dragon','Ender Dragon fight · 1.1.2 preview','Crystal Link, Sky Snare, Updraft, Wingbeat, Riftstorm, Shulker’s Call, Voidfire, Dragonfire, End Crystal waves, armor and the Dragon Egg.'],
+  ['bosses/#crystal-link','Crystal Link and returning End Crystals','Interrupt the grounded dragon’s heal at half health. 1.1.2 preview.'],
+  ['bosses/#dragon-attacks','Sky Snare and dragon attacks','Escape the Elytra grab. Dodge Riftstorm, Shulker’s Call, Wingbeat, Updraft, Dragonfire and Voidfire. 1.1.2 preview.'],
   ['custom-mods/','Pack-exclusive mods and mechanics','Progression, Workshop, Unidentified Loot, Resonant Arcana, Flow Control, Wildshape, Combat Punchy, Combat Afloat and Alchemical Lasers.'],
   ['guides/server-setup/','Dedicated server setup and administration','Minecraft 1.21.1, NeoForge, Java 21, server files, installation, memory, BisectHosting and code Mika.'],
   ['guides/server-setup/#update','Update a dedicated server','Match client and server pack versions, replace mods and configs, apply an overwrite patch, back up your world and player data.'],
@@ -48,6 +50,13 @@ export function buildSearchDocuments(datasets, base) {
   for(const n of skills.nodes||[])add('Skills',n.id,n.title,n.description,base+'skills/#node='+encodeURIComponent(n.id),n.branch+' · '+n.cost+' point'+(n.cost===1?'':'s'));
   for(const [id,title,description]of guideEntries)add('Guides',id,title,description,base+'guides/#'+id,'Practical handbook');
   for(const [route,title,description]of articleEntries)add('Guides',route,title,description,base+route,'Official handbook');
+  for (const release of datasets.releases || []) {
+    const terms = [release.title, release.date, release.summary, release.sections || []];
+    if (release.version === '1.0.0') terms.push('From Towns & Kingdoms 2 to 3', 'Changes to progression, character systems, mods and equipment.');
+    if (release.version === '1.0.3h1') terms.push('1.0.3 hotfix');
+    if (release.version === '1.0.1') terms.push('Combat Punchy Curios Deepslate Vault');
+    add('Guides', release.notes.path, 'TNK3 ' + release.version + ' release notes', terms, base + release.notes.path, 'Update Log');
+  }
   const tooltipCategories = {spell:'Spells',glyph:'Glyphs',enchantment:'Enchantments'};
   for(const entry of tooltips){
     const anchor=`${entry.kind}-${entry.id.replace(':','-')}`;

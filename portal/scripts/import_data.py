@@ -5,6 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from collections import Counter,defaultdict
 import csv,html,json,re,hashlib,subprocess,os,tomllib
+from io import BytesIO
 
 ROOT=Path(__file__).resolve().parents[2]
 PACK=ROOT/'TK3'; KUBE=PACK/'kubejs'; OUT=ROOT/'portal/src/data'
@@ -24,6 +25,11 @@ def component_label(components):
                 namespace,batch=batch.split(':',1);prefix=[mod_names.get(namespace,human(namespace))]
             else:prefix=[]
             return 'Prepared batch: '+' · '.join(prefix+[human(part)for part in batch.split('/')if part])
+    jewelry=components.get('irons_jewelry:jewelry_data')
+    if isinstance(jewelry,dict) and jewelry.get('pattern'):
+        pattern=title(jewelry['pattern'])
+        materials=[title(material) for material in jewelry.get('parts',{}).values()]
+        return ' · '.join([pattern,*dict.fromkeys(materials)])
     potion=components.get('minecraft:potion_contents',{})
     if isinstance(potion,dict)and potion.get('potion'):
         return human(potion['potion'].split(':')[-1])+' potion'
@@ -57,6 +63,7 @@ def ingredients(d):
             if len(choices)==1:return choices[0]
             return {'id':'','name':'Any one of: '+' or '.join(v['name']for v in choices),'tag':False,'kind':'alternatives','options':choices,'count':1}
         if isinstance(x,dict):
+            if x.get('type')=='neoforge:compound':return normalize(x.get('children',[]))
             if x.get('type')=='neoforge:difference':
                 base=normalize(x['base']);subtracted=normalize(x['subtracted'])
                 return {'id':'','name':base['name']+' except '+subtracted['name'],'tag':False,'kind':'difference','base':base,'subtracted':subtracted,'count':x.get('count',1)}
@@ -127,7 +134,7 @@ def category(slug,name):
     groups=[(0,['epic-fight','weapons-of-miracles','simply-swords','knaves','celestisynth','combat-','punchy','dawn-day']),
     (1,['ars-','ars ','irons-spells','iron\'s','spellbook','witchery','thaumaturg','resonant-arcana','magic']),
     (3,['applied-energistics','ae2','extendedae','sophisticated','storage','pretty-pipes','linked-chest','aeinfinity','logistics']),
-    (4,['delight','farming','farm-and','farm-charm','bakery','brewery','vinery','herbal','cooking','agricultur','sol-carrot','food','homestead']),
+    (4,['delight','farming','cropcritter','croptopia','farm-and','farm-charm','bakery','brewery','vinery','herbal','cooking','agricultur','sol-carrot','food','homestead']),
     (2,['create','aeronaut','sable','let-it-walk','immersive-engineering','offroad','diesel','rubberworks']),
     (5,['biomes','regions-unexplored','tectonic','worldgen','nether','end-island','enderscape','beyond','isleweaver','dungeon','structure','yungs','aether','streams','wildshape','ultraterraforged']),
     (6,['cataclysm','mowzie','legendary-monster','boss','apotheosis','puffish','pufferfish','unidentified-loot','twilight','end-remaster','archies','alexs-caves','deeper-and-darker'])]
@@ -157,7 +164,15 @@ for jar_root in jar_roots:
     for jar in sorted(jar_root.glob('*.jar')):
         try:
             with ZipFile(jar)as z:
-                members=set(z.namelist())
+                members=sorted(z.namelist())
+                # Aeronautics packages Create Offroad and Simulated as separate NeoForge mods.
+                for member in members:
+                    if not member.startswith('META-INF/jarjar/dev.') or not member.endswith('.jar'):continue
+                    with ZipFile(BytesIO(z.read(member))) as bundled:
+                        if 'META-INF/neoforge.mods.toml' not in bundled.namelist():continue
+                        for mod in tomllib.loads(bundled.read('META-INF/neoforge.mods.toml').decode()).get('mods',[]):
+                            namespace_mod[mod['modId']]=mod.get('displayName',human(mod['modId']))
+                            loaded.add(mod['modId'])
                 for member in members:
                     tm=re.fullmatch(r'data/([^/]+)/tags/(?:item|items)/(.+)\.json',member)
                     lm=re.fullmatch(r'data/([^/]+)/loot_table/entities/(.+)\.json',member)
@@ -202,9 +217,12 @@ for row,(url,text)in zip(manifest['files'],links):
     ident=slug.replace('-','_');loaded.add(ident);mod_names[ident]=name
     compact=re.sub('[^a-z0-9]','',slug)
     for ns,display in namespace_mod.items():
-        if re.sub('[^a-z0-9]','',ns)in compact or re.sub('[^a-z0-9]','',display.lower())in compact:mod_names[ns]=name;loaded.add(ns)
+        if compact in {re.sub('[^a-z0-9]','',ns),re.sub('[^a-z0-9]','',display.lower())}:mod_names[ns]=name;loaded.add(ns)
     mods.append({'id':ident,'projectId':row['projectID'],'name':name,'slug':slug,'url':url,'category':category(slug,name),'summary':flagships.get(slug,''),'supporting':bool(support.search(slug+' '+name))})
-for namespace,display_name in namespace_mod.items():mod_names.setdefault(namespace,display_name)
+# A compatibility addon's name is not the base mod's name. Prefer declared namespaces.
+for namespace,display_name in namespace_mod.items():
+    if display_name and '$' not in display_name:mod_names[namespace]=display_name
+mod_names.update({'create':'Create','aether':'The Aether','ars_nouveau':'Ars Nouveau','irons_spellbooks':"Iron's Spells ’n Spellbooks",'cataclysm':"L_Ender's Cataclysm",'biomesoplenty':"Biomes O' Plenty",'ae2':'Applied Energistics 2','immersiveengineering':'Immersive Engineering','create_dragons_plus':'Create: Dragons Plus','create_enchantment_industry':'Create: Enchantment Industry','simulated':'Create: Simulated'})
 mod_names.update({'minecraft':'Minecraft','kubejs':'Towns & Kingdoms','tnk':'Towns & Kingdoms','epicfight':'Epic Fight','epicfight_dd':'Dawn Day','wom':'Weapons of Miracles','womplus':'WoM Plus','let_it_walk':'Let It Walk','simulated':'Create: Simulated'})
 loaded.update(['minecraft','kubejs','tnk','simulated','aeronautics','alchemicallaser','tnkprogression','tnkloot','create'])
 metadata_path=ROOT/'portal/scripts/registry_metadata.json'
@@ -228,9 +246,16 @@ for mod in mods:
     if mod['slug']=='lendercataclysm':mod['name']="L_Ender's Cataclysm"
 dump('mods',mods)
 
-chapternames=[('Getting Started','makeshift_kinetic_mechanism','Build the first hand-crafted tools and establish a workshop.'),('Andesite · Kinetic','rotation_mechanism','Turn rotational power into repeatable processing.'),('Copper · Sealed','sealed_mechanism','Build sealed systems, fluid handling and dependable production.'),('Brass · Precision','precision_mechanism','Use precision assemblies to coordinate more capable machines.'),('AE2 · Calculation','calculation_mechanism','Connect digital storage, processors and automated crafting.'),('Light Engineering · Steel','reinforced_mechanism','Produce reinforced components and establish electrical engineering.'),('Heavy Engineering · Aluminium & Oil','industrial_mechanism','Scale industrial processing and fluid production.'),('Magic & Mana','arcane_mechanism','Connect source, mana and magical manufacturing.'),('Radiant & Shadow','eclipse_mechanism','Combine radiant and shadow materials in advanced machinery.'),('Creative Core','creation_mechanism','Bring the factory together in the Creation Core production chain.')]
+chapternames=[('Getting Started','makeshift_kinetic_mechanism','Build the first hand-crafted tools and establish a workshop.'),('Andesite · Kinetic','rotation_mechanism','Turn rotational power into repeatable processing.'),('Copper · Sealed','sealed_mechanism','Build sealed systems, fluid handling and dependable production.'),('Brass · Precision','precision_mechanism','Use precision assemblies to coordinate more capable machines.'),('AE2 · Calculation','calculation_mechanism','Connect digital storage, processors and automated crafting.'),('Light Engineering · Steel','reinforced_mechanism','Produce reinforced components and establish electrical engineering.'),('Heavy Engineering · Aluminium & Oil','industrial_mechanism','Scale industrial processing and fluid production.'),('Magic & Mana','arcane_mechanism','Connect source, mana and magical manufacturing.'),('Radiant & Shadow','eclipse_mechanism','Combine radiant and shadow materials in advanced machinery.'),('The Final Chapter','creation_core','Bring the factory together in the Creation Core production chain.')]
 romans=['I','II','III','IV','V','VI','VII','VIII','IX','X']
 chapters=[{'id':'chapter-'+str(i).zfill(2),'number':i,'roman':romans[i-1],'title':name,'mechanism':'kubejs:'+mech,'summary':summary,'milestones':[],'gates':[]}for i,(name,mech,summary)in enumerate(chapternames,1)]
+# Display the same headings and mechanism IDs as the in-game chapter board.
+quest_boards=read(OUT/'chapter-questlines.json')
+if [c['number'] for c in chapters] != [q['number'] for q in quest_boards]:
+    raise ValueError('Chapter import is out of sync with the campaign boards')
+for chapter, board in zip(chapters, quest_boards):
+    chapter['title']=board['title']
+    if chapter['number']==4:chapter['mechanism']='create:precision_mechanism'
 production=[None,'rotation_mechanism','sealed_mechanism','precision_mechanism','calculation_mechanism','reinforced_mechanism','industrial_mechanism','arcane_mechanism','eclipse_mechanism','creation_mechanism']
 production_names={i:human(v.removesuffix('_mechanism'))for i,v in enumerate(production)if v}
 
@@ -259,19 +284,24 @@ for(const [id,d]of Object.entries(input.native))recipe(d,true,id);
 const event={originalRecipes:{values:()=>[...records.values()].filter(r=>r.native).map(r=>r.obj)},get addedRecipes(){return [...records.values()].filter(r=>!r.native).map(r=>r.obj)},custom:d=>recipe(d),
  shaped:(o,p,k)=>recipe({type:'minecraft:crafting_shaped',pattern:p,key:Object.fromEntries(Object.entries(k).map(([s,v])=>[s,ing(v)])),result:output(o)}),
  shapeless:(o,a)=>recipe({type:'minecraft:crafting_shapeless',ingredients:a.map(ing),result:output(o)}),
+ countRecipes:f=>[...records.values()].filter(r=>r.native&&!r.obj.removed&&matches({...r.recipe,_id:r.id},f)).length,
  remove:f=>{for(const r of records.values())if(matches({...r.recipe,_id:r.id},f))r.obj.removed=true},
  forEachRecipe:(f,fn)=>{for(const r of [...records.values()])if(!r.obj.removed&&matches({...r.recipe,_id:r.id},f))fn(r.obj)},replaceInput:()=>{},replaceOutput:()=>{},addRecipe:d=>recipe(d)};
 for(const t of ['smelting','blasting','smoking','campfireCooking','stonecutting'])event[t]=(o,i,xp,time)=>recipe({type:'minecraft:'+t.replace('Cooking','_cooking'),ingredient:ing(i),result:output(o),experience:xp||0,cookingtime:time||200});
 const noop=()=>{};const generic=new Proxy(function(){},{get:(_,k)=>k==='get'?()=>false:k==='toString'?()=>'' :generic,apply:()=>generic,construct:()=>({})});
 class UnknownKubeRecipe {}
-const items=new Set(input.items);const of=id=>({id:String(id),getMaxStackSize:()=>64,isEmpty:()=>false,toString:()=>String(id)});
+// The ring variants depend on Iron's Jewelry's runtime material registry.
+const items=new Set(input.items);
+if(items.delete('irons_jewelry:ring'))runtimeFamilies.push({function:'addRings',family:'ring-salvage',reason:'Active band materials are selected in the server registry.'});
+const of=id=>({id:String(id),getMaxStackSize:()=>64,isEmpty:()=>false,toString:()=>String(id)});
 const startEvent={created:[],create:(id)=>{id=String(id).includes(':')?String(id):'kubejs:'+id;items.add(id);startEvent.created.push({id});let proxy;proxy=new Proxy({id},{get:(t,k)=>k==='id'?id:k==='displayName'?value=>{startupNames[id]=String(value);return proxy}:()=>proxy});return proxy}};
 const events=new Proxy({}, {get:(_,k)=>k==='recipes'?fn=>handlers.push({fn,scope}):noop});
 const context=vm.createContext({console:{info:noop,warn:noop,error:noop,log:noop},JsonIO:{read:p=>JSON.parse(fs.readFileSync(base+'/'+p.replace(/^kubejs\//,''),'utf8')),readString:p=>fs.readFileSync(base+'/'+p.replace(/^kubejs\//,''),'utf8')},
  global:{TNK_CONTENT:input.content,TNK_BATCH_ITEMS:{id:(kind,name)=>'kubejs:prepared_'+kind+'/'+name}},
  Item:{exists:id=>items.has(String(id)),of,getList:()=>[],getTypeList:()=>[]},Ingredient:{of:s=>({itemIds:{toArray:()=>listIngredient(s),forEach:fn=>listIngredient(s).forEach(fn)},test:i=>listIngredient(s).includes(String(i.id||i)),isEmpty:()=>listIngredient(s).length===0})},Fluid:{of:(id,amount)=>({fluid:id,amount}),exists:()=>true},Block:{getTypeList:()=>[]},
  StartupEvents:{registry:(_type,fn)=>{try{fn(startEvent)}catch(e){errors.push({phase:'startup',scope,error:String(e)})}},postInit:noop},Platform:{isLoaded:m=>input.loaded.includes(String(m))},Java:{loadClass:name=>String(name).endsWith('UnknownKubeRecipe')?UnknownKubeRecipe:generic},ServerEvents:events,NativeEvents:{onEvent:noop},BlockEvents:new Proxy({},{get:()=>noop}),ItemEvents:new Proxy({},{get:()=>noop}),PlayerEvents:new Proxy({},{get:()=>noop}),EntityEvents:new Proxy({},{get:()=>noop}),IEEvents:new Proxy({},{get:()=>noop}),RecipeViewerEvents:new Proxy({},{get:()=>noop}),Utils:{id:x=>x},JavaMath:Math},{codeGeneration:{strings:false,wasm:false}});
-for(const startupFile of ['01_items.js','02_blocks.js']){scope=startupFile;try{vm.runInContext(fs.readFileSync(base+'/startup_scripts/'+startupFile,'utf8'),context,{filename:scope,timeout:5000})}catch(e){errors.push({phase:'startup',scope,error:String(e)})}}
+const startupFiles=fs.existsSync(base+'/startup_scripts/01_content')?['01_content/01_items.js','01_content/03_blocks.js']:['01_items.js','02_blocks.js'];
+for(const startupFile of startupFiles){scope=startupFile;try{vm.runInContext(fs.readFileSync(base+'/startup_scripts/'+startupFile,'utf8'),context,{filename:scope,timeout:5000})}catch(e){errors.push({phase:'startup',scope,error:String(e)})}}
 for(const file of input.files){scope=file;try{vm.runInContext(fs.readFileSync(base+'/server_scripts/'+file,'utf8'),context,{filename:file,timeout:5000})}catch(e){errors.push({phase:'load',scope,error:String(e)})}}
 try{vm.runInContext('TNK_ADD_TAG_REPAIRS',context)(tagEvent,'item');for(const key of ['compatibility','rubber','oreForms','searchGroups'])vm.runInContext('TNK_TAGS.'+key,context)(tagEvent,'item');vm.runInContext('TNK_UNIFY.bindTags',context)(tagEvent)}catch(e){errors.push({phase:'tags',error:String(e)})}
 // Recipe functions are helpers, not extra event subscribers. Calling them
@@ -297,24 +327,43 @@ let result=[...records.values()].filter(r=>!r.native&&!r.obj.removed).map(r=>({i
 process.stdout.write(JSON.stringify({records:result,errors,itemNames:startupNames,functionCalls,handlerCalls,runtimeFamilies}));
 '''
 
-sourcefiles=sorted((KUBE/'server_scripts').glob('*.js'))
-hash_inputs=[Path(__file__),*sorted((KUBE/'startup_scripts').glob('*.js')),*sourcefiles,*sorted((KUBE/'pack_data').glob('*.json')),PACK/'manifest.json']
+server_scripts=KUBE/'server_scripts'
+sourcefiles=sorted(p for p in server_scripts.rglob('*.js')
+                   if ('TNK_RECIPES' in p.read_text() or 'ServerEvents.recipes(' in p.read_text())
+                   and p.name not in {'03_events_and_commands.js','06_tweaks_events.js'})
+hash_inputs=[Path(__file__),*sorted((KUBE/'startup_scripts').rglob('*.js')),*sourcefiles,*sorted((KUBE/'pack_data').glob('*.json')),PACK/'manifest.json']
 fingerprint=hashlib.sha256(b''.join(p.relative_to(ROOT).as_posix().encode()+p.read_bytes()for p in hash_inputs)).hexdigest()
 cache=ROOT/'portal/scripts/recipe_capture.json'
 if cache.exists()and read(cache).get('fingerprint')==fingerprint:
     capture=read(cache)
 else:
     if not native_recipes:raise RuntimeError('Recipe sources changed: rebuild with the installed mod artifact cache before publishing.')
-    items=set(read(PACK/'tools/registry_items.json'));items.update(names)if(PACK/'tools/registry_items.json').exists()else set()
-    for p in [*sourcefiles,*list((KUBE/'startup_scripts').glob('*.js')),*list((KUBE/'pack_data').glob('*.json'))]:items.update(re.findall(r'[a-z][a-z0-9_]*:[a-z0-9_./-]+',p.read_text()))
+    items=set(read(PACK/'tools/registry_items.json')) if (PACK/'tools/registry_items.json').exists() else set()
+    items.update(names)
+    for p in [*sourcefiles,*list((KUBE/'startup_scripts').rglob('*.js')),*list((KUBE/'pack_data').glob('*.json'))]:items.update(re.findall(r'[a-z][a-z0-9_]*:[a-z0-9_./-]+',p.read_text()))
     native_ids=set(native_recipes)
     for p in read(KUBE/'pack_data/compat_recipes.json')['plans']:
         for row in p['recipes']:
             for i in row.get('require_native',[]):native_recipes.setdefault(i,{'type':'tnk:opaque_native_reference'})
-    payload={'kube':str(KUBE),'tags':native_tags,'native':native_recipes,'items':sorted(items),'content':read(KUBE/'pack_data/pack_catalog.json'),'loaded':sorted(loaded),'files':[p.name for p in sorted(sourcefiles,key=lambda p:-int((re.search(r'priority:\s*(-?\d+)',p.read_text())or[None,'0'])[1]))if p.name not in ['05_loot.js','06_tweaks_events.js']]}
+    payload={'kube':str(KUBE),'tags':native_tags,'native':native_recipes,'items':sorted(items),'content':read(KUBE/'pack_data/pack_catalog.json'),'loaded':sorted(loaded),'files':[p.relative_to(server_scripts).as_posix() for p in sorted(sourcefiles,key=lambda p:-int((re.search(r'priority:\s*(-?\d+)',p.read_text())or[None,'0'])[1]))if p.name not in ['05_loot.js','06_tweaks_events.js']]}
     result=subprocess.run(['node','-e',NODE],input=json.dumps(payload),text=True,capture_output=True,check=False,timeout=90)
     if result.returncode:raise RuntimeError('Recipe capture failed: '+result.stderr)
     capture=json.loads(result.stdout);capture['fingerprint']=fingerprint
+    cache.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n')
+# A dedicated server capture can supply live data-driven material variants.
+live_path=os.getenv('TNK_SERVER_RECIPE_EXPORT')
+if live_path:
+    live={item['id']:item['recipe'] for item in read(live_path) if item['id'] and item.get('recipe',{}).get('type')}
+    if not any(k.startswith('tnk:chapter_01/') for k in live):raise ValueError('Missing live chapter data')
+    scopes={row['id']:row['scope']for row in capture['records']}
+    if any(i.startswith('tnk:scrapping/ring/') for i in live):
+        capture['runtimeFamilies']=[r for r in capture['runtimeFamilies'] if r['family']!='ring-salvage']
+    capture['source']='NeoForge recipe event, excluding transient Create recipe steps and dynamic spells'
+    prefixes=('tnk:','kubejs:tk3/','kubejs:qol/')
+    capture['records']=[{'id':i,'recipe':recipe,'scope':scopes.get(i,'server')}for i,recipe in live.items()
+                        if (i in scopes or i.startswith(prefixes)) and not i.startswith('tnk:scroll_automation/')]
+    missing=[i for i in ('tnk:chapter_10/sequenced_assembly/creation_core','tnk:deploying/boss_respawn_token_from_dragon_egg','tnk:crafting/clay_balls_from_block') if i not in live]
+    if missing:raise ValueError('Incomplete recipe export: '+', '.join(missing))
     cache.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n')
 if capture.get('errors'):raise RuntimeError('Cached recipe capture contains extraction errors: '+json.dumps(capture['errors']))
 
@@ -356,6 +405,7 @@ for i,row in rows.items():
         continue
     tier=row.get('tier');chapter=tier+1 if isinstance(tier,int)and 1<=tier<=9 else None
     if chapter is None:
+        chapter={'tnk:crafting/clay_balls_from_block':1,'tnk:crafting/origin_sapling_from_oak':1,'kubejs:tk3/automation/tier_5/dragon_breath_bulk_ending':8}.get(i)
         m=re.search(r'chapter_(\d+)',i)
         if m:chapter=int(m[1]);tier=max(0,chapter-1)
     ins=ingredients(d)
@@ -411,7 +461,7 @@ with(PACK/'registry/weapon_assignments.tsv').open()as f:
 for weapon in weapons:
     if weapon['styleId']:styles[weapon['styleId']]['count']+=1
 dump('weapons',weapons);dump('styles',list(styles.values()))
-scroll_source=(KUBE/'server_scripts/04b_compat_automation.js').read_text()
+scroll_source=(KUBE/'server_scripts/04_integration/01_automation.js').read_text()
 match=re.search(r"let schools = (\[[^;]+\]);",scroll_source)
 assert match,'Scroll automation schools must be declared explicitly'
 schools=re.findall(r"'([^']+)'",match[1])

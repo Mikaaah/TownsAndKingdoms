@@ -2,7 +2,7 @@
   "title": "Relics and Artifacts",
   "description": "Find wearable treasures, equip them in Curios, and learn how Relics and Reliquified Artifacts grow with use.",
   "icon": "satchel",
-  "keywords": ["Relics", "Artifacts", "Reliquified Artifacts", "Curios", "Mimic", "campsite", "Cloud in a Bottle", "Research Relic Under Cursor", "ability XP", "rank points", "constellation", "stacking group"],
+  "keywords": ["Gluttony", "Belt of Beginner", "Ring of the Seven Deadly Sins", "Relics", "Artifacts", "Reliquified Artifacts", "Curios", "Mimic", "campsite", "Cloud in a Bottle", "Research Relic Under Cursor", "ability XP", "rank points", "constellation", "stacking group"],
   "materials": [
     { "label": "A relic or artifact", "icon": "media/quest-icons/satchel.png", "description": "Start with a treasure from exploration or a piece of identified accessory loot." },
     { "label": "Cloud in a Bottle", "item": "artifacts:cloud_in_a_bottle", "description": "An example to look for. Its Air Jump ability gains experience when you use an extra jump." }
@@ -31,6 +31,11 @@
   ],
   "tips": [
     {
+      "id": "gluttony",
+      "title": "Gluttony and maximum health",
+      "text": "Gluttony comes from the Ring of the Seven Deadly Sins. The Belt of Beginner provides extra talisman slots. In the 1.1.2 preview, Gluttony leaves maximum health alone. At full hunger a fully upgraded first ring grants up to 5% to eligible attributes. Extra rings give diminishing returns."
+    },
+    {
       "id": "ability-inactive",
       "title": "An ability is not gaining experience",
       "text": "Check that the item is equipped in the correct Curios slot and that the ability is unlocked and enabled. Open Ability Experience Sources and check for rank and action requirements. Relic XP is tracked per item. Vanilla XP can pay for research hints and attribute rerolls."
@@ -43,7 +48,7 @@
   ],
   "links": [
     { "label": "Unidentified accessory pools", "path": "loot/pools/" },
-    { "label": "Epic Fight and Curios compatibility", "path": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-relics-artifacs/files/9384906" },
+    { "label": "Epic Fight and Curios compatibility", "path": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-x-relics-artifacs/files/10215068" },
     { "label": "Relics progression update", "path": "https://www.curseforge.com/minecraft/mc-mods/relics-mod/files/9916916" },
     { "label": "Relics build used in TNK3", "path": "https://www.curseforge.com/minecraft/mc-mods/relics-mod/files/9929862" },
     { "label": "Artifacts loot and exploration", "path": "https://www.curseforge.com/minecraft/mc-mods/artifacts" },

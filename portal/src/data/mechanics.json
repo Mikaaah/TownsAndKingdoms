@@ -3,6 +3,7 @@
     "title": "Character progression",
     "summary": "Earn character XP through exploration, combat and practical work. Spend the skill points you earn to shape a build.",
     "maximumLevel": 105,
+    "campaignMaximumLevel": 100,
     "skillPointFormula": "level + floor(3 × level / 4) through level 100, then 5 per prestige level",
     "levelCost": {
       "base": 0.0,
@@ -27,9 +28,9 @@
       {
         "title": "Levels and skill points",
         "body": [
-          "Each campaign level costs 1,000 × your current level in character XP. Level 100 takes 4,950,000 total character XP.",
-          "Up to level 100, your skill-point total is your level plus three-quarters of that level rounded down. That gives you 175 earned skill points at level 100, with five more per prestige level.",
-          "Your sources of character XP keep their base rewards as you level. Spend earned points in the character skill tree to develop your build."
+          "Each campaign level costs 1000 × L character XP, where L is your current level. Level 100 takes 4,950,000 total character XP.",
+          "Up to level 100, your skill-point total is your level plus three-quarters of that level rounded down. That gives you 175 points at level 100, with five more per prestige level.",
+          "Resetting your character skill tree costs 30 vanilla XP levels. You can spend the refunded skill points again."
         ],
         "rows": [
           {
@@ -101,53 +102,54 @@
         ]
       },
       {
-        "id": "prestige",
         "title": "Prestige levels 101–105",
         "body": [
           "Prestige unlocks automatically when you reach level 100. You can see your prestige XP and level on the Character screen or HUD.",
           "Level 104 → 105 costs 10,150,000 XP, the same as all prior levels combined. Level 105 takes 20,300,000 total character XP.",
-          "Level 105 grants the Eternal Sovereign title and brings the total to 200 earned skill points. You can spend up to 175 points in the character skill tree."
-        ]
+          "At level 105 you have 200 earned skill points. You can spend up to 200 points in the character skill tree.",
+          "Level 105 also grants the Eternal Sovereign title and permanent bonuses to mining speed, maximum mana and damage reduction."
+        ],
+        "id": "prestige"
       },
       {
         "title": "Campaign ceilings",
         "body": [
-          "Characters begin with a level ceiling of 10. The table lists each campaign level bracket.",
-          "If you reach the current ceiling below level 100, XP pauses until you unlock a higher ceiling. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending are personal.",
-          "The highest campaign ceiling is 100. Exploration dimensions and the Wither remain accessible independently of campaign ceilings."
+          "Characters begin with a level ceiling of 10. Campaign unlocks raise that ceiling through the following brackets.",
+          "At a ceiling below level 100, XP pauses until you unlock the next bracket. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending remain personal.",
+          "Character ceilings and production chapters are separate systems. Exploration dimensions and the Wither remain accessible."
         ],
         "rows": [
           {
             "Character ceiling": 10,
-            "Highest ordinary rarity": "Uncommon"
+            "Highest ordinary rarity": "Rare"
           },
           {
             "Character ceiling": 20,
-            "Highest ordinary rarity": "Rare"
+            "Highest ordinary rarity": "Epic"
           },
           {
             "Character ceiling": 30,
-            "Highest ordinary rarity": "Rare"
+            "Highest ordinary rarity": "Epic"
           },
           {
             "Character ceiling": 40,
-            "Highest ordinary rarity": "Epic"
+            "Highest ordinary rarity": "Legendary"
           },
           {
             "Character ceiling": 50,
-            "Highest ordinary rarity": "Epic"
+            "Highest ordinary rarity": "Legendary"
           },
           {
             "Character ceiling": 60,
-            "Highest ordinary rarity": "Legendary"
+            "Highest ordinary rarity": "Mythic"
           },
           {
             "Character ceiling": 70,
-            "Highest ordinary rarity": "Legendary"
+            "Highest ordinary rarity": "Mythic"
           },
           {
             "Character ceiling": 80,
-            "Highest ordinary rarity": "Legendary"
+            "Highest ordinary rarity": "Mythic"
           },
           {
             "Character ceiling": 90,
@@ -167,7 +169,8 @@
         "title": "Combat rewards",
         "body": [
           "Base combat character XP is (10 + 2 × enemy level), multiplied by enemy category and your share of the damage.",
-          "Be alive, nearby and in the same dimension when the enemy dies. Your damage contribution expires after 60 seconds; supported owned summons can contribute.",
+          "Be alive, within 128 blocks and in the same dimension when the enemy dies. Your damage contribution expires after 60 seconds. Supported owned summons can contribute.",
+          "Use one multiplier per enemy. Named enemies take precedence, followed by minibosses, bosses, tough enemies and finally ordinary hostiles or passive creatures.",
           "Environmental and machine damage cannot turn a token hit into a full reward. Pets, owned enemies, spawn eggs, commands and split offspring give no combat XP. Legitimate dungeon, spawner and triggered bosses qualify."
         ],
         "rows": [
@@ -189,6 +192,18 @@
           },
           {
             "Enemy category": "Configured boss",
+            "Multiplier": "×12"
+          },
+          {
+            "Enemy category": "Warden",
+            "Multiplier": "×12"
+          },
+          {
+            "Enemy category": "Alpha Yeti",
+            "Multiplier": "×12"
+          },
+          {
+            "Enemy category": "Minoshroom",
             "Multiplier": "×12"
           }
         ]
@@ -301,6 +316,10 @@
           },
           {
             "Ore family": "Ores / Zinc",
+            "Base character XP": "12"
+          },
+          {
+            "Ore family": "Other tagged ores",
             "Base character XP": "12"
           }
         ]
@@ -436,8 +455,7 @@
           }
         ]
       }
-    ],
-    "campaignMaximumLevel": 100
+    ]
   },
   "originGuide": {
     "title": "Origins and Ascension",
@@ -1279,7 +1297,7 @@
       {
         "id": "tnk:apprentice",
         "name": "Apprentice",
-        "description": "complete Chapter I | Getting Started.",
+        "description": "Complete Chapter I | Getting Started.",
         "requirements": [],
         "colour": "#006497",
         "perks": [
@@ -1291,7 +1309,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           }
@@ -1300,7 +1318,7 @@
       {
         "id": "tnk:technician",
         "name": "Technician",
-        "description": "complete Chapter II | Andesite (Kinetic).",
+        "description": "Complete Chapter II | Andesite (Kinetic).",
         "requirements": [],
         "colour": "#A6432A",
         "perks": [
@@ -1312,7 +1330,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           }
@@ -1321,7 +1339,7 @@
       {
         "id": "tnk:engineer",
         "name": "Engineer",
-        "description": "complete Chapter III | Copper (Sealed).",
+        "description": "Complete Chapter III | Copper (Sealed).",
         "requirements": [],
         "colour": "#9E4D07",
         "perks": [
@@ -1333,7 +1351,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           }
@@ -1342,7 +1360,7 @@
       {
         "id": "tnk:specialist",
         "name": "Specialist",
-        "description": "complete Chapter IV | Brass (Precision).",
+        "description": "Complete Chapter IV | Brass (Precision).",
         "requirements": [],
         "colour": "#08793D",
         "perks": [
@@ -1354,7 +1372,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           }
@@ -1363,7 +1381,7 @@
       {
         "id": "tnk:expert",
         "name": "Expert",
-        "description": "complete Chapter V | AE2 (Calculation).",
+        "description": "Complete Chapter V | AE2 (Calculation).",
         "requirements": [],
         "colour": "#007783",
         "perks": [
@@ -1375,7 +1393,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           }
@@ -1384,7 +1402,7 @@
       {
         "id": "tnk:master",
         "name": "Master",
-        "description": "complete Chapter VI | Light Engineering (Steel).",
+        "description": "Complete Chapter VI | Light Engineering (Steel).",
         "requirements": [],
         "colour": "#006497",
         "perks": [
@@ -1396,7 +1414,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           }
@@ -1405,7 +1423,7 @@
       {
         "id": "tnk:grandmaster",
         "name": "Grandmaster",
-        "description": "complete Chapter VII | Heavy Engineering (Aluminium & Oil).",
+        "description": "Complete Chapter VII | Heavy Engineering (Aluminium & Oil).",
         "requirements": [],
         "colour": "#174CC4",
         "perks": [
@@ -1417,7 +1435,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           }
@@ -1426,7 +1444,7 @@
       {
         "id": "tnk:champion",
         "name": "Champion",
-        "description": "complete Chapter VIII | Magic & Mana.",
+        "description": "Complete Chapter VIII | Magic & Mana.",
         "requirements": [],
         "colour": "#8732B5",
         "perks": [
@@ -1438,7 +1456,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           }
@@ -1447,7 +1465,7 @@
       {
         "id": "tnk:legend",
         "name": "Legend",
-        "description": "complete Chapter IX | Radiant & Shadow.",
+        "description": "Complete Chapter IX | Radiant & Shadow.",
         "requirements": [],
         "colour": "#B31539",
         "perks": [
@@ -1459,7 +1477,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           }
@@ -1480,7 +1498,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           }
@@ -1489,7 +1507,7 @@
       {
         "id": "tnk:initiate",
         "name": "Initiate",
-        "description": "spend 10 Skill Points in the Character skill tree.",
+        "description": "Spend 10 Skill Points in the Character skill tree.",
         "requirements": [
           "Spend 10 skill points"
         ],
@@ -1497,7 +1515,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           },
@@ -1512,7 +1530,7 @@
       {
         "id": "tnk:disciplined",
         "name": "Disciplined",
-        "description": "spend 25 Skill Points in the Character skill tree.",
+        "description": "Spend 25 Skill Points in the Character skill tree.",
         "requirements": [
           "Spend 25 skill points"
         ],
@@ -1520,7 +1538,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           },
@@ -1535,7 +1553,7 @@
       {
         "id": "tnk:veteran",
         "name": "Veteran",
-        "description": "spend 50 Skill Points in the Character skill tree.",
+        "description": "Spend 50 Skill Points in the Character skill tree.",
         "requirements": [
           "Spend 50 skill points"
         ],
@@ -1543,7 +1561,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
@@ -1558,7 +1576,7 @@
       {
         "id": "tnk:paragon",
         "name": "Paragon",
-        "description": "spend 100 Skill Points in the Character skill tree.",
+        "description": "Spend 100 Skill Points in the Character skill tree.",
         "requirements": [
           "Spend 100 skill points"
         ],
@@ -1566,7 +1584,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
@@ -1581,7 +1599,7 @@
       {
         "id": "tnk:skill_wayfarer",
         "name": "Wanderer",
-        "description": "unlock Ranger Mastery in Character > Hunter > Ranger.",
+        "description": "Unlock Ranger Mastery in Character > Hunter > Ranger.",
         "requirements": [
           "Hunter Subclass 1 Mastery"
         ],
@@ -1595,7 +1613,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 block safe fall distance"
           }
@@ -1604,7 +1622,7 @@
       {
         "id": "tnk:skill_delver",
         "name": "Adamant",
-        "description": "unlock Miner Mastery in the Character skill tree.",
+        "description": "Unlock Miner Mastery in the Character skill tree.",
         "requirements": [
           "Miner Mastery"
         ],
@@ -1621,7 +1639,7 @@
       {
         "id": "tnk:skill_homesteader",
         "name": "Caretaker",
-        "description": "unlock Cook Mastery in the Character skill tree.",
+        "description": "Unlock Cook Mastery in the Character skill tree.",
         "requirements": [
           "Cook Mastery"
         ],
@@ -1629,7 +1647,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
@@ -1644,7 +1662,7 @@
       {
         "id": "tnk:skill_artificer",
         "name": "Creator",
-        "description": "unlock Blacksmith Mastery in the Character skill tree.",
+        "description": "Unlock Blacksmith Mastery in the Character skill tree.",
         "requirements": [
           "Blacksmith Mastery"
         ],
@@ -1667,7 +1685,7 @@
       {
         "id": "tnk:skill_survivor",
         "name": "Unbroken",
-        "description": "unlock the first Blacksmith Defensive Keystone in the Character skill tree.",
+        "description": "Unlock the first Blacksmith Defensive Keystone in the Character skill tree.",
         "requirements": [
           "Blacksmith Defensive Keystone 1"
         ],
@@ -1675,13 +1693,13 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 armor"
           }
@@ -1690,7 +1708,7 @@
       {
         "id": "tnk:skill_adventurer",
         "name": "Adventurer",
-        "description": "unlock Hunter Mastery in the Character skill tree.",
+        "description": "Unlock Hunter Mastery in the Character skill tree.",
         "requirements": [
           "Hunter Mastery"
         ],
@@ -1713,7 +1731,7 @@
       {
         "id": "tnk:board_recruit",
         "name": "Recruit",
-        "description": "complete the Adventure milestone for your first project-board assignment.",
+        "description": "Complete the Adventure milestone for your first project-board assignment.",
         "requirements": [],
         "colour": "#667200",
         "perks": [
@@ -1725,7 +1743,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 block safe fall distance"
           }
@@ -1734,13 +1752,13 @@
       {
         "id": "tnk:board_citizen",
         "name": "Citizen",
-        "description": "complete the Adventure milestone for three project-board assignments.",
+        "description": "Complete the Adventure milestone for three project-board assignments.",
         "requirements": [],
         "colour": "#08793D",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
@@ -1755,19 +1773,19 @@
       {
         "id": "tnk:board_taskmaster",
         "name": "Taskmaster",
-        "description": "complete the Adventure milestone for all seven project-board assignments.",
+        "description": "Complete the Adventure milestone for all seven project-board assignments.",
         "requirements": [],
         "colour": "#9E4D07",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 armor"
           }
@@ -1776,19 +1794,19 @@
       {
         "id": "tnk:prepared",
         "name": "Survivor",
-        "description": "complete the Adventure preparation quest for a Backpack, Hopper Upgrade and Pickup Upgrade.",
+        "description": "Complete the Adventure preparation quest for a Backpack, Hopper Upgrade and Pickup Upgrade.",
         "requirements": [],
         "colour": "#A6432A",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 armor"
           }
@@ -1797,7 +1815,7 @@
       {
         "id": "tnk:planner",
         "name": "Planner",
-        "description": "complete the Adventure storage and transport milestone.",
+        "description": "Complete the Adventure storage and transport milestone.",
         "requirements": [],
         "colour": "#007783",
         "perks": [
@@ -1818,7 +1836,7 @@
       {
         "id": "tnk:architect",
         "name": "Architect",
-        "description": "complete the Adventure building milestone.",
+        "description": "Complete the Adventure building milestone.",
         "requirements": [],
         "colour": "#B74600",
         "perks": [
@@ -1833,13 +1851,13 @@
       {
         "id": "tnk:irons_arcane",
         "name": "Arcane",
-        "description": "complete the Iron's Spells questline in Magic & Mana.",
+        "description": "Complete the Iron's Spells questline in Magic & Mana.",
         "requirements": [],
         "colour": "#A524A3",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           },
@@ -1854,13 +1872,13 @@
       {
         "id": "tnk:ars_mystic",
         "name": "Mystic",
-        "description": "complete the Ars Nouveau questline in Magic & Mana.",
+        "description": "Complete the Ars Nouveau questline in Magic & Mana.",
         "requirements": [],
         "colour": "#00765F",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           },
@@ -1875,19 +1893,19 @@
       {
         "id": "tnk:witchery_oracle",
         "name": "Oracle",
-        "description": "complete the Witchery questline in Magic & Mana.",
+        "description": "Complete the Witchery questline in Magic & Mana.",
         "requirements": [],
         "colour": "#760E7E",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 maximum health"
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 blocks safe fall distance"
           }
@@ -1896,7 +1914,7 @@
       {
         "id": "tnk:dragon_slayer",
         "name": "Slayer",
-        "description": "complete Adventure > Defeat Ender Dragon.",
+        "description": "Complete Adventure > Defeat Ender Dragon.",
         "requirements": [],
         "colour": "#6524AD",
         "perks": [
@@ -1917,7 +1935,7 @@
       {
         "id": "tnk:wither_vanquisher",
         "name": "Vanquisher",
-        "description": "complete Adventure > Defeat Wither.",
+        "description": "Complete Adventure > Defeat Wither.",
         "requirements": [],
         "colour": "#4736B4",
         "perks": [
@@ -1938,13 +1956,13 @@
       {
         "id": "tnk:ignis_inferno",
         "name": "Inferno",
-        "description": "complete Adventure > Defeat Ignis.",
+        "description": "Complete Adventure > Defeat Ignis.",
         "requirements": [],
         "colour": "#B62F16",
         "perks": [
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           },
@@ -1959,7 +1977,7 @@
       {
         "id": "tnk:harbinger_conqueror",
         "name": "Conqueror",
-        "description": "complete Adventure > Defeat Harbinger.",
+        "description": "Complete Adventure > Defeat Harbinger.",
         "requirements": [],
         "colour": "#B31539",
         "perks": [
@@ -1980,19 +1998,19 @@
       {
         "id": "tnk:leviathan_tidal",
         "name": "Tidal",
-        "description": "complete Adventure > Defeat Leviathan.",
+        "description": "Complete Adventure > Defeat Leviathan.",
         "requirements": [],
         "colour": "#007783",
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 maximum health"
           },
           {
             "attribute": "minecraft:generic.oxygen_bonus",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 oxygen endurance"
           }
@@ -2001,13 +2019,13 @@
       {
         "id": "tnk:monstrosity_titanium",
         "name": "Titanium",
-        "description": "complete Adventure > Defeat Netherite Monstrosity.",
+        "description": "Complete Adventure > Defeat Netherite Monstrosity.",
         "requirements": [],
         "colour": "#174CC4",
         "perks": [
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           },
@@ -2022,13 +2040,13 @@
       {
         "id": "tnk:remnant_ancient",
         "name": "Ancient",
-        "description": "complete Adventure > Defeat Ancient Remnant.",
+        "description": "Complete Adventure > Defeat Ancient Remnant.",
         "requirements": [],
         "colour": "#9E4D07",
         "perks": [
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           },
@@ -2043,7 +2061,7 @@
       {
         "id": "tnk:naga_hunter",
         "name": "Hunter",
-        "description": "complete Adventure > Defeat Naga.",
+        "description": "Complete Adventure > Defeat Naga.",
         "requirements": [],
         "colour": "#487719",
         "perks": [
@@ -2064,7 +2082,7 @@
       {
         "id": "tnk:lich_phantom",
         "name": "Phantom",
-        "description": "complete Adventure > Defeat Twilight Lich.",
+        "description": "Complete Adventure > Defeat Twilight Lich.",
         "requirements": [],
         "colour": "#8732B5",
         "perks": [
@@ -2085,13 +2103,13 @@
       {
         "id": "tnk:guardian_sentinel",
         "name": "Sentinel",
-        "description": "complete Adventure > Defeat Ender Guardian.",
+        "description": "Complete Adventure > Defeat Ender Guardian.",
         "requirements": [],
         "colour": "#6524AD",
         "perks": [
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           },
@@ -2155,7 +2173,7 @@
           },
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           }
@@ -2197,7 +2215,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 safe fall distance"
           }
@@ -2239,7 +2257,7 @@
           },
           {
             "attribute": "minecraft:generic.luck",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 luck"
           }
@@ -2281,7 +2299,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 4,
+            "amount": 4.0,
             "operation": "add",
             "description": "+4 max health"
           }
@@ -2302,7 +2320,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 safe fall distance"
           }
@@ -2323,7 +2341,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 max health"
           }
@@ -2338,7 +2356,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 max health"
           },
@@ -2359,7 +2377,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.luck",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 luck"
           },
@@ -2380,13 +2398,13 @@
         "perks": [
           {
             "attribute": "minecraft:generic.oxygen_bonus",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 oxygen bonus"
           },
           {
             "attribute": "minecraft:generic.luck",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 luck"
           }
@@ -2407,7 +2425,7 @@
           },
           {
             "attribute": "irons_spellbooks:max_mana",
-            "amount": 8,
+            "amount": 8.0,
             "operation": "add",
             "description": "+8 max mana (Iron’s Spells)"
           }
@@ -2428,7 +2446,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 safe fall distance"
           }
@@ -2464,7 +2482,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 max health"
           },
@@ -2521,7 +2539,7 @@
         "perks": [
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           },
@@ -2548,7 +2566,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 safe fall distance"
           }
@@ -2569,7 +2587,7 @@
           },
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 max health"
           }
@@ -2611,7 +2629,7 @@
           },
           {
             "attribute": "minecraft:generic.armor_toughness",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 armor toughness"
           }
@@ -2632,7 +2650,7 @@
           },
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 3,
+            "amount": 3.0,
             "operation": "add",
             "description": "+3 armor"
           }
@@ -2647,13 +2665,13 @@
         "perks": [
           {
             "attribute": "minecraft:generic.max_health",
-            "amount": 3,
+            "amount": 3.0,
             "operation": "add",
             "description": "+3 max health"
           },
           {
             "attribute": "minecraft:generic.armor",
-            "amount": 2,
+            "amount": 2.0,
             "operation": "add",
             "description": "+2 armor"
           }
@@ -2674,7 +2692,7 @@
           },
           {
             "attribute": "minecraft:generic.safe_fall_distance",
-            "amount": 1,
+            "amount": 1.0,
             "operation": "add",
             "description": "+1 safe fall distance"
           }
@@ -2733,7 +2751,7 @@
             "description": "+20% mining speed"
           },
           {
-            "description": "20% less damage from damage types affected by Resistance"
+            "description": "20% less damage from eligible sources"
           },
           {
             "description": "+20% maximum mana in Iron’s Spells or Ars Nouveau"
@@ -2761,216 +2779,216 @@
         ]
       },
       {
-        "id": "eternal-sovereign",
         "title": "Eternal Sovereign",
         "body": [
-          "Reach level 105 to unlock Eternal Sovereign and its amber-to-purple badge. If you have already reached level 105, the title and its benefits are applied when you log in.",
-          "You permanently gain 20% mining speed, take 20% less damage from damage types affected by Resistance, and gain 20% maximum mana with Iron’s Spells or Ars Nouveau. These benefits apply with any cosmetic or passive title equipped."
-        ]
+          "Reach level 105 to unlock Eternal Sovereign and its amber-to-purple badge. You keep your bonuses with any cosmetic or passive title selected.",
+          "You permanently gain 20% mining speed and 20% maximum mana in Iron’s Spells or Ars Nouveau. You also take 20% less damage unless the source bypasses effects, resistance or invulnerability."
+        ],
+        "id": "eternal-sovereign"
       },
       {
         "title": "Title catalogue",
-        "body": "The catalog lists 71 titles. Quest titles require the associated title reward in your quest book.",
+        "body": "There are 71 titles in the active collection.",
         "rows": [
           {
             "Title": "Apprentice",
-            "How to earn it": "complete Chapter I | Getting Started.",
-            "Passive bonuses": "+3.0% block breaking speed; +1 maximum health"
+            "How to earn it": "Complete Chapter I | Getting Started.",
+            "Passive bonuses": "+3.0% block breaking speed · +1 maximum health"
           },
           {
             "Title": "Technician",
-            "How to earn it": "complete Chapter II | Andesite (Kinetic).",
-            "Passive bonuses": "+3.3% block breaking speed; +1 maximum health"
+            "How to earn it": "Complete Chapter II | Andesite (Kinetic).",
+            "Passive bonuses": "+3.3% block breaking speed · +1 maximum health"
           },
           {
             "Title": "Engineer",
-            "How to earn it": "complete Chapter III | Copper (Sealed).",
-            "Passive bonuses": "+3.6% block breaking speed; +1 maximum health"
+            "How to earn it": "Complete Chapter III | Copper (Sealed).",
+            "Passive bonuses": "+3.6% block breaking speed · +1 maximum health"
           },
           {
             "Title": "Specialist",
-            "How to earn it": "complete Chapter IV | Brass (Precision).",
-            "Passive bonuses": "+3.9% block breaking speed; +1 maximum health"
+            "How to earn it": "Complete Chapter IV | Brass (Precision).",
+            "Passive bonuses": "+3.9% block breaking speed · +1 maximum health"
           },
           {
             "Title": "Expert",
-            "How to earn it": "complete Chapter V | AE2 (Calculation).",
-            "Passive bonuses": "+4.2% block breaking speed; +1 maximum health"
+            "How to earn it": "Complete Chapter V | AE2 (Calculation).",
+            "Passive bonuses": "+4.2% block breaking speed · +1 maximum health"
           },
           {
             "Title": "Master",
-            "How to earn it": "complete Chapter VI | Light Engineering (Steel).",
-            "Passive bonuses": "+4.5% block breaking speed; +2 maximum health"
+            "How to earn it": "Complete Chapter VI | Light Engineering (Steel).",
+            "Passive bonuses": "+4.5% block breaking speed · +2 maximum health"
           },
           {
             "Title": "Grandmaster",
-            "How to earn it": "complete Chapter VII | Heavy Engineering (Aluminium & Oil).",
-            "Passive bonuses": "+4.8% block breaking speed; +2 maximum health"
+            "How to earn it": "Complete Chapter VII | Heavy Engineering (Aluminium & Oil).",
+            "Passive bonuses": "+4.8% block breaking speed · +2 maximum health"
           },
           {
             "Title": "Champion",
-            "How to earn it": "complete Chapter VIII | Magic & Mana.",
-            "Passive bonuses": "+5.1% block breaking speed; +2 maximum health"
+            "How to earn it": "Complete Chapter VIII | Magic & Mana.",
+            "Passive bonuses": "+5.1% block breaking speed · +2 maximum health"
           },
           {
             "Title": "Legend",
-            "How to earn it": "complete Chapter IX | Radiant & Shadow.",
-            "Passive bonuses": "+5.4% block breaking speed; +2 maximum health"
+            "How to earn it": "Complete Chapter IX | Radiant & Shadow.",
+            "Passive bonuses": "+5.4% block breaking speed · +2 maximum health"
           },
           {
             "Title": "Monarch",
             "How to earn it": "Complete Beyond the Forge after Chapter X.",
-            "Passive bonuses": "+5.7% block breaking speed; +2 maximum health"
+            "Passive bonuses": "+5.7% block breaking speed · +2 maximum health"
           },
           {
             "Title": "Initiate",
-            "How to earn it": "spend 10 Skill Points in the Character skill tree.",
-            "Passive bonuses": "+1 maximum health; +3% block breaking speed"
+            "How to earn it": "Spend 10 Skill Points in the Character skill tree.",
+            "Passive bonuses": "+1 maximum health · +3% block breaking speed"
           },
           {
             "Title": "Disciplined",
-            "How to earn it": "spend 25 Skill Points in the Character skill tree.",
-            "Passive bonuses": "+1 maximum health; +3% block breaking speed"
+            "How to earn it": "Spend 25 Skill Points in the Character skill tree.",
+            "Passive bonuses": "+1 maximum health · +3% block breaking speed"
           },
           {
             "Title": "Veteran",
-            "How to earn it": "spend 50 Skill Points in the Character skill tree.",
-            "Passive bonuses": "+2 maximum health; +5% block breaking speed"
+            "How to earn it": "Spend 50 Skill Points in the Character skill tree.",
+            "Passive bonuses": "+2 maximum health · +5% block breaking speed"
           },
           {
             "Title": "Paragon",
-            "How to earn it": "spend 100 Skill Points in the Character skill tree.",
-            "Passive bonuses": "+2 maximum health; +5% block breaking speed"
+            "How to earn it": "Spend 100 Skill Points in the Character skill tree.",
+            "Passive bonuses": "+2 maximum health · +5% block breaking speed"
           },
           {
             "Title": "Wanderer",
-            "How to earn it": "unlock Ranger Mastery in Character > Hunter > Ranger.",
-            "Passive bonuses": "+3% movement speed; +1 block safe fall distance"
+            "How to earn it": "Unlock Ranger Mastery in Character > Hunter > Ranger.",
+            "Passive bonuses": "+3% movement speed · +1 block safe fall distance"
           },
           {
             "Title": "Adamant",
-            "How to earn it": "unlock Miner Mastery in the Character skill tree.",
+            "How to earn it": "Unlock Miner Mastery in the Character skill tree.",
             "Passive bonuses": "+8% block breaking speed"
           },
           {
             "Title": "Caretaker",
-            "How to earn it": "unlock Cook Mastery in the Character skill tree.",
-            "Passive bonuses": "+2 maximum health; +3% knockback resistance"
+            "How to earn it": "Unlock Cook Mastery in the Character skill tree.",
+            "Passive bonuses": "+2 maximum health · +3% knockback resistance"
           },
           {
             "Title": "Creator",
-            "How to earn it": "unlock Blacksmith Mastery in the Character skill tree.",
-            "Passive bonuses": "+5% block breaking speed; +0.25 block interaction reach"
+            "How to earn it": "Unlock Blacksmith Mastery in the Character skill tree.",
+            "Passive bonuses": "+5% block breaking speed · +0.25 block interaction reach"
           },
           {
             "Title": "Unbroken",
-            "How to earn it": "unlock the first Blacksmith Defensive Keystone in the Character skill tree.",
-            "Passive bonuses": "+2 maximum health; +1 armor"
+            "How to earn it": "Unlock the first Blacksmith Defensive Keystone in the Character skill tree.",
+            "Passive bonuses": "+2 maximum health · +1 armor"
           },
           {
             "Title": "Adventurer",
-            "How to earn it": "unlock Hunter Mastery in the Character skill tree.",
-            "Passive bonuses": "+4% attack damage; +2% attack speed"
+            "How to earn it": "Unlock Hunter Mastery in the Character skill tree.",
+            "Passive bonuses": "+4% attack damage · +2% attack speed"
           },
           {
             "Title": "Recruit",
-            "How to earn it": "complete the Adventure milestone for your first project-board assignment.",
-            "Passive bonuses": "+3% movement speed; +1 block safe fall distance"
+            "How to earn it": "Complete the Adventure milestone for your first project-board assignment.",
+            "Passive bonuses": "+3% movement speed · +1 block safe fall distance"
           },
           {
             "Title": "Citizen",
-            "How to earn it": "complete the Adventure milestone for three project-board assignments.",
-            "Passive bonuses": "+2 maximum health; +3% knockback resistance"
+            "How to earn it": "Complete the Adventure milestone for three project-board assignments.",
+            "Passive bonuses": "+2 maximum health · +3% knockback resistance"
           },
           {
             "Title": "Taskmaster",
-            "How to earn it": "complete the Adventure milestone for all seven project-board assignments.",
-            "Passive bonuses": "+2 maximum health; +1 armor"
+            "How to earn it": "Complete the Adventure milestone for all seven project-board assignments.",
+            "Passive bonuses": "+2 maximum health · +1 armor"
           },
           {
             "Title": "Survivor",
-            "How to earn it": "complete the Adventure preparation quest for a Backpack, Hopper Upgrade and Pickup Upgrade.",
-            "Passive bonuses": "+2 maximum health; +1 armor"
+            "How to earn it": "Complete the Adventure preparation quest for a Backpack, Hopper Upgrade and Pickup Upgrade.",
+            "Passive bonuses": "+2 maximum health · +1 armor"
           },
           {
             "Title": "Planner",
-            "How to earn it": "complete the Adventure storage and transport milestone.",
-            "Passive bonuses": "+5% block breaking speed; +0.25 block interaction reach"
+            "How to earn it": "Complete the Adventure storage and transport milestone.",
+            "Passive bonuses": "+5% block breaking speed · +0.25 block interaction reach"
           },
           {
             "Title": "Architect",
-            "How to earn it": "complete the Adventure building milestone.",
+            "How to earn it": "Complete the Adventure building milestone.",
             "Passive bonuses": "+8% block breaking speed"
           },
           {
             "Title": "Arcane",
-            "How to earn it": "complete the Iron's Spells questline in Magic & Mana.",
-            "Passive bonuses": "+1 maximum health; +5% spell power"
+            "How to earn it": "Complete the Iron's Spells questline in Magic & Mana.",
+            "Passive bonuses": "+1 maximum health · +5% spell power"
           },
           {
             "Title": "Mystic",
-            "How to earn it": "complete the Ars Nouveau questline in Magic & Mana.",
-            "Passive bonuses": "+1 maximum health; +5% tagged magic damage"
+            "How to earn it": "Complete the Ars Nouveau questline in Magic & Mana.",
+            "Passive bonuses": "+1 maximum health · +5% tagged magic damage"
           },
           {
             "Title": "Oracle",
-            "How to earn it": "complete the Witchery questline in Magic & Mana.",
-            "Passive bonuses": "+1 maximum health; +2 blocks safe fall distance"
+            "How to earn it": "Complete the Witchery questline in Magic & Mana.",
+            "Passive bonuses": "+1 maximum health · +2 blocks safe fall distance"
           },
           {
             "Title": "Slayer",
-            "How to earn it": "complete Adventure > Defeat Ender Dragon.",
-            "Passive bonuses": "+4% attack damage; +2% attack speed"
+            "How to earn it": "Complete Adventure > Defeat Ender Dragon.",
+            "Passive bonuses": "+4% attack damage · +2% attack speed"
           },
           {
             "Title": "Vanquisher",
-            "How to earn it": "complete Adventure > Defeat Wither.",
-            "Passive bonuses": "+4% attack damage; +2% attack speed"
+            "How to earn it": "Complete Adventure > Defeat Wither.",
+            "Passive bonuses": "+4% attack damage · +2% attack speed"
           },
           {
             "Title": "Inferno",
-            "How to earn it": "complete Adventure > Defeat Ignis.",
-            "Passive bonuses": "+2 armor; +5% knockback resistance"
+            "How to earn it": "Complete Adventure > Defeat Ignis.",
+            "Passive bonuses": "+2 armor · +5% knockback resistance"
           },
           {
             "Title": "Conqueror",
-            "How to earn it": "complete Adventure > Defeat Harbinger.",
-            "Passive bonuses": "+4% attack damage; +2% attack speed"
+            "How to earn it": "Complete Adventure > Defeat Harbinger.",
+            "Passive bonuses": "+4% attack damage · +2% attack speed"
           },
           {
             "Title": "Tidal",
-            "How to earn it": "complete Adventure > Defeat Leviathan.",
-            "Passive bonuses": "+2 maximum health; +1 oxygen endurance"
+            "How to earn it": "Complete Adventure > Defeat Leviathan.",
+            "Passive bonuses": "+2 maximum health · +1 oxygen endurance"
           },
           {
             "Title": "Titanium",
-            "How to earn it": "complete Adventure > Defeat Netherite Monstrosity.",
-            "Passive bonuses": "+2 armor; +5% knockback resistance"
+            "How to earn it": "Complete Adventure > Defeat Netherite Monstrosity.",
+            "Passive bonuses": "+2 armor · +5% knockback resistance"
           },
           {
             "Title": "Ancient",
-            "How to earn it": "complete Adventure > Defeat Ancient Remnant.",
-            "Passive bonuses": "+2 armor; +5% knockback resistance"
+            "How to earn it": "Complete Adventure > Defeat Ancient Remnant.",
+            "Passive bonuses": "+2 armor · +5% knockback resistance"
           },
           {
             "Title": "Hunter",
-            "How to earn it": "complete Adventure > Defeat Naga.",
-            "Passive bonuses": "+4% attack damage; +2% attack speed"
+            "How to earn it": "Complete Adventure > Defeat Naga.",
+            "Passive bonuses": "+4% attack damage · +2% attack speed"
           },
           {
             "Title": "Phantom",
-            "How to earn it": "complete Adventure > Defeat Twilight Lich.",
-            "Passive bonuses": "+3% movement speed; +3% attack speed"
+            "How to earn it": "Complete Adventure > Defeat Twilight Lich.",
+            "Passive bonuses": "+3% movement speed · +3% attack speed"
           },
           {
             "Title": "Sentinel",
-            "How to earn it": "complete Adventure > Defeat Ender Guardian.",
-            "Passive bonuses": "+2 armor; +5% knockback resistance"
+            "How to earn it": "Complete Adventure > Defeat Ender Guardian.",
+            "Passive bonuses": "+2 armor · +5% knockback resistance"
           },
           {
             "Title": "Founder",
             "How to earn it": "Staff award: participation in the Towns & Kingdoms 3 beta. Assigned by pack staff.",
-            "Passive bonuses": "First Footsteps: +3% base movement speed; Founding Hands: +5% base block-breaking speed"
+            "Passive bonuses": "First Footsteps: +3% base movement speed · Founding Hands: +5% base block-breaking speed"
           },
           {
             "Title": "Owner",
@@ -3125,7 +3143,7 @@
           {
             "Title": "Eternal Sovereign",
             "How to earn it": "Reach character level 105.",
-            "Passive bonuses": "Permanent: +20% mining speed · 20% less damage from damage types affected by Resistance · +20% maximum mana in Iron’s Spells or Ars Nouveau"
+            "Passive bonuses": "Permanent · +20% mining speed · 20% less damage from eligible sources · +20% maximum mana in Iron’s Spells or Ars Nouveau"
           }
         ]
       }
@@ -3134,7 +3152,7 @@
   "loot": {
     "title": "Unidentified Loot",
     "summary": "Bring equipment discoveries home, reveal their identity and affixes, then keep, trade or salvage what you find.",
-    "equipmentEntries": 987,
+    "equipmentEntries": 930,
     "tiers": [
       {
         "rank": 0,
@@ -3198,8 +3216,6 @@
         "id": "common",
         "name": "Common",
         "color": "#FFFFFF",
-        "weight": 54,
-        "boss_weight": 5,
         "cost_multiplier": 1,
         "apotheosis_rarity": "tnkloot:common",
         "roll_floor": 0
@@ -3208,8 +3224,6 @@
         "id": "uncommon",
         "name": "Uncommon",
         "color": "#55FF55",
-        "weight": 25,
-        "boss_weight": 20,
         "cost_multiplier": 1.2,
         "apotheosis_rarity": "tnkloot:uncommon",
         "roll_floor": 0.15
@@ -3218,8 +3232,6 @@
         "id": "rare",
         "name": "Rare",
         "color": "#FF77CC",
-        "weight": 14,
-        "boss_weight": 38,
         "cost_multiplier": 1.5,
         "apotheosis_rarity": "tnkloot:rare",
         "roll_floor": 0.35
@@ -3228,8 +3240,6 @@
         "id": "epic",
         "name": "Epic",
         "color": "#AA55FF",
-        "weight": 5,
-        "boss_weight": 25,
         "cost_multiplier": 2,
         "apotheosis_rarity": "tnkloot:epic",
         "roll_floor": 0.55
@@ -3238,8 +3248,6 @@
         "id": "legendary",
         "name": "Legendary",
         "color": "#55DDFF",
-        "weight": 1,
-        "boss_weight": 10,
         "cost_multiplier": 3,
         "apotheosis_rarity": "tnkloot:legendary",
         "roll_floor": 0.75
@@ -3248,8 +3256,6 @@
         "id": "mythic",
         "name": "Mythic",
         "color": "#FF9922",
-        "weight": 1,
-        "boss_weight": 2,
         "cost_multiplier": 4,
         "apotheosis_rarity": "tnkloot:mythic",
         "roll_floor": 0.9
@@ -3268,15 +3274,37 @@
       {
         "title": "Equipment discovery",
         "body": [
-          "Ordinary eligible hostile kills have a 2% equipment roll. Ordinary eligible chests have a 2% equipment roll.",
-          "Eligible dungeon chests also have a separate 12% accessory roll. Dedicated boss pools and authored dungeon rewards use their own reward rules."
+          "Eligible ordinary hostile kills have a 2% equipment roll.",
+          "Each eligible chest makes one draw. It can select equipment, a utility accessory or neither. An empty pool gives no item. Vanilla End City treasure uses a dedicated pool for players in the End."
+        ],
+        "rows": [
+          {
+            "Chest": "Ordinary chest",
+            "Equipment": "2%",
+            "Utility accessory": "5%"
+          },
+          {
+            "Chest": "Vanilla village",
+            "Equipment": "4%",
+            "Utility accessory": "2%"
+          },
+          {
+            "Chest": "Vanilla simple dungeon",
+            "Equipment": "12%",
+            "Utility accessory": "5%"
+          },
+          {
+            "Chest": "End City treasure",
+            "Equipment": "25%",
+            "Utility accessory": "0%"
+          }
         ]
       },
       {
         "title": "Tier, rarity and fighting style",
         "body": [
           "Loot tier describes the equipment band. Rarity controls the quality of its roll. Neither is the weapon’s Epic Fight moveset or the production chapter used to craft machines.",
-          "The equipment pools contain 987 entries across eight tiers. Loot tiers range from 0 to 7; Common through Mythic are six separate rarity grades.",
+          "The ordinary pools list 930 entries across tiers 0 to 7. Common through Mythic are six separate rarity grades.",
           "Tier bounds the relative affix roll band. The band is a quality range for attribute rolls, not a direct percentage increase to attack damage."
         ],
         "rows": [
@@ -3333,33 +3361,37 @@
       {
         "title": "Ordinary loot follows encounter level",
         "body": [
-          "For ordinary progression-aware equipment, effective source level is the lower of the encounter’s source level and your unlocked campaign ceiling, bounded to 1–100.",
-          "The following tier distribution is rolled at that effective level. The token is sealed when generated; postponing identification does not reroll its progression band."
+          "Ordinary tier rolls use the enemy’s level for kills and your level for chests. The effective level cannot exceed your campaign ceiling or 100.",
+          "A chest generated without a recipient uses the Common starter roll of 75% tier 0 and 25% tier 1. Waiting to identify a sealed token keeps its original roll."
         ],
         "rows": [
           {
             "Effective source level": "1–10",
-            "Tier roll": "75% Novice · 25% Apprentice"
+            "Tier roll": "20% Novice · 80% Apprentice"
           },
           {
-            "Effective source level": "11–30",
-            "Tier roll": "50% Novice · 35% Apprentice · 15% Adventurer"
+            "Effective source level": "11–20",
+            "Tier roll": "55% Apprentice · 45% Adventurer"
+          },
+          {
+            "Effective source level": "21–30",
+            "Tier roll": "70% Adventurer · 30% Explorer"
           },
           {
             "Effective source level": "31–50",
-            "Tier roll": "50% Apprentice · 35% Adventurer · 15% Explorer"
+            "Tier roll": "60% Explorer · 40% Veteran"
           },
           {
             "Effective source level": "51–70",
-            "Tier roll": "50% Adventurer · 35% Explorer · 15% Veteran"
+            "Tier roll": "25% Explorer · 55% Veteran · 20% Champion"
           },
           {
             "Effective source level": "71–80",
-            "Tier roll": "50% Explorer · 35% Veteran · 15% Champion"
+            "Tier roll": "40% Veteran · 50% Champion · 10% Hero"
           },
           {
             "Effective source level": "81–94",
-            "Tier roll": "50% Veteran · 35% Champion · 15% Hero"
+            "Tier roll": "15% Veteran · 55% Champion · 30% Hero"
           },
           {
             "Effective source level": "95–100",
@@ -3370,89 +3402,240 @@
       {
         "title": "Rarity rolls",
         "body": [
-          "The table shows the full-range chances. Ordinary equipment rolls among the grades allowed by your unlocked rarity ceiling.",
-          "Progression-aware boss rewards roll with boss weights. A roll above the recipient’s rarity ceiling is rolled again among the eligible grades using those weights."
+          "Compare ordinary drops at levels 101–105 with standard boss drops. The following tables cover every character bracket and special pool."
         ],
         "rows": [
           {
             "Rarity": "Common",
-            "Ordinary roll": "60%",
-            "Boss roll": "5%",
+            "Ordinary roll": "0%",
+            "Boss roll": "0%",
             "Identification multiplier": "×1",
             "Salvage base": 1
           },
           {
             "Rarity": "Uncommon",
-            "Ordinary roll": "25%",
-            "Boss roll": "20%",
+            "Ordinary roll": "5%",
+            "Boss roll": "0%",
             "Identification multiplier": "×1.2",
             "Salvage base": 2
           },
           {
             "Rarity": "Rare",
-            "Ordinary roll": "10%",
-            "Boss roll": "38%",
+            "Ordinary roll": "30%",
+            "Boss roll": "45%",
             "Identification multiplier": "×1.5",
             "Salvage base": 4
           },
           {
             "Rarity": "Epic",
-            "Ordinary roll": "4%",
-            "Boss roll": "25%",
+            "Ordinary roll": "40%",
+            "Boss roll": "40%",
             "Identification multiplier": "×2",
             "Salvage base": 7
           },
           {
             "Rarity": "Legendary",
-            "Ordinary roll": "0.9%",
-            "Boss roll": "10%",
+            "Ordinary roll": "21%",
+            "Boss roll": "14%",
             "Identification multiplier": "×3",
             "Salvage base": 12
           },
           {
             "Rarity": "Mythic",
-            "Ordinary roll": "0.1%",
-            "Boss roll": "2%",
+            "Ordinary roll": "4%",
+            "Boss roll": "1%",
             "Identification multiplier": "×4",
             "Salvage base": 20
           }
         ]
       },
       {
+        "title": "Ordinary rarity by level",
+        "body": [
+          "Your character level when you receive the drop determines its rarity odds. The campaign ceiling also limits eligible rarities. Prestige improves ordinary odds even though the tier roll stops scaling at 100.",
+          "These percentages apply after an eligible drop has been selected."
+        ],
+        "rows": [
+          {
+            "Character level": "1–10",
+            "Common": "65%",
+            "Uncommon": "30%",
+            "Rare": "5%",
+            "Epic": "0%",
+            "Legendary": "0%",
+            "Mythic": "0%"
+          },
+          {
+            "Character level": "11–20",
+            "Common": "50%",
+            "Uncommon": "35%",
+            "Rare": "13%",
+            "Epic": "2%",
+            "Legendary": "0%",
+            "Mythic": "0%"
+          },
+          {
+            "Character level": "21–30",
+            "Common": "35%",
+            "Uncommon": "35%",
+            "Rare": "23%",
+            "Epic": "7%",
+            "Legendary": "0%",
+            "Mythic": "0%"
+          },
+          {
+            "Character level": "31–40",
+            "Common": "25%",
+            "Uncommon": "35%",
+            "Rare": "28%",
+            "Epic": "11%",
+            "Legendary": "1%",
+            "Mythic": "0%"
+          },
+          {
+            "Character level": "41–50",
+            "Common": "20%",
+            "Uncommon": "30%",
+            "Rare": "32%",
+            "Epic": "15%",
+            "Legendary": "3%",
+            "Mythic": "0%"
+          },
+          {
+            "Character level": "51–60",
+            "Common": "15%",
+            "Uncommon": "25%",
+            "Rare": "35%",
+            "Epic": "20%",
+            "Legendary": "4.9%",
+            "Mythic": "0.1%"
+          },
+          {
+            "Character level": "61–70",
+            "Common": "10%",
+            "Uncommon": "25%",
+            "Rare": "35%",
+            "Epic": "23%",
+            "Legendary": "6.5%",
+            "Mythic": "0.5%"
+          },
+          {
+            "Character level": "71–80",
+            "Common": "5%",
+            "Uncommon": "20%",
+            "Rare": "35%",
+            "Epic": "30%",
+            "Legendary": "9%",
+            "Mythic": "1%"
+          },
+          {
+            "Character level": "81–90",
+            "Common": "0%",
+            "Uncommon": "15%",
+            "Rare": "35%",
+            "Epic": "35%",
+            "Legendary": "13%",
+            "Mythic": "2%"
+          },
+          {
+            "Character level": "91–100",
+            "Common": "0%",
+            "Uncommon": "10%",
+            "Rare": "30%",
+            "Epic": "40%",
+            "Legendary": "17%",
+            "Mythic": "3%"
+          },
+          {
+            "Character level": "101–105",
+            "Common": "0%",
+            "Uncommon": "5%",
+            "Rare": "30%",
+            "Epic": "40%",
+            "Legendary": "21%",
+            "Mythic": "4%"
+          }
+        ]
+      },
+      {
+        "title": "Special rarity rolls",
+        "body": [
+          "These sources use their own odds independently of ordinary rarity ceilings. A dedicated miniboss pool always uses miniboss odds. Other dedicated boss pools use tier 7 odds at tier 7 and standard boss odds below that."
+        ],
+        "rows": [
+          {
+            "Source": "End City",
+            "Common": "0%",
+            "Uncommon": "15%",
+            "Rare": "45%",
+            "Epic": "32%",
+            "Legendary": "8%",
+            "Mythic": "0%"
+          },
+          {
+            "Source": "Miniboss",
+            "Common": "0%",
+            "Uncommon": "15%",
+            "Rare": "45%",
+            "Epic": "32%",
+            "Legendary": "8%",
+            "Mythic": "0%"
+          },
+          {
+            "Source": "Standard boss",
+            "Common": "0%",
+            "Uncommon": "0%",
+            "Rare": "45%",
+            "Epic": "40%",
+            "Legendary": "14%",
+            "Mythic": "1%"
+          },
+          {
+            "Source": "Tier 7 boss pool",
+            "Common": "0%",
+            "Uncommon": "0%",
+            "Rare": "20%",
+            "Epic": "50%",
+            "Legendary": "25%",
+            "Mythic": "5%"
+          }
+        ]
+      },
+      {
         "title": "Rarity ceilings",
-        "body": "The unlocked campaign ceiling sets the highest eligible ordinary rarity. Loot uses campaign ceilings through level 100.",
+        "body": "Your campaign ceiling sets an upper limit. Check your character level for the grades that can actually roll.",
         "rows": [
           {
             "Character ceiling": 10,
-            "Highest ordinary rarity": "Uncommon"
+            "Highest ordinary rarity": "Rare"
           },
           {
             "Character ceiling": 20,
-            "Highest ordinary rarity": "Rare"
+            "Highest ordinary rarity": "Epic"
           },
           {
             "Character ceiling": 30,
-            "Highest ordinary rarity": "Rare"
+            "Highest ordinary rarity": "Epic"
           },
           {
             "Character ceiling": 40,
-            "Highest ordinary rarity": "Epic"
+            "Highest ordinary rarity": "Legendary"
           },
           {
             "Character ceiling": 50,
-            "Highest ordinary rarity": "Epic"
+            "Highest ordinary rarity": "Legendary"
           },
           {
             "Character ceiling": 60,
-            "Highest ordinary rarity": "Legendary"
+            "Highest ordinary rarity": "Mythic"
           },
           {
             "Character ceiling": 70,
-            "Highest ordinary rarity": "Legendary"
+            "Highest ordinary rarity": "Mythic"
           },
           {
             "Character ceiling": 80,
-            "Highest ordinary rarity": "Legendary"
+            "Highest ordinary rarity": "Mythic"
           },
           {
             "Character ceiling": 90,
@@ -3473,7 +3656,7 @@
         "body": [
           "For affix-capable equipment and native jewellery, identification cost is the loot-tier base price multiplied by the rarity multiplier, rounded up to a whole vanilla XP point. Other compatibility items retain their base price.",
           "At the manual station, stored salvage credit reduces the bill before vanilla XP is charged. The table shows the full price before credit.",
-          "A Rare Veteran item costs 12 vanilla XP points: tier 4 base 8 × Rare multiplier 1.5."
+          "A Rare Veteran item costs 12 vanilla XP points before credit."
         ],
         "rows": [
           {
@@ -3574,7 +3757,7 @@
       {
         "title": "Salvaging",
         "body": [
-          "Salvaging identified equipment costs 1 + 1 × loot tier + 1 × rarity index vanilla XP points. Common has index 0 and Mythic index 5.",
+          "Salvaging costs 1 vanilla XP point per item.",
           "Base credit equals the rarity’s salvage base × (loot tier + 1). Credit is capped at 40% of the identification price, rounded down. The cap is at least one credit for eligible gear with a positive identification price.",
           "You receive the lower of the base credit and cap. Review your selected gear and the vanilla XP fee before confirming. Your character can store up to 1,000,000 credit toward future manual identification."
         ]
@@ -3588,254 +3771,304 @@
         ],
         "rows": [
           {
-            "Encounter": "Helvar",
-            "Loot tier": 6,
-            "Pool entries": 5
-          },
-          {
-            "Encounter": "Skor",
+            "Encounter": "Alpha Yeti",
             "Loot tier": 5,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Sirok",
-            "Loot tier": 5,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Kraken",
-            "Loot tier": 6,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Infernal Dragon",
-            "Loot tier": 7,
-            "Pool entries": 4
-          },
-          {
-            "Encounter": "Dead King",
-            "Loot tier": 6,
-            "Pool entries": 3
-          },
-          {
-            "Encounter": "Fire Boss",
-            "Loot tier": 7,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Ferrous Wroughtnaut",
-            "Loot tier": 5,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Frostmaw",
-            "Loot tier": 5,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Umvuthi",
-            "Loot tier": 6,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Sculptor",
-            "Loot tier": 6,
-            "Pool entries": 5
-          },
-          {
-            "Encounter": "Ender Guardian",
-            "Loot tier": 6,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Netherite Monstrosity",
-            "Loot tier": 6,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Ignis",
-            "Loot tier": 7,
-            "Pool entries": 6
-          },
-          {
-            "Encounter": "Maledictus",
-            "Loot tier": 7,
-            "Pool entries": 7
-          },
-          {
-            "Encounter": "The Leviathan",
-            "Loot tier": 7,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "The Harbinger",
-            "Loot tier": 7,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Ancient Remnant",
-            "Loot tier": 7,
-            "Pool entries": 4
-          },
-          {
-            "Encounter": "Scylla",
-            "Loot tier": 7,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Clawdian",
-            "Loot tier": 5,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Mossy Golem",
-            "Loot tier": 4,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Frostbitten Golem",
-            "Loot tier": 4,
-            "Pool entries": 2
+            "Pool entries": 4,
+            "Rarity odds": "Miniboss"
           },
           {
             "Encounter": "Ancient Guardian",
             "Loot tier": 5,
-            "Pool entries": 1
+            "Pool entries": 1,
+            "Rarity odds": "Miniboss"
           },
           {
-            "Encounter": "Possessed Paladin",
-            "Loot tier": 6,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Hovering Hurricane",
-            "Loot tier": 5,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Cloud Golem",
-            "Loot tier": 4,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Withered Abomination",
-            "Loot tier": 5,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Overgrown Colossus",
-            "Loot tier": 5,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Skeletosaurus",
-            "Loot tier": 5,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Shulker Mimic",
-            "Loot tier": 4,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Endersent",
-            "Loot tier": 5,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Lava Eater",
-            "Loot tier": 5,
-            "Pool entries": 2
+            "Encounter": "Ancient Remnant",
+            "Loot tier": 7,
+            "Pool entries": 4,
+            "Rarity odds": "Tier 7 boss pool"
           },
           {
             "Encounter": "Annihilation Pursuer",
             "Loot tier": 7,
-            "Pool entries": 4
+            "Pool entries": 4,
+            "Rarity odds": "Miniboss"
           },
           {
-            "Encounter": "Luxtructosaurus",
-            "Loot tier": 7,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "Forsaken",
-            "Loot tier": 6,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Hullbreaker",
-            "Loot tier": 6,
-            "Pool entries": 1
-          },
-          {
-            "Encounter": "The Slider",
-            "Loot tier": 2,
-            "Pool entries": 9
-          },
-          {
-            "Encounter": "Valkyrie Queen",
-            "Loot tier": 4,
-            "Pool entries": 13
-          },
-          {
-            "Encounter": "Sun Spirit",
-            "Loot tier": 6,
-            "Pool entries": 9
-          },
-          {
-            "Encounter": "Naga",
-            "Loot tier": 2,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Twilight Lich",
-            "Loot tier": 3,
-            "Pool entries": 4
-          },
-          {
-            "Encounter": "Minoshroom",
-            "Loot tier": 3,
-            "Pool entries": 2
-          },
-          {
-            "Encounter": "Hydra",
+            "Encounter": "Clawdian",
             "Loot tier": 5,
-            "Pool entries": 6
+            "Pool entries": 1,
+            "Rarity odds": "Miniboss"
           },
           {
-            "Encounter": "Knight Phantoms",
+            "Encounter": "Cloud Golem",
             "Loot tier": 4,
-            "Pool entries": 5
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
           },
           {
-            "Encounter": "Ur-Ghast",
+            "Encounter": "Dead King",
             "Loot tier": 6,
-            "Pool entries": 6
+            "Pool entries": 3,
+            "Rarity odds": "Standard boss"
           },
           {
-            "Encounter": "Alpha Yeti",
+            "Encounter": "Ender Guardian",
+            "Loot tier": 6,
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Endersent",
             "Loot tier": 5,
-            "Pool entries": 4
-          },
-          {
-            "Encounter": "Snow Queen",
-            "Loot tier": 6,
-            "Pool entries": 5
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
           },
           {
             "Encounter": "Eye of the Storm",
             "Loot tier": 6,
-            "Pool entries": 7
+            "Pool entries": 7,
+            "Rarity odds": "Standard boss"
           },
           {
-            "Encounter": "The Obliterator",
+            "Encounter": "Ferrous Wroughtnaut",
+            "Loot tier": 5,
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Fire Boss",
             "Loot tier": 7,
-            "Pool entries": 1
+            "Pool entries": 2,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "Forsaken",
+            "Loot tier": 6,
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Frostbitten Golem",
+            "Loot tier": 4,
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Frostmaw",
+            "Loot tier": 5,
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Helvar",
+            "Loot tier": 6,
+            "Pool entries": 5,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Hovering Hurricane",
+            "Loot tier": 5,
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Hullbreaker",
+            "Loot tier": 6,
+            "Pool entries": 1,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Hydra",
+            "Loot tier": 5,
+            "Pool entries": 6,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Ignis",
+            "Loot tier": 7,
+            "Pool entries": 5,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "Infernal Dragon",
+            "Loot tier": 7,
+            "Pool entries": 4,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "Knight Phantoms",
+            "Loot tier": 4,
+            "Pool entries": 5,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Kraken",
+            "Loot tier": 6,
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
           },
           {
             "Encounter": "Last of Deepslate",
             "Loot tier": 6,
-            "Pool entries": 1
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Lava Eater",
+            "Loot tier": 5,
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Luxtructosaurus",
+            "Loot tier": 7,
+            "Pool entries": 1,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "Maledictus",
+            "Loot tier": 7,
+            "Pool entries": 6,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "Minoshroom",
+            "Loot tier": 3,
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Mossy Golem",
+            "Loot tier": 4,
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Naga",
+            "Loot tier": 2,
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Netherite Monstrosity",
+            "Loot tier": 6,
+            "Pool entries": 2,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Overgrown Colossus",
+            "Loot tier": 5,
+            "Pool entries": 1,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Possessed Paladin",
+            "Loot tier": 6,
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Sculptor",
+            "Loot tier": 6,
+            "Pool entries": 5,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Scylla",
+            "Loot tier": 7,
+            "Pool entries": 1,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "Shulker Mimic",
+            "Loot tier": 4,
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Sirok",
+            "Loot tier": 5,
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Skeletosaurus",
+            "Loot tier": 5,
+            "Pool entries": 2,
+            "Rarity odds": "Miniboss"
+          },
+          {
+            "Encounter": "Skor",
+            "Loot tier": 5,
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Snow Queen",
+            "Loot tier": 6,
+            "Pool entries": 5,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Sun Spirit",
+            "Loot tier": 6,
+            "Pool entries": 9,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "The Harbinger",
+            "Loot tier": 7,
+            "Pool entries": 1,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "The Leviathan",
+            "Loot tier": 7,
+            "Pool entries": 1,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "The Obliterator",
+            "Loot tier": 7,
+            "Pool entries": 1,
+            "Rarity odds": "Tier 7 boss pool"
+          },
+          {
+            "Encounter": "The Slider",
+            "Loot tier": 2,
+            "Pool entries": 9,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Twilight Lich",
+            "Loot tier": 3,
+            "Pool entries": 4,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Umvuthi",
+            "Loot tier": 6,
+            "Pool entries": 1,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Ur-Ghast",
+            "Loot tier": 6,
+            "Pool entries": 6,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Valkyrie Queen",
+            "Loot tier": 4,
+            "Pool entries": 13,
+            "Rarity odds": "Standard boss"
+          },
+          {
+            "Encounter": "Withered Abomination",
+            "Loot tier": 5,
+            "Pool entries": 1,
+            "Rarity odds": "Miniboss"
           }
         ]
       },

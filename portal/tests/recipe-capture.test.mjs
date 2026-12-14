@@ -61,7 +61,14 @@ test('every documented recipe or production rule is an unchanged active registra
  for(const row of documented)assert.deepEqual(row.recipe,actual.get(row.id),row.id);
  assert(rules.some(row=>row.type==='immersiveengineering:mineral_mix'));
  assert(rules.some(row=>row.type==='createaddition:liquid_burning'));
- assert(!recipes.some(row=>row.id.includes('/extendedae/')||row.id.includes('/offroad/')));
+ const installed=read('portal/scripts/registry_metadata.json').loadedMods;
+ // Offroad ships inside Aeronautics. Both integrations registered on the 1.1.1 server.
+ for(const [mod,count] of [['extendedae',13],['offroad',2]]){
+  assert(installed.includes(mod));
+  const integrations=recipes.filter(row=>row.id.includes('/'+mod+'/'));
+  assert.equal(integrations.length,count);
+  assert(integrations.every(row=>row.output.startsWith(mod+':')));
+ }
 });
 
 test('Creation Core and each installed Let It Walk upgrade retain their source recipes',()=>{
@@ -101,4 +108,29 @@ test('normalization preserves choices, exclusions, components, fluids and native
  const cut=recipes.find(row=>row.id==='tnk:compat/biomesoplenty/board_cattail_straw');
  assert.equal(cut.output,'farmersdelight:straw');assert(cut.outputs.length>0);
  assert(cut.ingredients.some(row=>row.tag&&row.consumed===false));
+});
+
+test('the patch retains the trophy, halves rubber work and keeps the five inventory upgrades',()=>{
+ const rows=read('portal/src/data/recipes.json');
+ const byId=new Map(rows.map(row=>[row.id,row]));
+ assert(!byId.has('tnk:deploying/end_crystal_from_dragon_egg'));
+ assert(!byId.has('tnk:deploying/echo_shards_from_dragon_egg'));
+ const egg=byId.get('tnk:deploying/boss_respawn_token_from_dragon_egg');
+ assert.equal(egg.type,'create:deploying');
+ assert.equal(egg.output,'kubejs:boss_respawn_token');
+ assert.equal(egg.count,1);
+ assert.deepEqual(egg.ingredients.map(i=>[i.id,i.count,i.consumed]),[
+  ['minecraft:echo_shard',1,true],
+  ['minecraft:dragon_egg',1,false],
+ ]);
+ const rubber=byId.get('tnk:chapter_03/compressing/raw_rubber_from_resin');
+ assert.equal(rubber.recipe.processing_time,50);
+ assert.equal(rubber.ingredients.find(i=>i.id==='rubberworks:resin').count,500);
+ for(const entry of ['01/crafting/create/windmill_bearing', '01/crafting/create/sticky_mechanical_piston',
+                      '03/crafting/create/packager',
+                      '03/crafting/create/repackager', '07/crafting/create_wizardry/arcane_pump']){
+  const machine=byId.get('tnk:machines/tier_'+entry);
+  assert.equal(machine?.type,'minecraft:crafting_shapeless',entry);
+  assert.equal(machine.recipe.ingredients.length,2);
+ }
 });

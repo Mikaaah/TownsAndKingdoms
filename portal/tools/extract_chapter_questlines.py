@@ -20,6 +20,7 @@ ITEM_TRANSLATION = re.compile(r'(?:item|block)\.([^.]+)\.(.+)')
 HEX_COLOR = re.compile(r'#[0-9a-fA-F]{6}')
 QUEST_MAP_FIELDS = {
     'shape': 'shape',
+    'optional': 'optional',
     'size': 'size',
     'hide_dependency_lines': 'hideDependencyLines',
     'hide_dependent_lines': 'hideDependentLines',
@@ -64,6 +65,14 @@ def stack_id(stack):
 
 def task_record(task, label, names):
     kind = task['type']
+    if kind == 'command':
+        xp = re.fullmatch(r'tnkprogress xp \{p\} (\d+)', task.get('command', ''))
+        if xp:
+            return {'label': f'{int(xp[1]):,} Character XP', 'type': kind, 'count': 1}
+    if kind == 'advancement':
+        advancement = task['advancement']
+        title = {'immersiveengineering:multiblocks/mb_arcfurnace': 'Form the Arc Furnace'}
+        return {'label': label or title.get(advancement, item_name(advancement, names)), 'type': kind}
     if kind == 'checkmark':
         return {'label': label or 'Mark as complete', 'type': kind}
     if kind == 'kill':
@@ -82,6 +91,9 @@ def task_record(task, label, names):
     components = {} if isinstance(stack, str) else stack.get('components', {})
     potion = components.get('minecraft:potion_contents', {}).get('potion')
     name = item_name(item_id, names)
+    crate = re.fullmatch(r'tnk_chapter_(0[1-9]|10)', components.get('ftbquests:loot_crate', ''))
+    if crate:
+        name = f'Chapter {ROMANS[int(crate[1]) - 1]} Crate'
     if potion:
         name = f'{name} ({item_name(potion, names)})'
     row = {
@@ -223,9 +235,6 @@ def extract(archive):
             'quests': [],
         }
         result.append(chapter_row)
-        if chapter_row['roman'] == 'X':
-            # Keep the final board and its art private until release.
-            continue
         chapter_row.update(board_art(archive, overrides, chapter, chapter_row['number']))
         for quest in ordered_quests(chapter.get('quests', [])):
             qid = quest['id']

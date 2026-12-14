@@ -50,6 +50,10 @@ test('built planner previews a shortest route and allocates it as one undoable c
     assert.match(find('route-description').textContent, /needs 1 point more/);
     level.value = '100';
     level.dispatchEvent(new window.Event('change'));
+    assert.equal(find('available').textContent, '175');
+    level.value = '105';
+    level.dispatchEvent(new window.Event('change'));
+    assert.equal(find('available').textContent, '200');
 
     find('route-apply').click();
     assert.equal(find('spent').textContent, '2');

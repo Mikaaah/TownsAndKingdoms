@@ -42,6 +42,11 @@
   ],
   "tips": [
     {
+      "id": "spring-drops",
+      "title": "A spring drops an unidentified accessory",
+      "text": "The 1.1.2 preview of Unidentified Loot lets broken springs drop as springs again. It applies to future drops. Items you already picked up keep their original data."
+    },
+    {
       "id": "balloon-wont-lift",
       "title": "The burner is running but it won’t lift",
       "text": "Inspect the shell for leaks and keep the balloon interior open. More balloon volume can hold more hot air. Reduce the weight of the hull if the balloon is full and still cannot lift it. Lift and propeller thrust weaken with altitude."

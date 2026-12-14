@@ -1,0 +1,59 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { PATCH_RELEASES, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
+import { href } from '../../lib/data';
+
+export function getStaticPaths() {
+  return PATCH_RELEASES.map(release => ({
+    params: { version: release.version.replaceAll('.', '-') },
+    props: { release },
+  }));
+}
+
+const { version, date, summary, title, clientDownload, serverDownload, sections, guides, minecraftVersion, neoforgeVersion } = Astro.props.release;
+const bossOdds = [
+  ['Miniboss', 15, 45, 32, 8, 0],
+  ['Boss', 0, 45, 40, 14, 1],
+  ['Endgame boss', 0, 20, 50, 25, 5],
+];
+---
+<Layout title={`Version ${version} · ${title}`} description={summary}>
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <p class="eyebrow">Beyond the Forge {version} · <time datetime={date}>{formatReleaseDate(date)}</time></p>
+  <h1>{title}</h1>
+  <p class="intro">{summary}</p>
+  <p>Minecraft {minecraftVersion} · NeoForge {neoforgeVersion}</p>
+  <div class="button-row">
+    <a class="button button-primary" href={clientDownload}>Download the client</a>
+    {serverDownload && <a class="button" href={serverDownload}>Download the server</a>}
+  </div>
+  <div class="prose">
+    {sections.map(({ heading, items }) => (
+      <section>
+        <h2>{heading}</h2>
+        <ul>{items.map(item => <li>{item}</li>)}</ul>
+        {version === '1.1.1' && heading === 'Unidentified Loot 1.1.5' && (
+          <div class="table-wrap">
+            <table>
+              <caption>Rarity chances once a boss awards equipment</caption>
+              <thead><tr>{['Source', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(label => <th scope="col">{label}</th>)}</tr></thead>
+              <tbody>{bossOdds.map(([source, ...odds]) => (
+                <tr><th scope="row">{source}</th>{odds.map(value => <td>{value}%</td>)}</tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    ))}
+    <h2>Related guides</h2>
+    <ul>{guides.map(guide => <li><a href={href(guide.path)}>{guide.label}</a></li>)}</ul>
+  </div>
+</Layout>
+
+<style>
+  caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+  td { font-variant-numeric: tabular-nums; }
+</style>

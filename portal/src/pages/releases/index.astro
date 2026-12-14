@@ -7,6 +7,10 @@ import { href } from '../../lib/data';
   <p class="eyebrow">Handbook</p>
   <h1>Update Log</h1>
   <p class="intro">Public releases of Towns &amp; Kingdoms 3 — Beyond the Forge, newest first.</p>
+  <aside class="callout">
+    <strong>In testing · 1.1.2</strong>
+    <p><a href={href('releases/1-1-2/')}>Preview The Dragon Returns</a> for the reworked fight, new armor, Dragon Egg automation and farm fixes.</p>
+  </aside>
   <div class="prose update-log">
     {RELEASES.map(({ version, date, title, summary, notes, clientDownload, serverDownload }) => (
       <article id={`v${version.replaceAll('.', '-')}`}>

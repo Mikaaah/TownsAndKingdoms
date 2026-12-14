@@ -1,14 +1,14 @@
 {
   "weapons": 542,
   "styles": 51,
-  "recipes": 1064,
+  "recipes": 1776,
   "production_rules": 21,
-  "mods": 327,
+  "mods": 341,
   "chapters": 10,
   "bosses": 82,
-  "captured_js_recipes": 1085,
+  "captured_js_recipes": 1797,
   "capture_errors": [],
-  "recipe_handler_runs": 11,
+  "recipe_handler_runs": 20,
   "recipe_function_calls": {
     "prepareCompatibility": 1,
     "prepareMachines": 1,
@@ -51,13 +51,13 @@
     }
   ],
   "ingredient_kinds": {
-    "difference": 4,
-    "item": 1921,
-    "tag": 481,
-    "fluid": 122,
-    "alternatives": 32,
+    "item": 2390,
+    "tag": 577,
+    "fluid": 124,
+    "difference": 140,
+    "alternatives": 178,
     "predicate": 4
   },
-  "fluid_output_recipes": 47,
+  "fluid_output_recipes": 120,
   "weapon_icon_fallbacks": 29
 }

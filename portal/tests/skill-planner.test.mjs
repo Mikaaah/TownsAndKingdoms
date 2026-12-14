@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import {createSkillModel,spentPoints,allocationState,validateSelection,refundSelection,planSkillRoute,summarizeSelection,encodeBuild,decodeBuild,pointsForLevel,levelForPoints,PASSIVE_CAPS} from '../src/scripts/skill-planner-core.mjs';
 const data=JSON.parse(fs.readFileSync(new URL('../src/data/skills.json',import.meta.url)));
 const model=createSkillModel(data);
-function grow(limit=175){const selected=new Set();while(selected.size<limit){const next=data.nodes.find(n=>allocationState(model,selected,n.id,limit).allowed);if(!next)break;selected.add(next.id);}return selected;}
+function grow(limit=200){const selected=new Set();while(selected.size<limit){const next=data.nodes.find(n=>allocationState(model,selected,n.id,limit).allowed);if(!next)break;selected.add(next.id);}return selected;}
 
 test('imports the complete connected current tree without legacy class locks',()=>{
-  assert.equal(data.nodes.length,588);assert.equal(data.edges.length,669);assert.equal(data.category.pointCap,175);
+  assert.equal(data.nodes.length,588);assert.equal(data.edges.length,669);assert.equal(data.category.pointCap,200);
   assert.equal(data.category.exclusiveRoot,false);assert.equal(data.nodes.filter(n=>n.root).length,6);
   assert(data.nodes.every(n=>n.cost===1));
   const roots=data.nodes.filter(n=>n.root);const selection=new Set(roots.map(n=>n.id));
@@ -33,7 +33,7 @@ test('40- and 60-point thresholds use already-spent points',()=>{
   assert.equal(validateSelection(tiny,new Set(['0','40'])).valid,false);
 });
 test('enforces real budgets and the hard category cap',()=>{
-  const maximum=grow();assert.equal(spentPoints(model,maximum),175);
+  const maximum=grow();assert.equal(spentPoints(model,maximum),200);
   assert.equal(validateSelection(model,maximum).valid,true);
   assert(!data.nodes.some(n=>!maximum.has(n.id)&&allocationState(model,maximum,n.id,999).allowed));
   assert.equal(spentPoints(model,grow(12)),12);

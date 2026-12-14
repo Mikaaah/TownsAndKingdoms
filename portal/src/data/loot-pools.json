@@ -7,30 +7,41 @@
       "tiers": [
         {
           "rank": 0,
-          "chance": 75
+          "chance": 20
         },
         {
           "rank": 1,
-          "chance": 25
+          "chance": 80
         }
       ]
     },
     {
-      "id": "levels-11-30",
+      "id": "levels-11-20",
       "min": 11,
-      "max": 30,
+      "max": 20,
       "tiers": [
         {
-          "rank": 0,
-          "chance": 50
-        },
-        {
           "rank": 1,
-          "chance": 35
+          "chance": 55
         },
         {
           "rank": 2,
-          "chance": 15
+          "chance": 45
+        }
+      ]
+    },
+    {
+      "id": "levels-21-30",
+      "min": 21,
+      "max": 30,
+      "tiers": [
+        {
+          "rank": 2,
+          "chance": 70
+        },
+        {
+          "rank": 3,
+          "chance": 30
         }
       ]
     },
@@ -40,16 +51,12 @@
       "max": 50,
       "tiers": [
         {
-          "rank": 1,
-          "chance": 50
-        },
-        {
-          "rank": 2,
-          "chance": 35
-        },
-        {
           "rank": 3,
-          "chance": 15
+          "chance": 60
+        },
+        {
+          "rank": 4,
+          "chance": 40
         }
       ]
     },
@@ -59,16 +66,16 @@
       "max": 70,
       "tiers": [
         {
-          "rank": 2,
-          "chance": 50
-        },
-        {
           "rank": 3,
-          "chance": 35
+          "chance": 25
         },
         {
           "rank": 4,
-          "chance": 15
+          "chance": 55
+        },
+        {
+          "rank": 5,
+          "chance": 20
         }
       ]
     },
@@ -78,16 +85,16 @@
       "max": 80,
       "tiers": [
         {
-          "rank": 3,
-          "chance": 50
-        },
-        {
           "rank": 4,
-          "chance": 35
+          "chance": 40
         },
         {
           "rank": 5,
-          "chance": 15
+          "chance": 50
+        },
+        {
+          "rank": 6,
+          "chance": 10
         }
       ]
     },
@@ -98,15 +105,15 @@
       "tiers": [
         {
           "rank": 4,
-          "chance": 50
+          "chance": 15
         },
         {
           "rank": 5,
-          "chance": 35
+          "chance": 55
         },
         {
           "rank": 6,
-          "chance": 15
+          "chance": 30
         }
       ]
     },
@@ -201,51 +208,43 @@
   ],
   "equipment": [
     {
-      "id": "cataclysm_spellbooks:abyssal_warlock_boots",
-      "name": "Abyssal Warlock Greaves",
+      "id": "apothic_compats:adorned_boots",
+      "name": "Adorned Boots",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_boots",
+      "name": "Aethermancer's Boots",
       "category": "boots",
       "minTier": 2,
       "maxTier": 5,
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:abyssal_warlock_helmet",
-      "name": "Abyssal Warlock Hood",
+      "id": "ars_elemental:air_hat",
+      "name": "Aethermancer's Hat",
       "category": "helmet",
       "minTier": 2,
       "maxTier": 5,
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:abyssal_warlock_leggings",
-      "name": "Abyssal Warlock Leggings",
+      "id": "ars_elemental:air_leggings",
+      "name": "Aethermancer's Leggings",
       "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:abyssal_warlock_mask",
-      "name": "Abyssal Warlock Mask",
-      "category": "helmet",
       "minTier": 2,
       "maxTier": 5,
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:abyssal_warlock_chestplate",
-      "name": "Abyssal Warlock Robes",
+      "id": "ars_elemental:air_robes",
+      "name": "Aethermancer's Robes",
       "category": "chestplate",
       "minTier": 3,
       "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "apothic_compats:adorned_boots",
-      "name": "Adorned Boots",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
       "dimensions": []
     },
     {
@@ -262,110 +261,6 @@
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_boots",
-      "name": "Air Boots",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_boots_heavy",
-      "name": "Air Boots Heavy",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_chestplate",
-      "name": "Air Chestplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_focus",
-      "name": "Air Focus",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_hat",
-      "name": "Air Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_helmet",
-      "name": "Air Helmet",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_hood",
-      "name": "Air Hood",
-      "category": "helmet",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_leggings",
-      "name": "Air Leggings",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_leggings_heavy",
-      "name": "Air Leggings Heavy",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_pants",
-      "name": "Air Pants",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_robes",
-      "name": "Air Robes",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_shoes",
-      "name": "Air Shoes",
-      "category": "boots",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:air_tunic",
-      "name": "Air Tunic",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
       "dimensions": []
     },
     {
@@ -417,14 +312,6 @@
       "dimensions": []
     },
     {
-      "id": "legendary_monsters:anchor_handle",
-      "name": "Anchor Handle",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
       "id": "the_beyond:anchor_leggings",
       "name": "Anchor Leggings",
       "category": "leggings",
@@ -436,7 +323,7 @@
     },
     {
       "id": "artifacts:anglers_hat",
-      "name": "Anglers Hat",
+      "name": "Angler's Hat",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -467,107 +354,11 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:aqua_boots",
-      "name": "Aqua Boots",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_boots_heavy",
-      "name": "Aqua Boots Heavy",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_chestplate",
-      "name": "Aqua Chestplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
       "id": "artifacts:aqua_dashers",
-      "name": "Aqua Dashers",
+      "name": "Aqua-Dashers",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_hat",
-      "name": "Aqua Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_helmet",
-      "name": "Aqua Helmet",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_hood",
-      "name": "Aqua Hood",
-      "category": "helmet",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_leggings",
-      "name": "Aqua Leggings",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_leggings_heavy",
-      "name": "Aqua Leggings Heavy",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_pants",
-      "name": "Aqua Pants",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_robes",
-      "name": "Aqua Robes",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_shoes",
-      "name": "Aqua Shoes",
-      "category": "boots",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:aqua_tunic",
-      "name": "Aqua Tunic",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
       "dimensions": []
     },
     {
@@ -576,6 +367,38 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_boots",
+      "name": "Aquamancer's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_hat",
+      "name": "Aquamancer's Hat",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_leggings",
+      "name": "Aquamancer's Leggings",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_robes",
+      "name": "Aquamancer's Robes",
+      "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -651,14 +474,6 @@
       "dimensions": []
     },
     {
-      "id": "ars_nouveau:archmage_spell_book",
-      "name": "Archmage Spell Book",
-      "category": "weapon",
-      "minTier": 5,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
       "id": "twilightforest:arctic_boots",
       "name": "Arctic Boots",
       "category": "boots",
@@ -707,11 +522,11 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm:astrape",
-      "name": "Astrape",
-      "category": "weapon",
+      "id": "relics:astral_satchel",
+      "name": "Astral Satchel",
+      "category": "accessory",
       "minTier": 2,
-      "maxTier": 6,
+      "maxTier": 7,
       "dimensions": []
     },
     {
@@ -789,14 +604,6 @@
     {
       "id": "witchery:bark_belt",
       "name": "Bark Belt",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:base_bangle",
-      "name": "Base Bangle",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -973,6 +780,14 @@
       "dimensions": []
     },
     {
+      "id": "reliquified_irons_spells_and_spellbooks:bloody_voodoo_doll",
+      "name": "Bloodstained Voodoo Doll",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
       "id": "witchery:bloodstone_pendant",
       "name": "Bloodstone Pendant",
       "category": "accessory",
@@ -989,58 +804,10 @@
       "dimensions": []
     },
     {
-      "id": "reliquified_irons_spells_and_spellbooks:bloody_voodoo_doll",
-      "name": "Bloody Voodoo Doll",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_chestplate",
-      "name": "Bloom Stone Chestplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_greaves",
-      "name": "Bloom Stone Greaves",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_hat",
-      "name": "Bloom Stone Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
       "id": "cataclysm:bloom_stone_pauldrons",
       "name": "Bloom Stone Pauldrons",
       "category": "chestplate",
       "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_skirt",
-      "name": "Bloom Stone Skirt",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_staff",
-      "name": "Bloom Stone Staff",
-      "category": "weapon",
-      "minTier": 2,
       "maxTier": 6,
       "dimensions": []
     },
@@ -1209,22 +976,6 @@
       "dimensions": []
     },
     {
-      "id": "legendary_monsters:buckler_of_annihilation",
-      "name": "Buckler Of Annihilation",
-      "category": "tool",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm:bulwark_of_the_flame",
-      "name": "Bulwark of the Flame",
-      "category": "tool",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
       "id": "artifacts:bunny_hoppers",
       "name": "Bunny Hoppers",
       "category": "accessory",
@@ -1267,24 +1018,8 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:caster_bag",
-      "name": "Caster Bag",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
       "id": "wom:celerity_bracelet",
       "name": "Celerity bracelets",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm:ceraunus",
-      "name": "Ceraunus",
       "category": "weapon",
       "minTier": 2,
       "maxTier": 6,
@@ -1424,7 +1159,7 @@
     },
     {
       "id": "artifacts:charm_of_shrinking",
-      "name": "Charm Of Shrinking",
+      "name": "Charm of Shrinking",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -1432,7 +1167,7 @@
     },
     {
       "id": "artifacts:charm_of_sinking",
-      "name": "Charm Of Sinking",
+      "name": "Charm of Sinking",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -1440,7 +1175,7 @@
     },
     {
       "id": "relics:chef_hat",
-      "name": "Chef Hat",
+      "name": "Chef's Hat",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -1496,7 +1231,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:cloak_of_the_bloody_feather",
-      "name": "Cloak Of The Bloody Feather",
+      "name": "Cloak of the Bloody Feather",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -1504,7 +1239,7 @@
     },
     {
       "id": "relics:clot_of_time",
-      "name": "Clot Of Time",
+      "name": "Clot of Time",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -1512,7 +1247,7 @@
     },
     {
       "id": "artifacts:cloud_in_a_bottle",
-      "name": "Cloud In A Bottle",
+      "name": "Cloud in a Bottle",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -1523,7 +1258,7 @@
       "name": "Copper Axe",
       "category": "tool",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1531,7 +1266,7 @@
       "name": "Copper Boots",
       "category": "boots",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1539,7 +1274,7 @@
       "name": "Copper Chestplate",
       "category": "chestplate",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1547,7 +1282,7 @@
       "name": "Copper Helmet",
       "category": "helmet",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1555,7 +1290,7 @@
       "name": "Copper Hoe",
       "category": "tool",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1563,7 +1298,7 @@
       "name": "Copper Leggings",
       "category": "leggings",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1571,7 +1306,7 @@
       "name": "Copper Pickaxe",
       "category": "tool",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1579,7 +1314,7 @@
       "name": "Copper Shovel",
       "category": "tool",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1587,7 +1322,7 @@
       "name": "Copper Spear",
       "category": "weapon",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1595,7 +1330,7 @@
       "name": "Copper Sword",
       "category": "weapon",
       "minTier": 1,
-      "maxTier": 2,
+      "maxTier": 1,
       "dimensions": []
     },
     {
@@ -1612,14 +1347,6 @@
       "category": "weapon",
       "minTier": 3,
       "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:coral_staff",
-      "name": "Coral Staff",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -1690,7 +1417,7 @@
       "id": "artifacts:crystal_heart",
       "name": "Crystal Heart",
       "category": "accessory",
-      "minTier": 2,
+      "minTier": 4,
       "maxTier": 7,
       "dimensions": []
     },
@@ -1727,59 +1454,11 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:curio_bag",
-      "name": "Curio Bag",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
       "id": "wom:cursed_mask",
       "name": "Cursed Mask",
       "category": "helmet",
       "minTier": 1,
       "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:cursium_mage_chestplate",
-      "name": "Cursium Mage Breastplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:cursium_mage_circlet",
-      "name": "Cursium Mage Circlet",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:cursium_mage_boots",
-      "name": "Cursium Mage Greaves",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:cursium_mage_skirt",
-      "name": "Cursium Mage Skirt",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:cursium_mage_elytra",
-      "name": "Cursium Mage Winged Breastplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -1826,7 +1505,7 @@
       "id": "witchery:death_protection_poppet",
       "name": "Death Protection Poppet",
       "category": "accessory",
-      "minTier": 2,
+      "minTier": 6,
       "maxTier": 7,
       "dimensions": []
     },
@@ -1842,7 +1521,7 @@
       "id": "witchery:death_sickle",
       "name": "Death Sickle",
       "category": "weapon",
-      "minTier": 2,
+      "minTier": 6,
       "maxTier": 6,
       "dimensions": []
     },
@@ -2275,110 +1954,6 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:earth_boots",
-      "name": "Earth Boots",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_boots_heavy",
-      "name": "Earth Boots Heavy",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_chestplate",
-      "name": "Earth Chestplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_focus",
-      "name": "Earth Focus",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_hat",
-      "name": "Earth Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_helmet",
-      "name": "Earth Helmet",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_hood",
-      "name": "Earth Hood",
-      "category": "helmet",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_leggings",
-      "name": "Earth Leggings",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_leggings_heavy",
-      "name": "Earth Leggings Heavy",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_pants",
-      "name": "Earth Pants",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_robes",
-      "name": "Earth Robes",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_shoes",
-      "name": "Earth Shoes",
-      "category": "boots",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:earth_tunic",
-      "name": "Earth Tunic",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
       "id": "reliquified_irons_spells_and_spellbooks:echo_glove",
       "name": "Echo Glove",
       "category": "accessory",
@@ -2493,6 +2068,14 @@
       ]
     },
     {
+      "id": "ars_elemental:base_bangle",
+      "name": "Enchanter's Bangle",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
       "id": "ars_nouveau:spell_bow",
       "name": "Enchanter's Bow",
       "category": "bow",
@@ -2520,6 +2103,14 @@
       "id": "ars_nouveau:enchanters_gauntlet",
       "name": "Enchanter's Gauntlet",
       "category": "tool",
+      "minTier": 2,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:spell_horn",
+      "name": "Enchanter's Horn",
+      "category": "weapon",
       "minTier": 2,
       "maxTier": 6,
       "dimensions": []
@@ -2597,38 +2188,6 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:engineer_boots",
-      "name": "Engineer's Boots",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_hood",
-      "name": "Engineer's Hood",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_leggings",
-      "name": "Engineer's Pants",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_suit",
-      "name": "Engineer's Suit",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
       "id": "block_factorys_bosses:enhanced_shield",
       "name": "Enhanced Shield",
       "category": "tool",
@@ -2653,70 +2212,6 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:excelsius_power_chestplate",
-      "name": "Excelsius Adversary Chestplate",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_power_visors",
-      "name": "Excelsius Adversary Visor",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_resist_chestplate",
-      "name": "Excelsius Oppressor Chestplate",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_resist_visors",
-      "name": "Excelsius Oppressor Visor",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_greaves",
-      "name": "Excelsius Propulsion Greaves",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_leggings",
-      "name": "Excelsius Propulsion Leggings",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_speed_chestplate",
-      "name": "Excelsius Velocity Chestplate",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:excelsius_speed_visors",
-      "name": "Excelsius Velocity Visor",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
       "id": "relics:experience_disperser",
       "name": "Experience Disperser",
       "category": "accessory",
@@ -2733,14 +2228,6 @@
       "dimensions": [
         "aether:the_aether"
       ]
-    },
-    {
-      "id": "cataclysm_spellbooks:fake_wudjets_staff",
-      "name": "Fake Wadjet's Staff",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
     },
     {
       "id": "apothic_compats:fancy_charm",
@@ -2796,7 +2283,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/claymore",
@@ -2804,7 +2293,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/cutlass",
@@ -2812,7 +2303,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/glaive",
@@ -2820,7 +2313,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/greataxe",
@@ -2828,7 +2323,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/greathammer",
@@ -2836,7 +2333,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/halberd",
@@ -2844,7 +2343,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/katana",
@@ -2852,7 +2353,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/longsword",
@@ -2860,7 +2363,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/rapier",
@@ -2868,7 +2373,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/sai",
@@ -2876,7 +2383,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/scythe",
@@ -2884,7 +2393,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/spear",
@@ -2892,7 +2403,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/twinblade",
@@ -2900,7 +2413,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/fiery/warglaive",
@@ -2908,43 +2423,13 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "ars_elemental:fire_bangle",
       "name": "Fire Bangle",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_boots",
-      "name": "Fire Boots",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_boots_heavy",
-      "name": "Fire Boots Heavy",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_chestplate",
-      "name": "Fire Chestplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_focus",
-      "name": "Fire Focus",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -2956,78 +2441,6 @@
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_hat",
-      "name": "Fire Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_helmet",
-      "name": "Fire Helmet",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_hood",
-      "name": "Fire Hood",
-      "category": "helmet",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_leggings",
-      "name": "Fire Leggings",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_leggings_heavy",
-      "name": "Fire Leggings Heavy",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_pants",
-      "name": "Fire Pants",
-      "category": "leggings",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_robes",
-      "name": "Fire Robes",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_shoes",
-      "name": "Fire Shoes",
-      "category": "boots",
-      "minTier": 1,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "ars_elemental:fire_tunic",
-      "name": "Fire Tunic",
-      "category": "chestplate",
-      "minTier": 2,
-      "maxTier": 5,
       "dimensions": []
     },
     {
@@ -3047,19 +2460,19 @@
       "dimensions": []
     },
     {
+      "id": "quark:flamerang",
+      "name": "Flamarang",
+      "category": "tool",
+      "minTier": 2,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
       "id": "artifacts:flame_pendant",
       "name": "Flame Pendant",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "quark:flamerang",
-      "name": "Flamerang",
-      "category": "tool",
-      "minTier": 2,
-      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -3080,7 +2493,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:flask_of_the_red_mist",
-      "name": "Flask Of The Red Mist",
+      "name": "Flask of the Red Mist",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -3161,6 +2574,14 @@
       "dimensions": []
     },
     {
+      "id": "ars_elemental:air_focus",
+      "name": "Focus of Air",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
       "id": "ars_nouveau:shapers_focus",
       "name": "Focus of Block Shaping",
       "category": "accessory",
@@ -3169,8 +2590,32 @@
       "dimensions": []
     },
     {
-      "id": "ars_nouveau:summon_focus",
-      "name": "Focus of Summoning",
+      "id": "ars_elemental:earth_focus",
+      "name": "Focus of Earth",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_focus",
+      "name": "Focus of Fire",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:necrotic_focus",
+      "name": "Focus of Necromancy",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:water_focus",
+      "name": "Focus of Water",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -3230,6 +2675,38 @@
       "category": "weapon",
       "minTier": 3,
       "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_boots",
+      "name": "Geomancer's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_hat",
+      "name": "Geomancer's Hat",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_leggings",
+      "name": "Geomancer's Leggings",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_robes",
+      "name": "Geomancer's Robes",
+      "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -3478,7 +2955,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:hat_of_omniscience",
-      "name": "Hat Of Omniscience",
+      "name": "Hat of Omniscience",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -3538,14 +3015,6 @@
       "category": "accessory",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:hellfire_forge",
-      "name": "Hellfire Forge",
-      "category": "weapon",
-      "minTier": 6,
-      "maxTier": 7,
       "dimensions": []
     },
     {
@@ -3719,46 +3188,6 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:ignis_boots",
-      "name": "Ignis Mage Greaves",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_helmet",
-      "name": "Ignis Mage Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_leggings",
-      "name": "Ignis Mage Leggings",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_chestplate",
-      "name": "Ignis Mage Robes",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm:ignitium_elytra_chestplate",
-      "name": "Ignitium Elytra Chestplate",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
       "id": "reliquified_irons_spells_and_spellbooks:immaterial_disperser",
       "name": "Immaterial Disperser",
       "category": "accessory",
@@ -3787,7 +3216,7 @@
       "name": "Iron Axe",
       "category": "tool",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3795,7 +3224,7 @@
       "name": "Iron Boots",
       "category": "boots",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3813,7 +3242,7 @@
       "name": "Iron Chakram",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3821,7 +3250,7 @@
       "name": "Iron Chestplate",
       "category": "chestplate",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3829,7 +3258,7 @@
       "name": "Iron Claymore",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3837,7 +3266,7 @@
       "name": "Iron Cutlass",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3845,7 +3274,7 @@
       "name": "Iron Dagger",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3853,7 +3282,7 @@
       "name": "Iron Glaive",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3871,7 +3300,7 @@
       "name": "Iron Greataxe",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3879,7 +3308,7 @@
       "name": "Iron Greataxe",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3887,7 +3316,7 @@
       "name": "Iron Greathammer",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3895,7 +3324,7 @@
       "name": "Iron Greatsword",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3903,7 +3332,7 @@
       "name": "Iron Halberd",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3911,7 +3340,7 @@
       "name": "Iron Helmet",
       "category": "helmet",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3919,7 +3348,7 @@
       "name": "Iron Katana",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3927,7 +3356,7 @@
       "name": "Iron Knife",
       "category": "tool",
       "minTier": 2,
-      "maxTier": 5,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3935,7 +3364,7 @@
       "name": "Iron Leggings",
       "category": "leggings",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3943,7 +3372,7 @@
       "name": "Iron Longsword",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3951,7 +3380,7 @@
       "name": "Iron Longsword",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3969,7 +3398,7 @@
       "name": "Iron Pickaxe",
       "category": "tool",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3977,7 +3406,7 @@
       "name": "Iron Rapier",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -3995,7 +3424,7 @@
       "name": "Iron Sai",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4003,7 +3432,7 @@
       "name": "Iron Scythe",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4011,7 +3440,7 @@
       "name": "Iron Shovel",
       "category": "tool",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4019,7 +3448,7 @@
       "name": "Iron Spear",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4027,7 +3456,7 @@
       "name": "Iron Spear",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4035,7 +3464,7 @@
       "name": "Iron Spear",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4043,7 +3472,7 @@
       "name": "Iron staff",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4051,7 +3480,7 @@
       "name": "Iron Sword",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4059,7 +3488,7 @@
       "name": "Iron Tachi",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4067,7 +3496,7 @@
       "name": "Iron Twinblade",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4075,7 +3504,7 @@
       "name": "Iron Warglaive",
       "category": "weapon",
       "minTier": 2,
-      "maxTier": 3,
+      "maxTier": 2,
       "dimensions": []
     },
     {
@@ -4104,7 +3533,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:ironwood_chestplate",
@@ -4122,7 +3553,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/cutlass",
@@ -4130,7 +3563,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/glaive",
@@ -4138,7 +3573,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/greataxe",
@@ -4146,7 +3583,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/greathammer",
@@ -4154,7 +3593,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/halberd",
@@ -4162,7 +3603,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:ironwood_helmet",
@@ -4190,7 +3633,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:ironwood_leggings",
@@ -4208,7 +3653,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:ironwood_pickaxe",
@@ -4226,7 +3673,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/sai",
@@ -4234,7 +3683,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/scythe",
@@ -4242,7 +3693,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:ironwood_shovel",
@@ -4260,7 +3713,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:ironwood_sword",
@@ -4278,7 +3733,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/ironwood/warglaive",
@@ -4286,7 +3743,9 @@
       "category": "weapon",
       "minTier": 0,
       "maxTier": 1,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "relics:jellyfish_necklace",
@@ -4352,7 +3811,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:knightmetal_chestplate",
@@ -4370,7 +3831,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/cutlass",
@@ -4378,7 +3841,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/glaive",
@@ -4386,7 +3851,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/greataxe",
@@ -4394,7 +3861,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/greathammer",
@@ -4402,7 +3871,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:knightmetal_leggings",
@@ -4420,7 +3891,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:knightmetal_helmet",
@@ -4438,7 +3911,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/longsword",
@@ -4446,7 +3921,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/rapier",
@@ -4454,7 +3931,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/sai",
@@ -4462,7 +3941,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/scythe",
@@ -4470,7 +3951,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:knightmetal_shield",
@@ -4488,7 +3971,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/twinblade",
@@ -4496,7 +3981,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/knightmetal/warglaive",
@@ -4504,7 +3991,9 @@
       "category": "weapon",
       "minTier": 4,
       "maxTier": 6,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "witchery:koboldite_pickaxe",
@@ -4574,7 +4063,7 @@
     },
     {
       "id": "ars_elemental:lesser_air_focus",
-      "name": "Lesser Air Focus",
+      "name": "Lesser Focus of Air",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -4582,7 +4071,7 @@
     },
     {
       "id": "ars_elemental:lesser_earth_focus",
-      "name": "Lesser Earth Focus",
+      "name": "Lesser Focus of Earth",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -4590,7 +4079,7 @@
     },
     {
       "id": "ars_elemental:lesser_fire_focus",
-      "name": "Lesser Fire Focus",
+      "name": "Lesser Focus of Fire",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -4598,15 +4087,7 @@
     },
     {
       "id": "ars_elemental:lesser_water_focus",
-      "name": "Lesser Water Focus",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:leviathans_blessing",
-      "name": "Leviathan's Blessing",
+      "name": "Lesser Focus of Water",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -4709,14 +4190,6 @@
       "dimensions": []
     },
     {
-      "id": "ars_nouveau:apprentice_spell_book",
-      "name": "Mage's Spell Book",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 4,
-      "dimensions": []
-    },
-    {
       "id": "simplyswords:magiblade",
       "name": "Magiblade",
       "category": "weapon",
@@ -4782,7 +4255,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:mask_of_hunger",
-      "name": "Mask Of Hunger",
+      "name": "Mask of Hunger",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -4805,14 +4278,6 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm:meat_shredder",
-      "name": "Meat Shredder",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
       "id": "deep_aether:medal_of_honor",
       "name": "Medal of Honor",
       "category": "accessory",
@@ -4832,7 +4297,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:mirror_of_transgression",
-      "name": "Mirror Of Transgression",
+      "name": "Mirror of Transgression",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -4860,22 +4325,6 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:monstrous_flamberge",
-      "name": "Monstrous Flamberge",
-      "category": "weapon",
-      "minTier": 6,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:monstrous_wizard_hat",
-      "name": "Monstrous Wizard Hat",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
       "dimensions": []
     },
     {
@@ -4929,14 +4378,6 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:necrotic_focus",
-      "name": "Necrotic Focus",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
       "id": "aether:neptune_boots",
       "name": "Neptune Boots",
       "category": "boots",
@@ -4987,6 +4428,38 @@
       ]
     },
     {
+      "id": "ars_elemental:aqua_hood",
+      "name": "Nereid's Hood",
+      "category": "helmet",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_pants",
+      "name": "Nereid's Pants",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_shoes",
+      "name": "Nereid's Shoes",
+      "category": "boots",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_tunic",
+      "name": "Nereid's Tunic",
+      "category": "chestplate",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
       "id": "ae2:nether_quartz_axe",
       "name": "Nether Quartz Axe",
       "category": "tool",
@@ -5024,6 +4497,38 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 3,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_boots_heavy",
+      "name": "Netherguard's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_chestplate",
+      "name": "Netherguard's Chestplate",
+      "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_helmet",
+      "name": "Netherguard's Helmet",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_leggings_heavy",
+      "name": "Netherguard's Leggings",
+      "category": "leggings",
+      "minTier": 3,
+      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -5381,6 +4886,38 @@
       "dimensions": []
     },
     {
+      "id": "ars_elemental:earth_hood",
+      "name": "Nymph's Hood",
+      "category": "helmet",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_pants",
+      "name": "Nymph's Pants",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_shoes",
+      "name": "Nymph's Shoes",
+      "category": "boots",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_tunic",
+      "name": "Nymph's Tunic",
+      "category": "chestplate",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
       "id": "legendary_spellbooks:oblivionmancer_boots",
       "name": "Oblivionmancer Boots",
       "category": "boots",
@@ -5487,6 +5024,38 @@
       "dimensions": []
     },
     {
+      "id": "ars_elemental:air_hood",
+      "name": "Olympian's Hood",
+      "category": "helmet",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_pants",
+      "name": "Olympian's Pants",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_shoes",
+      "name": "Olympian's Shoes",
+      "category": "boots",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_tunic",
+      "name": "Olympian's Tunic",
+      "category": "chestplate",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
       "id": "artifacts:onion_ring",
       "name": "Onion Ring",
       "category": "accessory",
@@ -5543,38 +5112,6 @@
       "dimensions": [
         "minecraft:the_end"
       ]
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_greaves",
-      "name": "Pharaoh Sacred Greaves",
-      "category": "boots",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_chestplate",
-      "name": "Pharaoh Sacred Hauberk",
-      "category": "chestplate",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_helmet",
-      "name": "Pharaoh Sacred Head Dress",
-      "category": "helmet",
-      "minTier": 2,
-      "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_leggings",
-      "name": "Pharaoh Sacred Skirt",
-      "category": "leggings",
-      "minTier": 3,
-      "maxTier": 6,
-      "dimensions": []
     },
     {
       "id": "quark:pickarang",
@@ -5771,6 +5308,70 @@
       "dimensions": []
     },
     {
+      "id": "ars_elemental:fire_boots",
+      "name": "Pyromancer's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_hat",
+      "name": "Pyromancer's Hat",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_leggings",
+      "name": "Pyromancer's Leggings",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_robes",
+      "name": "Pyromancer's Robes",
+      "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_hood",
+      "name": "Pyromaniac's Hood",
+      "category": "helmet",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_pants",
+      "name": "Pyromaniac's Pants",
+      "category": "leggings",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_shoes",
+      "name": "Pyromaniac's Shoes",
+      "category": "boots",
+      "minTier": 1,
+      "maxTier": 4,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:fire_tunic",
+      "name": "Pyromaniac's Tunic",
+      "category": "chestplate",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
       "id": "alexscaves:rainbounce_boots",
       "name": "Rainbounce Boots",
       "category": "boots",
@@ -5896,7 +5497,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:ring_of_blades",
-      "name": "Ring Of Blades",
+      "name": "Ring of Blades",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -5904,7 +5505,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:ring_of_elusiveness",
-      "name": "Ring Of Elusiveness",
+      "name": "Ring of Elusiveness",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -5992,7 +5593,7 @@
     },
     {
       "id": "relics:ring_of_the_seven_deadly_sins",
-      "name": "Ring Of The Seven Deadly Sins",
+      "name": "Ring of the Seven Deadly Sins",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -6248,7 +5849,7 @@
     },
     {
       "id": "artifacts:scarf_of_invisibility",
-      "name": "Scarf Of Invisibility",
+      "name": "Scarf of Invisibility",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -6360,7 +5961,7 @@
     },
     {
       "id": "relics:shield_of_retaliation",
-      "name": "Shield Of Retaliation",
+      "name": "Shield of Retaliation",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -6392,7 +5993,7 @@
     },
     {
       "id": "reliquified_irons_spells_and_spellbooks:sinner_crown",
-      "name": "Sinner Crown",
+      "name": "Sinner's Crown",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -6695,14 +6296,6 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm_spellbooks:soul_brazier",
-      "name": "Soul Brazier",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
       "id": "simplyswords:soulpyre",
       "name": "Soul Pyre",
       "category": "weapon",
@@ -6751,16 +6344,16 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:spell_horn",
-      "name": "Spell Horn",
-      "category": "weapon",
+      "id": "ars_elemental:caster_bag",
+      "name": "Spellcaster Bag",
+      "category": "accessory",
       "minTier": 2,
-      "maxTier": 6,
+      "maxTier": 7,
       "dimensions": []
     },
     {
       "id": "relics:sphere_of_self_sacrifice",
-      "name": "Sphere Of Self Sacrifice",
+      "name": "Sphere of Self-Sacrifice",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -6772,14 +6365,6 @@
       "category": "weapon",
       "minTier": 3,
       "maxTier": 5,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:spirit_sunderer",
-      "name": "Spirit Sunderer",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -6820,7 +6405,7 @@
     },
     {
       "id": "starcatcher:starcatcher_rod",
-      "name": "Starcatcher Rod",
+      "name": "Starcatcher's Rod",
       "category": "tool",
       "minTier": 2,
       "maxTier": 6,
@@ -6932,7 +6517,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:steeleaf_chestplate",
@@ -6950,7 +6537,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/cutlass",
@@ -6958,7 +6547,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/glaive",
@@ -6966,7 +6557,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/greataxe",
@@ -6974,7 +6567,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/greathammer",
@@ -6982,7 +6577,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/halberd",
@@ -6990,7 +6587,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:steeleaf_helmet",
@@ -7018,7 +6617,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:steeleaf_leggings",
@@ -7036,7 +6637,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:steeleaf_pickaxe",
@@ -7054,7 +6657,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/sai",
@@ -7062,7 +6667,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/scythe",
@@ -7070,7 +6677,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:steeleaf_shovel",
@@ -7088,7 +6697,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "twilightforest:steeleaf_sword",
@@ -7106,7 +6717,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "knavesneeds:twilightforest/steeleaf/warglaive",
@@ -7114,7 +6727,9 @@
       "category": "weapon",
       "minTier": 2,
       "maxTier": 4,
-      "dimensions": []
+      "dimensions": [
+        "twilightforest:twilight_forest"
+      ]
     },
     {
       "id": "cataclysm:sticky_gloves",
@@ -7448,7 +7063,7 @@
     },
     {
       "id": "ars_elemental:summon_bangle",
-      "name": "Summon Bangle",
+      "name": "Summoner's Bangle",
       "category": "accessory",
       "minTier": 2,
       "maxTier": 7,
@@ -7521,18 +7136,10 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm:the_annihilator",
-      "name": "The Annihilator",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
-      "dimensions": []
-    },
-    {
       "id": "celestisynth:celestial_spell_book",
       "name": "The Celestial Genesis",
       "category": "accessory",
-      "minTier": 2,
+      "minTier": 6,
       "maxTier": 7,
       "dimensions": []
     },
@@ -7542,14 +7149,6 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm:the_immolator",
-      "name": "The Immolator",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -7582,6 +7181,38 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_boots_heavy",
+      "name": "Thunderguard's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_chestplate",
+      "name": "Thunderguard's Chestplate",
+      "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_helmet",
+      "name": "Thunderguard's Helmet",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:air_leggings_heavy",
+      "name": "Thunderguard's Leggings",
+      "category": "leggings",
+      "minTier": 3,
+      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -7669,6 +7300,14 @@
       "dimensions": []
     },
     {
+      "id": "ars_elemental:curio_bag",
+      "name": "Trinkets Pouch",
+      "category": "accessory",
+      "minTier": 2,
+      "maxTier": 7,
+      "dimensions": []
+    },
+    {
       "id": "witchery:trousers",
       "name": "Trousers",
       "category": "leggings",
@@ -7709,14 +7348,6 @@
       "dimensions": []
     },
     {
-      "id": "cataclysm:unbreakable_skull",
-      "name": "Unbreakable Skull",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
       "id": "block_factorys_bosses:undying_tentacle",
       "name": "Undying Tentacle",
       "category": "weapon",
@@ -7744,7 +7375,7 @@
       "id": "artifacts:vampiric_glove",
       "name": "Vampiric Glove",
       "category": "accessory",
-      "minTier": 2,
+      "minTier": 5,
       "maxTier": 7,
       "dimensions": []
     },
@@ -7778,14 +7409,6 @@
       "category": "tool",
       "minTier": 5,
       "maxTier": 7,
-      "dimensions": []
-    },
-    {
-      "id": "cataclysm_spellbooks:void_staff",
-      "name": "Void Staff",
-      "category": "weapon",
-      "minTier": 2,
-      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -7860,7 +7483,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "deeperdarker:warden_chestplate",
@@ -7878,7 +7503,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/cutlass",
@@ -7886,7 +7513,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/glaive",
@@ -7894,7 +7523,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/greataxe",
@@ -7902,7 +7533,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/greathammer",
@@ -7910,7 +7543,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/halberd",
@@ -7918,7 +7553,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "deeperdarker:warden_helmet",
@@ -7936,7 +7573,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "deeperdarker:warden_leggings",
@@ -7954,7 +7593,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/rapier",
@@ -7962,7 +7603,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/sai",
@@ -7970,7 +7613,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/scythe",
@@ -7978,7 +7623,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/spear",
@@ -7986,7 +7633,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/twinblade",
@@ -7994,7 +7643,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "knavesneeds:deeperdarker/warden/warglaive",
@@ -8002,7 +7653,9 @@
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
-      "dimensions": []
+      "dimensions": [
+        "deeperdarker:otherside"
+      ]
     },
     {
       "id": "artifacts:warp_drive",
@@ -8037,19 +7690,43 @@
       "dimensions": []
     },
     {
-      "id": "ars_elemental:water_focus",
-      "name": "Water Focus",
-      "category": "accessory",
-      "minTier": 2,
-      "maxTier": 7,
-      "dimensions": []
-    },
-    {
       "id": "simplyswords:waxweaver",
       "name": "Waxweaver",
       "category": "weapon",
       "minTier": 6,
       "maxTier": 7,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_boots_heavy",
+      "name": "Wealdguard's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_chestplate",
+      "name": "Wealdguard's Chestplate",
+      "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_helmet",
+      "name": "Wealdguard's Helmet",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:earth_leggings_heavy",
+      "name": "Wealdguard's Leggings",
+      "category": "leggings",
+      "minTier": 3,
+      "maxTier": 6,
       "dimensions": []
     },
     {
@@ -8089,9 +7766,33 @@
       ]
     },
     {
-      "id": "cataclysm_spellbooks:ignis_chestplate_elytra",
-      "name": "Winged Ignis Robes",
+      "id": "ars_elemental:aqua_boots_heavy",
+      "name": "Winterguard's Boots",
+      "category": "boots",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_chestplate",
+      "name": "Winterguard's Chestplate",
       "category": "chestplate",
+      "minTier": 3,
+      "maxTier": 6,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_helmet",
+      "name": "Winterguard's Helmet",
+      "category": "helmet",
+      "minTier": 2,
+      "maxTier": 5,
+      "dimensions": []
+    },
+    {
+      "id": "ars_elemental:aqua_leggings_heavy",
+      "name": "Winterguard's Leggings",
+      "category": "leggings",
       "minTier": 3,
       "maxTier": 6,
       "dimensions": []
@@ -8929,12 +8630,6 @@
           "name": "Ignitium Boots",
           "category": "boots",
           "weight": 1
-        },
-        {
-          "id": "cataclysm_spellbooks:ignis_spell_book",
-          "name": "Ignis Spellbook",
-          "category": "accessory",
-          "weight": 1
         }
       ]
     },
@@ -9117,12 +8812,6 @@
           "id": "cataclysm:cursium_boots",
           "name": "Cursium Boots",
           "category": "boots",
-          "weight": 1
-        },
-        {
-          "id": "cataclysm_spellbooks:codex_of_malice_spell_book",
-          "name": "Codex of Malice",
-          "category": "accessory",
           "weight": 1
         }
       ]
@@ -9496,12 +9185,6 @@
           "name": "Tidal Claws",
           "category": "weapon",
           "weight": 1
-        },
-        {
-          "id": "cataclysm_spellbooks:abyss_spell_book",
-          "name": "Book o' R'lyeh",
-          "category": "accessory",
-          "weight": 1
         }
       ]
     },
@@ -9514,7 +9197,7 @@
       "items": [
         {
           "id": "legendary_spellbooks:annihilators_protocol",
-          "name": "Annihilators Protocol",
+          "name": "Annihilator's Protocol",
           "category": "accessory",
           "weight": 1
         }

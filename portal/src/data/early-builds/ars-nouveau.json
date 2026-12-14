@@ -90,6 +90,7 @@
     }
   ],
   "links": [
+    { "label": "Clear weeds and repair crop plots", "path": "guides/create-troubleshooting/#crop-farm" },
     { "label": "Spellcasting and shared mana", "path": "guides/spellcasting/" },
     { "label": "Glyph tooltip reference", "path": "guides/tooltips/#glyph" },
     {

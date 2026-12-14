@@ -22,7 +22,11 @@ test('a supplied intermediate stops its branch and a recipe choice changes the m
   });
   assert.equal(pressed.steps.at(-1).recipe.type, 'create:mixing');
   assert.equal(pressed.materials.find(row => row.id === 'minecraft:andesite').amount, 8);
-  assert.equal(pressed.materials.find(row => row.id === 'minecraft:clay_ball').reason, 'chance');
+  const clay = pressed.steps.find(row => row.id === 'minecraft:clay_ball');
+  assert.equal(clay.recipe.id, 'tnk:crafting/clay_balls_from_block');
+  assert.equal(clay.produced, 8);
+  assert.equal(pressed.steps.find(row => row.id === 'minecraft:clay').produced, 2);
+  assert.equal(pressed.materials.find(row => row.id === 'minecraft:dirt').amount, 2);
 });
 
 test('sealed recipes stay out of the planner and a recipe loop becomes a supply', () => {

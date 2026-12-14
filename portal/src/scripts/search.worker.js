@@ -11,6 +11,16 @@ self.onmessage = async event => {
       searchIndex.addAll(docs);
       self.postMessage({type:'ready',count:docs.length});
     }
-    if(event.data.type === 'search' && searchIndex)self.postMessage({type:'results',id:event.data.id,items:searchIndex.search(event.data.query).slice(0,35)});
+    if (event.data.type === 'search' && searchIndex) {
+      const query = event.data.query.trim();
+      const items = searchIndex.search(query);
+      // MiniSearch splits dotted versions into digits, so 1.0.1 and 1.1.0 can tie.
+      const version = query.match(/^v?(\d+\.\d+\.\d+(?:h\d+)?)$/i)?.[1].toLowerCase();
+      if (version) {
+        const match = items.findIndex(item => item.name.toLowerCase().startsWith('tnk3 ' + version + ' '));
+        if (match > 0) items.unshift(...items.splice(match, 1));
+      }
+      self.postMessage({type:'results', id:event.data.id, items:items.slice(0,35)});
+    }
   } catch(error) { self.postMessage({type:'error',message:String(error)}); }
 };

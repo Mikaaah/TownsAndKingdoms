@@ -2,20 +2,20 @@
   "title": "Respawn a defeated boss",
   "description": "Use a Boss Respawn Token to start a rematch at a supported encounter’s respawn cage.",
   "icon": "horn",
-  "keywords": "respawn tokens boss rematch cage revive repeat farm boss already died",
+  "keywords": "respawn tokens boss rematch cage revive repeat farm boss already died dragon egg end crystals echo shard deployer",
   "materials": [
     {
       "label": "Boss Respawn Token",
       "item": "kubejs:boss_respawn_token",
       "count": 1,
-      "description": "May appear in random quest rewards."
+      "description": "Claim random quest rewards for a chance at a token."
     }
   ],
   "steps": [
     {
       "id": "get-a-token",
       "title": "Collect a Boss Respawn Token",
-      "text": "Check the rewards of completed quests and claim any random rewards. A Boss Respawn Token can turn up among them. Keep a token for the encounter you want to repeat."
+      "text": "Check your completed quests for unclaimed rewards. The 1.1.2 preview adds another way to get tokens. Give a Create Deployer the Dragon Egg and pass an Echo Shard underneath on a Depot or Belt. Each shard makes one token. The Deployer keeps the egg."
     },
     {
       "id": "find-the-cage",
@@ -29,6 +29,11 @@
     }
   ],
   "tips": [
+    {
+      "id": "dragon",
+      "title": "Fight the Ender Dragon again",
+      "text": "Save your token for another boss. To summon the dragon again, place four End Crystals around the central End shrine, one on each side."
+    },
     {
       "id": "no-cage",
       "title": "There is no cage in the arena",
@@ -44,6 +49,10 @@
     {
       "label": "Boss encounter guide",
       "path": "bosses/#eye-guide"
+    },
+    {
+      "label": "Ender Dragon attacks and rematches",
+      "path": "bosses/#ender-dragon"
     },
     {
       "label": "Unidentified boss drops",

@@ -42,6 +42,11 @@
   ],
   "tips": [
     {
+      "id": "crop-farm",
+      "title": "Weeds or bare soil interrupt the crop farm",
+      "text": "Stop the harvester, clear existing weeds, till damaged plots again and replant any gaps. The 1.1.2 preview turns off new Crop Critters weeds on crops, including Nether Wart. It also stops Crop Critters from degrading ordinary Farmland and Rich Soil Farmland as crops mature. Critters can still occasionally replace a ripe crop, so keep spare seeds handy."
+    },
+    {
       "id": "wrong-direction",
       "title": "Two spinning lines won’t join",
       "text": "Check both speed and direction before connecting them. An incompatible kinetic connection can break a block. Prove the direction on a short shaft before you reconnect the machines."

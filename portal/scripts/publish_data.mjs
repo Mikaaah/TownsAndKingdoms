@@ -1,3 +1,4 @@
+import { RELEASES } from '../src/data/release.ts';
 import { buildSearchDocuments } from '../src/lib/search-documents.js';
 import { mkdir, readdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -9,7 +10,7 @@ for (const name of await readdir(source)) {
   if (name.endsWith('.json')) await copyFile(resolve(source, name), resolve(destination, name));
 }
 
-const datasets = {};
+const datasets = { releases: RELEASES };
 for(const key of ['weapons','recipes','mods','bosses','skills','ponder','mechanics']) {
  try { datasets[key] = JSON.parse(await readFile(resolve(destination,key+'.json'),'utf8')); } catch { datasets[key] = ['skills','ponder','mechanics'].includes(key)?{}:[]; }
 }

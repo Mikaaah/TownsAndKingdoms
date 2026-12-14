@@ -21,7 +21,7 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
 <Layout title="Dedicated server setup" description="Set up or update a Towns & Kingdoms 3 server, preserve your world and change the MOTD, teleport rules and other settings.">
   <p class="eyebrow">Guides / Multiplayer</p>
   <h1>Set up and manage a dedicated server</h1>
-  <p class="intro">Install Towns &amp; Kingdoms 3, update an existing world, and customize your server. Version {PACK_VERSION} uses Minecraft {MINECRAFT_VERSION}, NeoForge {NEOFORGE_VERSION} and Java {JAVA_VERSION}.</p>
+  <p class="intro">Install Towns &amp; Kingdoms 3, update an existing world, and customize your server. For a {PACK_VERSION} dedicated server, use Minecraft {MINECRAFT_VERSION}, NeoForge {NEOFORGE_VERSION} and Java {JAVA_VERSION}.</p>
   <aside id="hosting" class="callout hosting-option" aria-labelledby="hosting-title">
     <div>
       <h2 id="hosting-title">Host with BisectHosting</h2>
@@ -34,6 +34,7 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
     <a href="#files">Pack files</a>
     <a href="#launch">First launch</a>
     <a href="#update">Update an existing server</a>
+    <a href="#preview-1-1-2">1.1.2 preview</a>
     <a href="#motd">MOTD and icon</a>
     <a href="#settings">Server settings</a>
     <a href="#operations">Maintenance</a>
@@ -41,11 +42,12 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
   <div class="prose">
     <section id="files">
       <h2>Choose the matching files</h2>
-      <p>Use a dedicated server package for the pack version your players run. The <a href={CLIENT_DOWNLOAD}>{PACK_VERSION} CurseForge profile</a> is the current client download. The <a href={href(RELEASE_PATH)}>release notes</a> explain how to use the 1.0.3 overwrite with the <a href={RELEASE_1_0_1.serverDownload}>1.0.1 Personal Server base package</a>.</p>
+      <p>Use server files that match the pack version your players run. The <a href={CLIENT_DOWNLOAD}>{PACK_VERSION} CurseForge profile</a> is for players. The 1.1.0 dedicated server package needs an update before 1.1.1 clients can join. Check the <a href={href(RELEASE_PATH)}>release notes</a> and update the server and clients together.</p>
       <p>Extract the dedicated package to your server root. If you already have a world, follow the <a href="#update">update instructions</a> before starting it.</p>
     </section>
     <section id="java">
-      <h2>Check Java 21</h2>
+      <h2>Check Java on the server</h2>
+      <p>Let CurseForge manage Java on each player’s computer. The 1.1.1 client profile specifies Java 25. The dedicated server uses Java {JAVA_VERSION}.</p>
       <p>Select 64-bit Java 21 in your host panel or make it available through <code>JAVA_HOME</code> or <code>PATH</code> for the startup script. On a machine you manage directly, check the executable you plan to use.</p>
       <div class="command"><pre><code>java -version</code></pre><button type="button" data-copy-code="java -version" aria-label="Copy Java version command">Copy</button></div>
     </section>
@@ -75,8 +77,20 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
         <li>Reapply server-specific settings such as the port, MiniMOTD and custom mod settings to the updated files. Point the panel or startup script at the new directory and select Java {JAVA_VERSION}.</li>
       </ol>
       <h3>Server overwrite ZIP</h3>
-      <p>Check that your current server version matches the overwrite ZIP’s required base. Follow the ZIP’s README for the directories to merge and the JARs to remove or replace. The <a href={href(`${RELEASE_PATH}#updating`)}>1.0.3 update instructions</a> name the matching base and README.</p>
+      <p>Check the base version named in the patch. Merge the supplied files into their matching directories. If a mod is being replaced, move its old JAR outside <code>mods</code> first. Keep server-specific settings and restart the entire server after changing startup scripts or mods.</p>
       <p>Start the server and join with the matching client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
+    </section>
+    <section id="preview-1-1-2">
+      <h2>Apply the 1.1.2 Dragon R2 preview to 1.1.1</h2>
+      <p>Use the manual patches only on a complete 1.1.1 installation. Update any 1.1.0 server to 1.1.1 first. The November CB-1.1.3 build uses a different script layout and is incompatible. Both ZIPs contain changed files only and omit <code>mods/</code>. Extract them directly into the matching installation.</p>
+      <ol>
+        <li>Stop the server and close Minecraft. Back up the world, <code>mods/</code>, <code>config/</code> and <code>kubejs/</code> together. Test on a copy first.</li>
+        <li>On the server and each client, move the older Workshop and Unidentified Loot JARs into the backup. If present, move the standalone Mob Jar Health Bar Fix there too. Workshop now includes that fix.</li>
+        <li>Install <a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-workshop/files/10299150">Workshop 1.1.13</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/unidentified-loot-a-towns-kingdoms-mod/files/10299151">Unidentified Loot 1.1.7</a> in <code>mods/</code> on both sides. Keep TNK Progression 1.1.14.</li>
+        <li>Merge the <strong>Server Patch</strong> into the dedicated server root. Its 20 files update <code>config/</code> and <code>kubejs/</code>. Overwrite matching files, keep unrelated files and reapply local settings. Preserve the server’s network and proxy configuration.</li>
+        <li>Merge the <strong>Client Patch</strong> into each player’s instance folder, including single-player and LAN hosts. It contains the same 20 files plus 17 client files. Keep the resource pack and its setup helper on the client.</li>
+        <li>Check for duplicate JARs and restart both sides fully. Test a login, recipe registration and quest XP on the copied world before reopening the server.</li>
+      </ol>
     </section>
     <section id="motd">
       <h2>Change the server list MOTD and icon</h2>

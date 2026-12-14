@@ -37,14 +37,14 @@
         "src": "media/early-builds/excavator-assembly.webp",
         "width": 880,
         "height": 620,
-        "alt": "Three overhead layers of the Excavator engine and a side view of the seven-block-wide Bucket Wheel. Blue squares mark the custom Heavy Engineering Machines. Gold squares mark the engine's rear-center Heavy Engineering Block and the steel block at the center of the wheel.",
-        "caption": "The engine and wheel use two custom machine blocks. Hammer the gold-marked blocks to form the structure."
+        "alt": "Three overhead layers of the Excavator engine and a side view of the seven-block-wide Bucket Wheel. Blue squares mark the two custom Heavy Engineering Machines. Gold squares mark the center Heavy Engineering Block on the engine face and the center Block of Steel on the wheel.",
+        "caption": "The engine target is the gold square at the right edge of the middle layer. Stand outside that end and face the engine. The wheel has its own target at the center."
       },
       "id": "build"
     },
     {
       "title": "Form both parts with the hammer",
-      "text": "Right-click the engine's rear-center Heavy Engineering Block with the Engineer's Hammer. A correctly aligned Bucket Wheel forms with the engine. To form the wheel separately, hammer the Block of Steel at the center of the wheel.",
+      "text": "Stand at the narrow end of the engine opposite the wheel. With the Engineer's Hammer, right-click the outward face of the center Heavy Engineering Block in the middle row. If the Bucket Wheel is still unformed, stand beside it and right-click the outer face of the Block of Steel at its center.",
       "id": "form"
     },
     {
@@ -56,7 +56,7 @@
   "tips": [
     {
       "title": "The structure will not form",
-      "text": "Check both custom machine positions, the wheel alignment and which block you are hammering. Match the Standard variant of Steel Scaffolding in the previews.",
+      "text": "Release Shift and check the two blue machine positions, the wheel alignment and the Standard Steel Scaffolding. The 1.1.2 preview checks the other horizontal faces for you when you hammer the correct block on a complete structure.",
       "id": "structure-wont-form"
     },
     {

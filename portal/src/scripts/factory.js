@@ -251,6 +251,8 @@ const operationStations = {
   'create:milling': 'Millstone',
   'create:mixing': 'Mechanical Mixer and Basin',
   'create:pressing': 'Mechanical Press',
+  'kubejs:shaped': 'Crafting Table',
+  'kubejs:shapeless': 'Shapeless crafting',
   'minecraft:crafting_shaped': 'Crafting Table',
   'minecraft:crafting_shapeless': 'Crafting Table',
   'minecraft:smelting': 'Furnace',

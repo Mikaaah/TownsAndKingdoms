@@ -1,0 +1,45 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { RELEASE_LOG_PATH, PACK_VERSION, RELEASE_PATH } from '../../data/release';
+import { href } from '../../lib/data';
+---
+<Layout title="1.1.2 preview · The Dragon Returns" description="Preview the Ender Dragon encounter, new uses for the Dragon Egg and upcoming changes to farming, machines and loot.">
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <p class="eyebrow">Beyond the Forge · 1.1.2 preview</p>
+  <h1>The Dragon Returns</h1>
+  <p class="intro">These changes are in testing. The current public release is <a href={href(RELEASE_PATH)}>{PACK_VERSION}</a>.</p>
+  <div class="prose">
+    <h2>The Ender Dragon</h2>
+    <p>The dragon starts at level 75 with 3,000 HP and deals 25% more damage. As its health falls, the time between regular attacks shrinks from 18 to 10 seconds.</p>
+    <ul>
+      <li>Watch the ground for Updraft, Dragonfire, Wingbeat, Riftstorm, Shulker’s Call and Voidfire. Each gives you two seconds to react. Updraft launches you about six blocks.</li>
+      <li>Gliding close to the dragon can trigger Sky Snare. When the violet tether appears, turn at least 60° within 0.8 seconds to escape.</li>
+      <li>At 75%, 50% and 25% HP, up to two, three and four crystals return respectively. Listen for YUNG’s bell when a wave restores crystals.</li>
+      <li>At half health or below, a grounded dragon can start Crystal Link. Break its stun shield within seven seconds or it heals to full. Each crystal wave can only happen once per fight, even after a full heal.</li>
+      <li>Crydigo’s Ender Dragon Revamp gives the Epic Fight dragon a new texture. The Wither and the dragon each have a battle theme controlled by the Music slider.</li>
+    </ul>
+    <p><a href={href('bosses/#ender-dragon')}>See how to dodge each attack and interrupt Crystal Link</a>.</p>
+    <h2>Rewards and rematches</h2>
+    <p>Each victory drops one shared piece of <a href={href('bosses/#dragon-armor')}>amethyst-trimmed Netherite armor</a>. The four possible perks protect against Enderman aggression, levitation or Ender Pearl damage, or boost Ender spell power.</p>
+    <p>Give a Create Deployer the Dragon Egg and pass an Echo Shard underneath. Each shard makes one <a href={href('guides/boss-respawning/')}>Boss Respawn Token</a>. The egg stays in the Deployer. To fight the dragon again, use four End Crystals at the shrine.</p>
+    <h2>Factories and farms</h2>
+    <ul>
+      <li>Compressors turn 500 mB of resin into one Raw Rubber in half the time at the same RPM.</li>
+      <li>Use the Engineer’s Hammer once on the correct block of a complete, supported Immersive Engineering multiblock. Form the Excavator’s Bucket Wheel separately.</li>
+      <li>The Windmill Bearing, Sticky Mechanical Piston, Packager, Repackager and Arcane Pump upgrades accept their parts in any order. Unpack Clay Blocks into four Clay Balls each.</li>
+      <li>Planted oaks grow straight above the sapling, protecting bearings below. Wild trees keep their original shapes.</li>
+      <li>Crop Critters stops spawning weeds on crops and degrading regular and Rich Soil Farmland. Clear existing weeds and replant damaged plots.</li>
+    </ul>
+    <h2>Combat, loot and quests</h2>
+    <ul>
+      <li>Eight Cataclysm bosses allow 20% more sustained damage before armor and heal less while idle. Ignis and the Harbinger also heal less during combat.</li>
+      <li>Gluttony on the Ring of the Seven Deadly Sins leaves maximum health alone. At full hunger the first ring grants up to 5% to other eligible stats.</li>
+      <li>Shulkers can drop shells again. Broken Aeronautics springs drop springs. The client crash involving Ars Nouveau Mob Jars and Epic Fight health bars is fixed.</li>
+      <li>Chapters VIII and IX lose obsolete rewards. Existing progress, XP and loot crates stay intact. JEI and Ponder explain the revised recipes and machine assembly steps.</li>
+    </ul>
+    <p>This preview uses Workshop 1.1.13 and Unidentified Loot 1.1.7. See the <a href={href('guides/server-setup/#preview-1-1-2')}>server update guide</a> for patch instructions.</p>
+  </div>
+</Layout>

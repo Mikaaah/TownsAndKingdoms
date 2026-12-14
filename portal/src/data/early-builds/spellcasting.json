@@ -53,7 +53,7 @@
     { "label": "Start with Ars Nouveau", "path": "guides/ars-nouveau/" },
     { "label": "Spell tooltip reference", "path": "guides/tooltips/#spell" },
     { "label": "Glyph tooltip reference", "path": "guides/tooltips/#glyph" },
-    { "label": "Ars ’n Spells 3.4.2 release", "path": "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells/files/9699893" },
+    { "label": "Ars ’n Spells 3.4.7 release", "path": "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells/files/10221897" },
     { "label": "Ars ’n Spells Glyph Press reference", "path": "https://github.com/otectus/ars-n-spells/blob/main/docs/3.4.0/glyph-press.md" }
   ]
 }

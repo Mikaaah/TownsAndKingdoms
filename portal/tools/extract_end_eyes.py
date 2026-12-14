@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import struct
 from pathlib import Path
 
 PORTAL = Path(__file__).resolve().parents[1]
 REPO = PORTAL.parent
-REFERENCE = REPO / 'TK3/reference/endremastered'
+REFERENCE = PORTAL / 'tools/reference/endremastered'
 CONFIG = REPO / 'TK3/config/EndRemastered-NeoForge'
 ICONS = PORTAL / 'public/images/eyes'
+GAMEPLAY = REPO / 'TK3/kubejs/server_scripts/05_gameplay'
+EYE_BINDING = GAMEPLAY / '03_events_and_commands.js'
+EYE_LOOT = GAMEPLAY / '01_loot.js'
 
 
 def read(path):
@@ -20,6 +24,12 @@ def read(path):
 
 def label(identifier):
     return identifier.split(':')[-1].replace('_', ' ').title()
+
+
+def require_script(path, snippet):
+    source = re.sub(r'/\*[\s\S]*?\*/|//[^\n]*', '', path.read_text())
+    if ''.join(snippet.split()) not in ''.join(source.split()):
+        raise ValueError(f'Reverify guaranteed boss eye drops after changes to {path.name}')
 
 
 native = read(REFERENCE / 'native_rules.json')
@@ -35,14 +45,39 @@ bosses = {row['id']: row for row in read(PORTAL / 'src/data/bosses.json')}
 rules = read(CONFIG / 'endrem.json')
 assignments = tables['gameplay_drops_191']
 eye_configs = {f'endrem:{row["id"]}': row for path in sorted((CONFIG / 'Eyes').glob('*.json')) if (row := read(path))}
-if len(assignments) != 16 or len({row[0] for row in assignments}) != 16 or set(eye_configs) != {row[0] for row in assignments}:
-    raise ValueError('The guide requires all 16 unique eye assignments and matching eye definitions')
+if (len(assignments) != 16 or len({eye for eye, _ in assignments}) != 16
+        or len({boss for _, boss in assignments}) != 16
+        or set(eye_configs) != {eye for eye, _ in assignments}):
+    raise ValueError('The guide requires 16 distinct bosses, 16 unique eyes and matching eye definitions')
 if rules['USE_EYE_OF_ENDER'] or not rules['THROW_EYE_OF_ENDER'] or rules['FRAME_HAS_RANDOM_EYE'] or rules['EYE_BREAK_PROBABILITY'] != 10:
     raise ValueError('Reverify portal instructions after changing End Remastered portal settings')
 
+# End Remastered injects rolls into the Wither's own entity table before LootJS
+# replaces all existing copies of the assigned eye with one drop. Verify both steps.
+require_script(EYE_BINDING, """
+    const drops = tnkServerTable('gameplay_drops_191');
+    TNK_LOOT_SCOPES['gameplay_6444_1'] = { drops: drops };
+""")
+require_script(EYE_LOOT, """
+    LootJS.modifiers(event => {
+        let scope = TNK_LOOT_SCOPES['gameplay_6444_1'];
+        let drops = scope.drops;
+        drops.forEach(row => {
+            event.addEntityModifier(row[1]).removeLoot(row[0]).addLoot(row[0]);
+        });
+    });
+""")
 for eye, definition in eye_configs.items():
-    if definition['loot_tables_id'] or definition['loot_to_inject_id'] != 'minecraft:empty':
-        raise ValueError(f'Default loot for {eye} must be disabled')
+    targets = definition['loot_tables_id']
+    injected = definition['loot_to_inject_id']
+    if targets == [] and injected == 'minecraft:empty':
+        continue
+    if (eye != 'endrem:wither_eye' or dict(assignments)[eye] != 'minecraft:wither'
+            or targets != ['minecraft:entities/wither'] or injected != 'endrem:minecraft/entities/wither'):
+        raise ValueError(f'Unexpected native loot source for {eye}')
+    entries = [entry for pool in native['lootTables'][injected]['pools'] for entry in pool['entries']]
+    if {(entry['type'], entry.get('name')) for entry in entries} != {('item', eye), ('empty', None)}:
+        raise ValueError('Reverify the Wither Eye rolls in the native loot table')
 
 if rules['IS_CRYPTIC_EYE_OBTAINABLE'] or rules['IS_EVIL_EYE_OBTAINABLE']:
     raise ValueError('Default enchanting and trading eye sources must be disabled')
@@ -89,7 +124,8 @@ for eye, boss in assignments:
               'notableRewards': encounter.get('nativeRewards', []),
               'rewardPool': bosses[boss]['rewards'],
               'sourceNotes': ['TK3/kubejs/pack_data/server_tables.json:gameplay_drops_191',
-                              'TK3/kubejs/server_scripts/05_loot.js:End Remastered boss eyes',
+                              'TK3/kubejs/server_scripts/05_gameplay/03_events_and_commands.js:gameplay_6444_1',
+                              'TK3/kubejs/server_scripts/05_gameplay/01_loot.js:End Remastered boss eyes',
                               f'TK3/config/EndRemastered-NeoForge/Eyes/{eye.split(":")[1]}.json',
                               *encounter['sourceNotes']]}
     if height != width:
@@ -105,7 +141,7 @@ if animated_icons != set(animations):
 
 (PORTAL / 'src/data/end-eyes.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
 inputs = [REPO / 'TK3/manifest.json', REPO / 'TK3/kubejs/pack_data/server_tables.json',
-          REPO / 'TK3/kubejs/server_scripts/05_loot.js', *sorted(loot_overrides), *sorted(recipe_overrides),
+          EYE_BINDING, EYE_LOOT, *sorted(loot_overrides), *sorted(recipe_overrides),
           PORTAL / 'src/data/bosses.json', *sorted(CONFIG.rglob('*.json')),
           REFERENCE / 'native_rules.json', REFERENCE / 'encounters.json',
           REFERENCE / 'eye_animations.json', *sorted(ICONS.glob('*.png'))]

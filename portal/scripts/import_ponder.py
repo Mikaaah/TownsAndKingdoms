@@ -13,7 +13,7 @@ DATA = PORTAL / 'src/data'
 OUT = PUBLIC / 'data/ponder'
 CACHE = DATA / 'ponder-models.json'
 ASSET_INDEX = REPO / 'TK3/registry/ponder_assets.json'
-JAR_ROOT = Path(os.environ.get('TNK_MOD_JARS', '/workspace/scratch/215bde0761fb/github_weapon_overview/icon_sources'))
+JAR_ROOT = Path(os.environ.get('TNK_MOD_JARS', os.environ.get('TNK_JAR_CACHE', REPO / 'TK3/mods')))
 
 def dump(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -229,8 +229,6 @@ def main():
         anchors=source_scene.get('anchors',[])
         category=max(category_items,key=lambda c:len(set(anchors)&category_items[c]))if categories else 'tnk:workshop'
         title=assets.lang.get('tnk.ponder.'+slug+'.header',source_scene['title'])
-        if slug in {'crusher_build_04','excavator_build_04','arc_furnace_build_04'}:
-            title={'crusher_build_04':'Crusher','excavator_build_04':'Excavator','arc_furnace_build_04':'Arc Furnace'}[slug]+': service connections'
         item={'id':source_scene['id'],'slug':slug,'title':title,'description':steps[0]['text']if steps else '',
               'category':category,'anchors':anchors,'items':source_scene.get('items',[]),'steps':steps,
               'blockIds':sorted({block['state'].split('|',1)[0] for block in blocks}),

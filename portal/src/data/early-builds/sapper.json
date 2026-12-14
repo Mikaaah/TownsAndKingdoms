@@ -38,8 +38,13 @@
   ],
   "tips": [
     {
+      "id": "compressor-speed",
+      "title": "The Compressor runs slowly",
+      "text": "The 1.1.2 preview cuts each 500 mB batch from 100 to 50 work units. At the same RPM, the Compressor can make Raw Rubber twice as fast. If it waits between batches, check the Resin supply. One batch takes 20 full cycles from an oak Sapper."
+    },
+    {
       "title": "Pick a supported tree",
-      "text": "Oak gives 25 mB of Resin per cycle and Birch gives 40 mB. Red, orange and yellow Biomes O' Plenty Maples each give 150 mB. Use one Sapper per tree for a full yield since Sappers sharing a trunk split each cycle's Resin."
+      "text": "Oak gives 25 mB of Resin per cycle and Birch gives 40 mB. Red, orange and yellow Biomes O' Plenty Maples each give 150 mB. Keep Origin trees for the saw farm. Use one Sapper per tree for a full yield since Sappers sharing a trunk split each cycle's Resin."
     },
     {
       "title": "If Resin stops moving",

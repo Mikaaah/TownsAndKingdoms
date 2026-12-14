@@ -12,13 +12,15 @@ REFERENCE=REPO/'TK3/reference/progression'
 def read(path):return json.loads(path.read_text())
 def number(value):return f'{value:g}' if isinstance(value,(int,float)) else str(value)
 def label(identifier):return identifier.split(':',1)[-1].replace('_',' ').replace('/',' / ').title()
-def section(title,body,rows=None):
+def section(title,body,rows=None,anchor=None):
     result={'title':title,'body':body}
     if rows is not None:result['rows']=rows
+    if anchor:result['id']=anchor
     return result
 
 progression=read(CONFIG/'tnkprogression.json')
 balance=read(CONFIG/'tnk-balance.json')
+point_limit=read(CONFIG/'puffish_skills/categories/character/category.json')['spent_points_limit']
 xp=read(REFERENCE/'direct_xp_defaults.json')
 if (CONFIG/'tnk-xp.json').exists():xp.update(read(CONFIG/'tnk-xp.json'))
 origin_rows=read(REFERENCE/'origins.json')
@@ -41,13 +43,22 @@ for origin in origin_rows:
     entry['bonuses']=origin['bonuses']
     origins.append(entry)
 
-points=lambda level: level+(3*level)//4
-cost=lambda level: max(1,min(9223372036854775807,int(balance['levelBase']+balance['levelFactor']*max(1,level)**balance['levelExponent'])))
+# TNK Progression 1.1.14, ProgressionMath. The last step repeats the total cost to reach 104.
+campaign_max=100
+maximum=105
+prestige_steps=[1_000_000,1_200_000,1_400_000,1_600_000]
+def points(level):
+    base=min(level,campaign_max)
+    return base+(3*base)//4+5*(level-base)
+
+costs=[0]+[max(1,min(9223372036854775807,int(balance['levelBase']+balance['levelFactor']*level**balance['levelExponent'])))
+           for level in range(1,campaign_max)]+prestige_steps
+costs.append(sum(costs))
 level_variable='L'if balance['levelExponent']==1 else 'L^'+number(balance['levelExponent'])
 level_formula=(number(balance['levelBase'])+' + 'if balance['levelBase']else '')+number(balance['levelFactor'])+' × '+level_variable
-level_rows=[{'Level':level,'Total character XP':f'{sum(cost(i)for i in range(1,level)):,}',
-             'XP to next level':f'{cost(level):,}'if level<100 else 'Maximum level','Earned skill points':points(level)}
-            for level in [1,10,25,50,75,100]]
+level_rows=[{'Level':level,'Total character XP':f'{sum(costs[:level]):,}',
+             'XP to next level':f'{costs[level]:,}'if level<maximum else 'Maximum level','Earned skill points':points(level)}
+            for level in [1,10,25,50,75,*range(campaign_max,maximum+1)]]
 quality_names=[q['name']for q in rarities['qualities']]
 ceilings=[{'Character ceiling':ceiling,'Highest ordinary rarity':quality_names[min(5,progression['rarityCaps'][i])]} for i,ceiling in enumerate(progression['ceilings'])]
 combat_rows=[{'Enemy category':'Ordinary hostile','Multiplier':'×1'},
@@ -55,8 +66,11 @@ combat_rows=[{'Enemy category':'Ordinary hostile','Multiplier':'×1'},
              {'Enemy category':'Tough enemy: at least 60 maximum health','Multiplier':'×'+number(xp['toughMultiplier'])},
              {'Enemy category':'Configured miniboss','Multiplier':'×'+number(xp['minibossMultiplier'])},
              {'Enemy category':'Configured boss','Multiplier':'×'+number(xp['bossMultiplier'])}]
+combat_rows.extend({'Enemy category':label(mob),'Multiplier':'×'+number(multiplier)}
+                   for mob,multiplier in sorted(xp['mobMultipliers'].items()))
 mining_rows=[{'Natural block':label(k),'Base character XP':number(v)}for k,v in sorted(xp['miningBlocks'].items())]
 ore_rows=[{'Ore family':label(k),'Base character XP':number(v)}for k,v in sorted(xp['miningTags'].items())if k.startswith('c:ores/')]
+ore_rows.append({'Ore family':'Other tagged ores','Base character XP':number(xp['miningTags']['c:ores'])})
 farming_rows=[{'Action':'Mature crop harvested by hand','Base character XP':number(xp['crop'])},
               {'Action':'Mature nether wart or cocoa','Base character XP':number(xp['specialCrop'])},
               {'Action':'Naturally grown pumpkin or melon','Base character XP':number(xp['fruit'])},
@@ -96,9 +110,10 @@ origin_guide={
 leveling={
  'title':'Character progression',
  'summary':'Earn character XP through exploration, combat and practical work. Spend the skill points you earn to shape a build.',
- 'maximumLevel':100,
- 'skillPointFormula':'level + floor(3 × level / 4)',
- 'levelCost':{'base':balance['levelBase'],'factor':balance['levelFactor'],'exponent':balance['levelExponent']},
+ 'maximumLevel':maximum,
+ 'campaignMaximumLevel':campaign_max,
+ 'skillPointFormula':'level + floor(3 × level / 4) through level 100, then 5 per prestige level',
+ 'levelCost':{'base':balance['levelBase'],'factor':balance['levelFactor'],'exponent':balance['levelExponent'],'prestigeSteps':prestige_steps},
  'sections':[
    section('Two kinds of experience',[
      'Character XP fills the Character level bar. Vanilla XP fills Minecraft’s green bar and pays for enchanting, repairs and equipment identification.',
@@ -106,18 +121,25 @@ leveling={
      'Gameplay rewards require a living Survival or Adventure player. Machine mining, automated harvesting and artificial reward loops do not earn the corresponding activity XP.'
    ]),
    section('Levels and skill points',[
-     f'Going from level L to L+1 costs {level_formula} character XP, rounded down to a whole point. Level 100 requires {sum(cost(i)for i in range(1,100)):,} total character XP.',
-     'Earned skill points equal level + floor(3 × level / 4), reaching 175 points at level 100. Reconnecting and refunding a build do not award those points again.',
-     'The activity reward stays the same as you level; the amount needed for the next level increases. Your build, equipment, origin and active passive title supply your combat bonuses.'
+     f'Each campaign level costs {level_formula} character XP, where L is your current level. Level 100 takes {sum(costs[:100]):,} total character XP.',
+     'Up to level 100, your skill-point total is your level plus three-quarters of that level rounded down. That gives you 175 points at level 100, with five more per prestige level.',
+     'Resetting your character skill tree costs 30 vanilla XP levels. You can spend the refunded skill points again.'
    ],level_rows),
+   section('Prestige levels 101–105',[
+     'Prestige unlocks automatically when you reach level 100. You can see your prestige XP and level on the Character screen or HUD.',
+     f'Level 104 → 105 costs {costs[104]:,} XP, the same as all prior levels combined. Level 105 takes {sum(costs):,} total character XP.',
+     f'At level 105 you have {points(105)} earned skill points. You can spend up to {point_limit} points in the character skill tree.',
+     'Level 105 also grants the Eternal Sovereign title and permanent bonuses to mining speed, maximum mana and damage reduction.'
+   ],anchor='prestige'),
    section('Campaign ceilings',[
      f'Characters begin with a level ceiling of {progression["ceilings"][0]}. Campaign unlocks raise that ceiling through the following brackets.',
-     'XP pauses at the current ceiling and is not banked for a later unlock. Character unlocks can be shared with your team; XP, origins, titles and skill spending remain personal.',
+     'At a ceiling below level 100, XP pauses until you unlock the next bracket. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending remain personal.',
      'Character ceilings and production chapters are separate systems. Exploration dimensions and the Wither remain accessible.'
    ],ceilings),
    section('Combat rewards',[
      f'Base combat character XP is ({number(xp["combatBase"])} + {number(xp["combatPerLevel"])} × enemy level), multiplied by enemy category and your share of the damage.',
-     f'Be alive, nearby and in the same dimension when the enemy dies. Your damage contribution expires after {progression["contributionTicks"]/20:g} seconds; supported owned summons can contribute.',
+     f'Be alive, within {number(progression["contributionRange"])} blocks and in the same dimension when the enemy dies. Your damage contribution expires after {progression["contributionTicks"]/20:g} seconds. Supported owned summons can contribute.',
+     'Use one multiplier per enemy. Named enemies take precedence, followed by minibosses, bosses, tough enemies and finally ordinary hostiles or passive creatures.',
      'Environmental and machine damage cannot turn a token hit into a full reward. Pets, owned enemies, spawn eggs, commands and split offspring give no combat XP. Legitimate dungeon, spawner and triggered bosses qualify.'
    ],combat_rows),
    section('Natural mining',[
@@ -134,8 +156,8 @@ leveling={
    section('Fishing','Fish with a rod in open water. Starcatcher catches use the reward for their catch rarity; vanilla fishing XP orbs remain a separate reward.',fish_rows),
    section('Exploration','Discoveries are recorded per character. Repeated visits do not repeatedly award discovery XP, and teleporting across chunks is not treated as ordinary chunk exploration.',explore_rows),
    section('Enemy levels and scaling',[
-     f'Ordinary eligible enemies use the nearest eligible player’s level with a random offset from −{progression["mobLevelVariance"]} to +{progression["mobLevelVariance"]}, bounded to levels 1–100.',
-     'Bosses use the higher of their encounter minimum and nearby player level +10, up to level 110. Minibosses use the same comparison but stop at 100. Apotheosis invaders use player level +5, capped at 100.',
+     f'Ordinary eligible enemies use the nearest eligible player’s campaign level with a random offset from −{progression["mobLevelVariance"]} to +{progression["mobLevelVariance"]}, bounded to levels 1–100.',
+     'Bosses use their encounter minimum or the nearest eligible player’s campaign level +10, whichever is higher, up to level 110. Minibosses use the same comparison but stop at 100. Apotheosis invaders use campaign level +5, capped at 100.',
      f'Outside separately controlled arena encounters, maximum health scales by 1 + {number(progression["healthPerLevel"])} × (enemy level − 1). Melee attack damage scales by 1 + {number(progression["damagePerLevel"])} × (enemy level − 1).',
      'Assigned enemy levels persist. Reloading does not stack the modifiers, restore damage already taken or make ordinary enemies permanent.'
    ]),
@@ -147,30 +169,45 @@ leveling={
 title_rows=[]
 title_catalog=[]
 for title in catalog['titles']:
-    perks=[] if title['id'] in {'tnk:owner','tnk:admin'}else title_perks['titles'].get(title['id'],[])
+    perks=[] if title['id'] in {'tnk:owner','tnk:admin','tnk:eternal_sovereign'}else title_perks['titles'].get(title['id'],[])
+    permanent=title['id']=='tnk:eternal_sovereign'
     requirements=[]
     if title.get('minSpentPoints',0):requirements.append(f'Spend {title["minSpentPoints"]} skill points')
     if title.get('requiredSkills'):requirements.extend(label(x)for x in title['requiredSkills'])
     unlock=title['description'].replace('Quest reward: ','').replace('Automatic: ','')
-    bonus='; '.join(p['description']for p in perks)or 'Cosmetic only'
+    unlock=unlock[:1].upper()+unlock[1:]
+    # Story quest 2BF5BFA078F7FB42 grants Monarch after Chapter X.
+    if title['id']=='tnk:monarch':
+        unlock='Complete Beyond the Forge after Chapter X.'
+    if permanent:
+        unlock='Reach character level 105.'
+        # PrestigeRewards grants these independently of the cosmetic title.
+        perks=[{'description':description} for description in (
+            '+20% mining speed','20% less damage from eligible sources','+20% maximum mana in Iron’s Spells or Ars Nouveau')]
+    bonus=('Permanent · ' if permanent else '')+' · '.join(p['description']for p in perks)or 'Cosmetic only'
     title_rows.append({'Title':title['label'],'How to earn it':unlock,'Passive bonuses':bonus})
     title_catalog.append({'id':title['id'],'name':title['label'],'description':unlock,'requirements':requirements,'colour':'#'+title['colour'],'perks':perks})
+    if permanent:title_catalog[-1]['permanent']=True
 titles={
  'title':'Titles',
  'summary':'Collect recognition for your journey, then choose your displayed title and active title bonuses independently.',
  'catalog':title_catalog,
  'sections':[
    section('Two independent slots',[
-     'The cosmetic slot chooses the title shown beside your character. The passive slot chooses the unlocked title whose bonuses apply.',
-     'Only one title passive is active at a time. Owning more titles or displaying a different cosmetic title does not stack their bonuses.',
+     'The cosmetic slot chooses the title shown beside your character. Equip an unlocked title in the passive slot to use its gameplay bonuses, including bonuses earned from questlines, bosses and Completionist.',
+     'Only one passive chosen in the title menu applies at a time. Permanent milestone benefits such as Eternal Sovereign apply alongside it.',
      f'Changing the active passive has a {title_perks["swapCooldownSeconds"]}-second cooldown. You can leave the passive slot empty. Maximum-health changes do not heal you.'
    ]),
    section('How titles unlock',[
      'Skill titles unlock automatically when their spent-point or exact skill-node requirements are met. Character level alone is not a substitute for those requirements.',
-     'Campaign and encounter titles follow their designated reward. Complete and claim that milestone reward; kills and activity totals alone do not grant a command-awarded title.',
+     'Campaign and encounter titles come from their designated quest rewards. Complete the quest and receive its title reward.',
      'Founder is awarded by pack staff for beta participation. Owner and Admin are staff-assigned cosmetic titles and grant neither gameplay bonuses nor permissions.',
      'Previously earned retired titles remain available to their owners with their saved artwork and passive choices.'
    ]),
+   section('Eternal Sovereign',[
+     'Reach level 105 to unlock Eternal Sovereign and its amber-to-purple badge. You keep your bonuses with any cosmetic or passive title selected.',
+     'You permanently gain 20% mining speed and 20% maximum mana in Iron’s Spells or Ars Nouveau. You also take 20% less damage unless the source bypasses effects, resistance or invulnerability.'
+   ],anchor='eternal-sovereign'),
    section('Title catalogue',f'There are {len(title_rows)} titles in the active collection.',title_rows)
  ]
 }
@@ -182,14 +219,54 @@ for tier in tiers:
     band=rarities['tier_affix_bands'][tier['rank']]
     tier_rows.append({'Tier':tier['rank'],'Name':tier['name'],'Base identification XP':base_costs.get(str(tier['rank']),loot_config['identification_costs']['default']),
                       'Affix roll band':f'{number(band["min"]*100)}–{number(band["max"]*100)}%'})
-normal_total=sum(drop['rarityWeights']);boss_total=sum(q['boss_weight']for q in rarities['qualities'])
-rarity_rows=[{'Rarity':q['name'],'Ordinary roll':f'{number(100*drop["rarityWeights"][i]/normal_total)}%',
-              'Boss roll':f'{number(100*q["boss_weight"]/boss_total)}%','Identification multiplier':'×'+number(q['cost_multiplier']),
+# TNK Loot 1.1.5 uses RarityOdds and tnk-beta.json for sealed drops.
+def percentage(value):
+    return number(100*value)+'%'
+
+def rarity_odds(weights):
+    total=sum(weights)
+    if len(weights)!=len(quality_names) or total<=0:
+        raise ValueError(f'Invalid rarity weights {weights}')
+    return {name:percentage(weight/total) for name,weight in zip(quality_names,weights)}
+
+def ordinary_odds(level):
+    # Show the first campaign ceiling that permits this character level.
+    ceiling_index=next(i for i,cap in enumerate(progression['ceilings']) if cap>=min(level,campaign_max))
+    level_limit=2 if level<=10 else 3 if level<=30 else 4 if level<=50 else 5
+    cap=min(level_limit,progression['rarityCaps'][ceiling_index])
+    weights=[w if i<=cap else 0 for i,w in enumerate(drop['rarityByLevel'][(level-1)//10])]
+    if not any(weights):
+        weights[cap]=1
+    return rarity_odds(weights)
+
+ordinary_rows=[{'Character level':f'{level}–{min(level+9,maximum)}',**ordinary_odds(level)}
+               for level in range(1,maximum+1,10)]
+special_rows=[{'Source':source,**rarity_odds(drop[key])} for source,key in (
+    ('End City','endCityWeights'),('Miniboss','minibossWeights'),
+    ('Standard boss','bossWeights'),('Tier 7 boss pool','endgameBossWeights'))]
+boss_odds=rarity_odds(drop['bossWeights'])
+rarity_rows=[{'Rarity':q['name'],'Ordinary roll':ordinary_rows[-1][q['name']],
+              'Boss roll':boss_odds[q['name']],'Identification multiplier':'×'+number(q['cost_multiplier']),
               'Salvage base':features['salvage_values'][i]}for i,q in enumerate(rarities['qualities'])]
+
+# LootDistribution.chest uses one ticket per chest. Utility is the next interval.
+equipment_chance=drop['chestEquipmentChance']
+utility_factor=features['dungeon_accessory_chance']/0.12 if features['dungeon_accessories'] else 0
+chest_rows=[]
+for source,scale,utility in [('Ordinary chest',1,0.05),('Vanilla village',2,0.02),('Vanilla simple dungeon',6,0.05)]:
+    chance=min(1,equipment_chance*scale)
+    chest_rows.append({'Chest':source,'Equipment':percentage(chance),
+                       'Utility accessory':percentage(min(1-chance,utility_factor*utility))})
+chest_rows.append({'Chest':'End City treasure','Equipment':percentage(drop['endCityChance']),'Utility accessory':'0%'})
+
+def identification_price(base,quality):
+    # RarityPolicy.cost rounds first, then ExperienceCosts.scale rounds the XP bill.
+    return math.ceil(math.ceil(base*quality['cost_multiplier'])*loot_xp['identification_xp_multiplier'])
+
 cost_matrix=[]
 for t in tiers:
     b=base_costs.get(str(t['rank']),loot_config['identification_costs']['default'])
-    cost_matrix.append({'Tier':f'{t["rank"]} · {t["name"]}',**{q['name']:math.ceil(b*q['cost_multiplier']*loot_xp['identification_xp_multiplier'])for q in rarities['qualities']}})
+    cost_matrix.append({'Tier':f'{t["rank"]} · {t["name"]}',**{q['name']:identification_price(b,q) for q in rarities['qualities']}})
 pool_catalog=loot_pool_catalog(REPO/'TK3',PORTAL/'scripts/registry_metadata.json',loot_config,boss_rewards,dimensions)
 tier_names={tier['rank']:tier['name'] for tier in tiers}
 loot_band_rows=[
@@ -198,15 +275,24 @@ loot_band_rows=[
  for group in pool_catalog['levelGroups']
 ]
 fluid_rows=[{'XP fluid':label(k),'Fluid ID':k,'mB per vanilla XP point':number(v)}for k,v in machine['millibucketsPerXp'].items()]
-boss_rows=[{'Encounter':p['name'],'Loot tier':p['tier'],'Pool entries':len(p['items'])}for p in boss_rewards['pools']if p.get('enabled',True)]
+boss_rows=[{'Encounter':p['name'],'Loot tier':p['tier'],'Pool entries':len(p['items']),
+            'Rarity odds':'Miniboss' if p['id'] in progression['minibosses'] else 'Tier 7 boss pool' if p['tier']>=7 else 'Standard boss'}
+           for p in pool_catalog['bossPools']]
+equipment_count=len(pool_catalog['equipment'])
+salvage_cost=loot_xp['salvage_xp_base']
+salvage_fee=f'Salvaging costs {salvage_cost} vanilla XP point{"s" if salvage_cost!=1 else ""} per item.'
+if loot_xp['salvage_xp_per_tier'] or loot_xp['salvage_xp_per_rarity']:
+    salvage_fee=f'Salvaging costs {salvage_cost} + {loot_xp["salvage_xp_per_tier"]} × loot tier + {loot_xp["salvage_xp_per_rarity"]} × rarity index vanilla XP points per item. Common has index 0 and Mythic index 5.'
+if not loot_xp['salvage_costs_xp']:
+    salvage_fee='Salvaging is free.'
 dimension_rows=[{'Dimension':label(d['dimension']),'Local equipment families':', '.join(label(ns)for ns in d['item_namespaces']),
                  'Global equipment':'Included'if d['include_global_equipment']else 'Local pool only'}for d in dimensions['routes']]
 loot={
  'title':'Unidentified Loot',
  'summary':'Bring equipment discoveries home, reveal their identity and affixes, then keep, trade or salvage what you find.',
- 'equipmentEntries':len(loot_config['weapons']),
+ 'equipmentEntries':equipment_count,
  'tiers':tiers,
- 'rarities':rarities['qualities'],
+ 'rarities':[{k:v for k,v in q.items() if k not in ('weight','boss_weight')} for q in rarities['qualities']],
  'sections':[
    section('The appraisal loop',[
      'Find unidentified equipment in exploration loot or from eligible enemies. Its token carries the equipment category, loot tier, source and sealed roll information.',
@@ -215,27 +301,33 @@ loot={
      'Keep a useful find, trade it, or salvage unwanted identified gear. Discoveries fill your personal collection and pool previews help you plan future expeditions.'
    ]),
    section('Equipment discovery',[
-     f'Ordinary eligible hostile kills have a {number(drop["equipmentDropChance"]*100)}% equipment roll. Ordinary eligible chests have a {number(drop["chestEquipmentChance"]*100)}% equipment roll.',
-     f'Eligible dungeon chests also have a separate {number(features["dungeon_accessory_chance"]*100)}% accessory roll. Dedicated boss pools and authored dungeon rewards use their own reward rules.'
-   ]),
+     f'Eligible ordinary hostile kills have a {percentage(drop["equipmentDropChance"])} equipment roll.',
+     'Each eligible chest makes one draw. It can select equipment, a utility accessory or neither. An empty pool gives no item. Vanilla End City treasure uses a dedicated pool for players in the End.'
+   ],chest_rows),
    section('Tier, rarity and fighting style',[
      'Loot tier describes the equipment band. Rarity controls the quality of its roll. Neither is the weapon’s Epic Fight moveset or the production chapter used to craft machines.',
-     f'The equipment pools contain {len(loot_config["weapons"]):,} entries across eight tiers. Loot tiers range from 0 to 7; Common through Mythic are six separate rarity grades.',
+     f'The ordinary pools list {equipment_count:,} entries across tiers 0 to 7. Common through Mythic are six separate rarity grades.',
      'Tier bounds the relative affix roll band. The band is a quality range for attribute rolls, not a direct percentage increase to attack damage.'
    ],tier_rows),
    section('Ordinary loot follows encounter level',[
-     'For ordinary progression-aware equipment, effective source level is the lower of the encounter’s source level and your character ceiling, bounded to 1–100.',
-     'The following tier distribution is rolled at that effective level. The token is sealed when generated; postponing identification does not reroll its progression band.'
+     'Ordinary tier rolls use the enemy’s level for kills and your level for chests. The effective level cannot exceed your campaign ceiling or 100.',
+     'A chest generated without a recipient uses the Common starter roll of 75% tier 0 and 25% tier 1. Waiting to identify a sealed token keeps its original roll.'
    ],loot_band_rows),
    section('Rarity rolls',[
-     'The table shows the full-range chances. Ordinary equipment rolls among the grades allowed by your unlocked rarity ceiling.',
-     'Progression-aware boss rewards roll with boss weights. A roll above the recipient’s rarity ceiling is rolled again among the eligible grades using those weights.'
+     'Compare ordinary drops at levels 101–105 with standard boss drops. The following tables cover every character bracket and special pool.'
    ],rarity_rows),
-   section('Rarity ceilings','The active character ceiling determines the highest eligible ordinary rarity.',ceilings),
+   section('Ordinary rarity by level',[
+     'Your character level when you receive the drop determines its rarity odds. The campaign ceiling also limits eligible rarities. Prestige improves ordinary odds even though the tier roll stops scaling at 100.',
+     'These percentages apply after an eligible drop has been selected.'
+   ],ordinary_rows),
+   section('Special rarity rolls',[
+     'These sources use their own odds independently of ordinary rarity ceilings. A dedicated miniboss pool always uses miniboss odds. Other dedicated boss pools use tier 7 odds at tier 7 and standard boss odds below that.'
+   ],special_rows),
+   section('Rarity ceilings','Your campaign ceiling sets an upper limit. Check your character level for the grades that can actually roll.',ceilings),
    section('Identification prices',[
      'For affix-capable equipment and native jewellery, identification cost is the loot-tier base price multiplied by the rarity multiplier, rounded up to a whole vanilla XP point. Other compatibility items retain their base price.',
      'At the manual station, stored salvage credit reduces the bill before vanilla XP is charged. The table shows the full price before credit.',
-     f'A Rare Veteran item costs {math.ceil(base_costs["4"]*next(q["cost_multiplier"]for q in rarities["qualities"]if q["id"]=="rare")*loot_xp["identification_xp_multiplier"])} vanilla XP points: tier 4 base {base_costs["4"]} × Rare multiplier {number(next(q["cost_multiplier"]for q in rarities["qualities"]if q["id"]=="rare"))}.'
+     f'A Rare Veteran item costs {cost_matrix[4]["Rare"]} vanilla XP points before credit.'
    ],cost_matrix),
    section('Mechanical Identifier',[
      f'The Mechanical Identifier automates appraisal with an internal {machine["tankCapacity"]:,} mB tank and {machine["processingTicks"]} ticks of processing per item ({machine["processingTicks"]/20:g} seconds at 20 ticks per second).',
@@ -244,7 +336,7 @@ loot={
      'The machine waits when fluid is insufficient or output is blocked. It consumes the token and fluid when the prepared result completes. Rotational power is not a processing requirement.'
    ],fluid_rows),
    section('Salvaging',[
-     f'Salvaging identified equipment costs {loot_xp["salvage_xp_base"]} + {loot_xp["salvage_xp_per_tier"]} × loot tier + {loot_xp["salvage_xp_per_rarity"]} × rarity index vanilla XP points. Common has index 0 and Mythic index 5.',
+     salvage_fee,
      f'Base credit equals the rarity’s salvage base × (loot tier + 1). Credit is capped at {number(features["max_salvage_refund_fraction"]*100)}% of the identification price, rounded down. The cap is at least one credit for eligible gear with a positive identification price.',
      f'You receive the lower of the base credit and cap. Review your selected gear and the vanilla XP fee before confirming. Your character can store up to {features["max_salvage_credit"]:,} credit toward future manual identification.'
    ]),
@@ -274,4 +366,4 @@ destination=PORTAL/'src/data/mechanics.json';destination.parent.mkdir(parents=Tr
 destination.write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
 (destination.parent/'loot-pools.json').write_text(json.dumps(pool_catalog,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
 print(json.dumps({'mechanics':str(destination.relative_to(REPO)),'origins':len(origins),'titles':len(title_catalog),
-                  'loot_entries':len(loot_config['weapons']),'loot_tiers':len(tiers),'boss_pools':len(boss_rows)}))
+                  'loot_entries':equipment_count,'loot_tiers':len(tiers),'boss_pools':len(boss_rows)}))

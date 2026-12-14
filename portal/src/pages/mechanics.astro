@@ -64,7 +64,7 @@ const badgeStyle = (id: string) => {
       </div>
       <div class="level-ceilings">
         <h3>Campaign ceilings</h3>
-        <p>Your unlocked campaign ceiling determines your highest ordinary loot rarity.</p>
+        <p>Your campaign ceiling sets a rarity limit. Your character level also determines which grades can roll.</p>
         <ol class="ceiling-list">
           {ceilings.map((row: any) => <li><span>Level <strong>{row['Character ceiling']}</strong></span><span>{row['Highest ordinary rarity']}</span></li>)}
         </ol>
