@@ -19,7 +19,6 @@ const articleEntries = [
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
   ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
-  ['releases/1-1-3/','TNK3 1.1.3 preview · Steam, Shells & Crimson Rites','Update Log and patch notes. Steam Engine, Brass Machine, Gravel to Flint, Mechanical Press, Limestone, Millstone, Suspicious Rock, Nautilus Shells, milling byproducts, dyes, seeds, straw, Thaumaturge cultists, obelisks, Drygmy Henge, Unidentified Loot, Workshop, Spiral Abyss shield objectives, spell damage and Builder’s Brush.'],
   ['mechanics/#campaign-ceilings','Story level caps by chapter','Compare the 1.1.1 and 1.1.2 chapter unlocks, character level ceilings and prestige at 100–105.'],
   ['bosses/#ender-dragon','Ender Dragon fight · 1.1.2','Crystal Link, Sky Snare, Updraft, Wingbeat, Riftstorm, Shulker’s Call, Voidfire, Dragonfire, End Crystal waves, armor and the Dragon Egg.'],
   ['bosses/#crystal-link','Crystal Link and returning End Crystals','Interrupt the grounded dragon’s heal at half health. 1.1.2.'],
@@ -56,6 +55,7 @@ export function buildSearchDocuments(datasets, base) {
     if (release.version === '1.0.0') terms.push('From Towns & Kingdoms 2 to 3', 'Changes to progression, character systems, mods and equipment.');
     if (release.version === '1.0.3h1') terms.push('1.0.3 hotfix');
     if (release.version === '1.0.1') terms.push('Combat Punchy Curios Deepslate Vault');
+    if (release.version === '1.1.3') terms.push('Steam Engine, Brass Machine, Gravel to Flint, Mechanical Press, Limestone, Millstone, Suspicious Rock, Nautilus Shells, milling byproducts, dyes, seeds, straw, Thaumaturge cultists, obelisks, Drygmy Henge, Unidentified Loot, Workshop, Spiral Abyss shield objectives, spell damage and Builder’s Brush');
     add('Guides', release.notes.path, 'TNK3 ' + release.version + ' release notes', terms, base + release.notes.path, 'Update Log');
   }
   const tooltipCategories = {spell:'Spells',glyph:'Glyphs',enchantment:'Enchantments'};

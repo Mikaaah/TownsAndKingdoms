@@ -186,8 +186,22 @@ export const RELEASE_1_1_2 = {
   javaVersion: 21,
 } as const;
 
+export const RELEASE_1_1_3 = {
+  version: '1.1.3',
+  date: '2026-12-17',
+  title: 'Steam, Shells & Crimson Rites',
+  summary: 'Build a Steam Engine in the Brass chapter, turn gravel into Flint and mill Limestone for a renewable supply of Nautilus Shells. Crimson cultists can drop their research book again.',
+  notes: { path: 'releases/1-1-3/', label: 'Read the patch notes' },
+  clientDownload: null,
+  serverDownload: null,
+  minecraftVersion: '1.21.1',
+  neoforgeVersion: '21.1.267',
+  javaVersion: 21,
+} as const;
+
 // Keep the newest changelog first. Only link specific files once their IDs are verified.
 export const RELEASES = [
+  RELEASE_1_1_3,
   RELEASE_1_1_2,
   ...PATCH_RELEASES,
   RELEASE_1_0_3_H1,
