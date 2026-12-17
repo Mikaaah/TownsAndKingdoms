@@ -174,6 +174,23 @@ test('release history starts with The Dragon Returns and links only verified fil
   log.window.close();
 });
 
+test('1.1.3 preview links from the Update Log without replacing the public release', () => {
+  const url = '/TownsAndKingdoms/releases/1-1-3/';
+  const log = new JSDOM(route('releases'));
+  const notes = new JSDOM(route('releases/1-1-3'));
+  const main = notes.window.document.querySelector('main');
+  assert.equal(log.window.document.querySelector('main aside a').getAttribute('href'), url);
+  assert.equal(log.window.document.querySelector('main article').id, 'v1-1-2');
+  assert.match(main.querySelector('.eyebrow').textContent, /1\.1\.3 · Preview/);
+  assert.equal(main.querySelector('.release-back').getAttribute('href'), '/TownsAndKingdoms/releases/');
+  assert.ok(main.querySelector('a[href="/TownsAndKingdoms/releases/1-1-2/"]'));
+  assert.ok(!main.querySelector('a[href*="/modpacks/towns-kingdoms/files/"]'));
+  const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
+  assert.equal(search.filter(doc => doc.url === url).length, 1);
+  log.window.close();
+  notes.window.close();
+});
+
 test('searching an exact dotted pack version puts its own notes first', async () => {
   const docs = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
   const client = { postMessage(response) { this.response = response; } };
@@ -184,7 +201,7 @@ test('searching an exact dotted pack version puts its own notes first', async ()
     await import('../src/scripts/search.worker.js');
     await client.onmessage({ data: { type: 'init', base: '/TownsAndKingdoms/' } });
     assert.equal(client.response.type, 'ready');
-    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2']) {
+    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2', '1.1.3']) {
       await client.onmessage({ data: { type: 'search', query: version } });
       assert.ok(client.response.items[0].name.startsWith('TNK3 ' + version + ' '), version);
     }

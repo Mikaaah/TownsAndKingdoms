@@ -1,0 +1,98 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { RELEASE_LOG_PATH, RELEASE_PATH, PACK_VERSION, formatReleaseDate } from '../../data/release';
+import { href } from '../../lib/data';
+
+const updated = '2026-12-17';
+const title = 'Steam, Shells & Crimson Rites';
+const summary = 'Build a Steam Engine in the Brass chapter, turn gravel into Flint and mill Limestone for a renewable supply of Nautilus Shells. Crimson cultists can drop their research book again.';
+---
+<Layout title={`Version 1.1.3 preview · ${title}`} description={summary}>
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <p class="eyebrow">Beyond the Forge 1.1.3 · Preview · Updated <time datetime={updated}>{formatReleaseDate(updated)}</time></p>
+  <h1>{title}</h1>
+  <p class="intro">{summary}</p>
+  <div class="prose">
+    <p>These are the planned changes for 1.1.3. The current public pack is <a href={href(RELEASE_PATH)}>version {PACK_VERSION}</a>.</p>
+
+    <section id="steam-and-flint">
+      <h2>Earlier steam power and renewable Flint</h2>
+      <p>You can switch from water wheels to steam in <strong>Chapter IV</strong>. The Steam Engine now takes a Brass Machine in place of the Light Engineering Machine. Add one Gold Sheet, one Andesite Alloy and one Block of Copper to finish the recipe.</p>
+      <p>A <strong>Mechanical Press over a Basin</strong> turns two blocks of Gravel into one Flint every time. No heat or fluid is needed. The Flint quest now shows how to set up the press and filter the Basin for Flint.</p>
+    </section>
+
+    <section id="nautilus-shells">
+      <h2>Nautilus Shells from Limestone</h2>
+      <p>Put Limestone through a <strong>Millstone</strong>. Alongside Calcium Rich Powder, each block has a <strong>10% chance</strong> to give you a Suspicious Rock. Choose how to process the rock depending on what you’ve built.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Chance of a Nautilus Shell from one Suspicious Rock</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Shell chance</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bulk Washing with an Encased Fan and water</th><td>5%</td></tr>
+            <tr><th scope="row">Conduit Channeling</th><td>50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Keep a separate line for <strong>Crushing Wheels</strong>. They still process Limestone into Nitrate and Lead Nuggets for Create Nuclear. Only the Millstone gives you Suspicious Rocks.</p>
+    </section>
+
+    <section id="milling">
+      <h2>Millstone byproducts are back</h2>
+      <p>The Millstone can produce byproducts again in <strong>70 recipes</strong>, each at its original chance. If you already automate these recipes, leave room for the returning items in your output storage.</p>
+      <ul>
+        <li><strong>63 dye recipes</strong> can give extra colors again. Allium gives Magenta Dye and can also yield Purple or Pink Dye. The Saguaro Cactus Flower has a single recipe even when Create uses its old name.</li>
+        <li><strong>Five recipes return seeds.</strong> Wheat, Ferns and Large Ferns can give Wheat Seeds. Beetroot and Flax can each return their own seeds.</li>
+        <li><strong>Two rice recipes return Straw.</strong> A Rice Panicle gives one Straw alongside the rice. Wild Rice has a 50% chance to give one Straw.</li>
+      </ul>
+    </section>
+
+    <section id="crimson-rites">
+      <h2>Crimson Rites and cultist gear</h2>
+      <p><a href="https://www.curseforge.com/minecraft/mc-mods/unidentified-loot-a-towns-kingdoms-mod/files/10382653">Unidentified Loot 1.1.9</a> fixes a filter that treated all seven Thaumaturge research curiosities as accessories. When you kill a cultist, <strong>Crimson Rites</strong> can drop again. Ranger Captains give you the best chance.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Chance of Crimson Rites per cultist you kill</caption>
+          <thead><tr><th scope="col">Cultist</th><th scope="col">No Looting</th><th scope="col">Looting V</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Knight, Cleric or Ranger</th><td>1.25%</td><td>6.25%</td></tr>
+            <tr><th scope="row">Ranger Captain</th><td>10%</td><td>15%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>New cultists, including obelisk guards, spawn with their intended armor and weapons. The same fix restores gear for trial chamber mobs. Existing mobs keep their saved equipment.</p>
+    </section>
+
+    <section id="drygmy">
+      <h2>Drygmy Henge rewards</h2>
+      <p>Each Drygmy Henge has one chance per completed cycle to produce unidentified gear from an ordinary hostile mob in an Ars Nouveau Containment Jar. The default chance is <strong>0.5%</strong>. Adding jars changes which mob the Henge can pick, but the chance stays the same.</p>
+      <p>The captured mob’s saved level determines the gear, up to level 100. Bosses and minibosses are excluded. The bonus grants no combat XP or kill credit.</p>
+    </section>
+
+    <section id="workshop">
+      <h2>Shields, spells and the Builder’s Brush</h2>
+      <p><a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-workshop/files/10382115">Workshop 1.1.16</a> includes the Spiral Abyss shield fix and two further changes.</p>
+      <ul>
+        <li>Fully blocking a qualifying melee hit or projectile counts toward the Spiral Abyss shield objective, even at zero damage. You keep your progress. Earlier blocks won’t count retroactively.</li>
+        <li>Player spells deal more damage to armored enemies. On supported Cataclysm and Legendary Monsters bosses, the limit per spell hit scales with maximum health. Boss phases and range checks still apply. Melee, PvP and enemy spells are unchanged.</li>
+        <li>The nine material slots on the Builder’s Brush now line up with the wooden palette.</li>
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .release-back { margin-bottom: 20px; }
+  .table-wrap { margin: 18px 0; }
+  .prose .table-wrap table { min-width: 0; margin: 0; border: 0; }
+  caption { text-align: left; padding: 12px 16px; font-weight: 550; }
+  td { font-variant-numeric: tabular-nums; vertical-align: middle; }
+  th[scope="row"] { font-weight: 400; text-transform: none; letter-spacing: normal; font-size: 14px; color: var(--text); background: transparent; border-top: 1px solid var(--border-soft); }
+  @media (max-width: 600px) {
+    td, th, caption { padding: 10px 8px; }
+    th[scope="col"] { letter-spacing: normal; }
+  }
+</style>

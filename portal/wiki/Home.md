@@ -6,6 +6,6 @@ The handbook has the current guides, progression chapters, and references for To
 
 [Update Log](https://mikaaah.github.io/TownsAndKingdoms/releases/) · [Dedicated server guide](https://mikaaah.github.io/TownsAndKingdoms/guides/server-setup/)
 
-[1.1.2 release notes](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-2/) · [1.1.1 release notes](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-1/) · [Ender Dragon guide](https://mikaaah.github.io/TownsAndKingdoms/bosses/#ender-dragon)
+[1.1.3 preview](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-3/) · [1.1.2 release notes](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-2/) · [1.1.1 release notes](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-1/) · [Ender Dragon guide](https://mikaaah.github.io/TownsAndKingdoms/bosses/#ender-dragon)
 
 [Chapter questlines](https://mikaaah.github.io/TownsAndKingdoms/chapters/)

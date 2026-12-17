@@ -2,6 +2,7 @@
 
 - [Overview](https://mikaaah.github.io/TownsAndKingdoms/)
 - [Update Log](https://mikaaah.github.io/TownsAndKingdoms/releases/)
+  - [1.1.3 preview](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-3/)
   - [1.1.2 release notes](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-2/)
   - [1.1.1 release notes](https://mikaaah.github.io/TownsAndKingdoms/releases/1-1-1/)
 - [Getting Started](https://mikaaah.github.io/TownsAndKingdoms/guides/)
