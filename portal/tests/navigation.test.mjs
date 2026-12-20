@@ -13,10 +13,10 @@ test('navigation exposes the feature, custom-mod and community routes',()=>{
  const links=new Set(Array.from(dom.window.document.querySelectorAll('#site-sidebar a')).map(a=>a.getAttribute('href')));
  for(const page of ['features/','releases/','custom-mods/','servers/','guides/server-setup/','discord/','support/','faq/'])assert(links.has('/TownsAndKingdoms/'+page),page);
  const pagesByGroup = {
-  Character: ['guides/epic-fight','weapons','loot','mechanics'],
+  Character: ['guides/epic-fight','weapons','loot','loot/affixes','mechanics'],
   Practical: ['recipes','mods','custom-mods','tutorials','guides/player-shops'],
   World: ['bosses','dungeons','dimensions'],
-  Tools: ['skills'],
+  Tools: ['skills','gear'],
  };
  for(const [group,pages] of Object.entries(pagesByGroup)){
   const nav=dom.window.document.querySelector(`#site-sidebar nav[aria-label="${group}"]`);

@@ -15,6 +15,8 @@
 - [Build Guides](https://mikaaah.github.io/TownsAndKingdoms/tutorials/)
 - [Epic Fight](https://mikaaah.github.io/TownsAndKingdoms/guides/epic-fight/)
 - [Loot & Appraisal](https://mikaaah.github.io/TownsAndKingdoms/loot/)
+- [TNK Loot affix guide](https://mikaaah.github.io/TownsAndKingdoms/loot/affixes/)
+- [Gear builder](https://mikaaah.github.io/TownsAndKingdoms/gear/)
 - [Boss Encounters](https://mikaaah.github.io/TownsAndKingdoms/bosses/)
 - [Servers](https://mikaaah.github.io/TownsAndKingdoms/servers/)
 - [Manage a server](https://mikaaah.github.io/TownsAndKingdoms/guides/server-setup/)

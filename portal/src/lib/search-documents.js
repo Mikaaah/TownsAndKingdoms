@@ -1,3 +1,5 @@
+import { affixes, categories, types as affixTypes } from '../scripts/gear-rolls.mjs';
+
 const clean = value => Array.isArray(value) ? value.map(clean).join(' ') : value && typeof value === 'object' ? Object.values(value).map(clean).join(' ') : String(value ?? '').replace(/<[^>]+>/g,' ').replace(/§./g,'');
 const words = value => String(value || '').split(':').pop().replace(/[_/]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const guideEntries = [
@@ -30,6 +32,8 @@ const articleEntries = [
   ['guides/server-setup/#settings','Customize server settings','Whitelist, difficulty, view distance, simulation distance, permissions, FTB Essentials and teleport cooldowns.'],
   ['guides/player-shops/','Player shops','Shop Teleporter, Trading Hub, market, Create shops, Table Cloth, Stock Ticker and selling items.'],
   ['loot/pools/','Unidentified Loot pool catalog','Loot per item, tier, enemy level group, dimension and boss drops.'],
+  ['loot/affixes/','Affix guide','TNKLoot, Unidentified Loot affixes, item tiers, rarity, crit chance, stat ranges, abilities, effects, boss signatures, Curios and Perfect rolls.'],
+  ['gear/','Gear builder','Equipment planner for armor, weapons, Curios, affixes, enchantments, sockets and gems.'],
   ['servers/','Official and public servers','Official Server button, hub, EU and US regions, community rules, and public servers via BisectHosting.'],
   ['discord/','Discord community','Official invite, community, support and announcements.'],
   ['support/','Report a bug or suggest a feature','Issue reports, reproduction steps, crash reports and log submission.'],
@@ -50,6 +54,12 @@ export function buildSearchDocuments(datasets, base) {
   for(const n of skills.nodes||[])add('Skills',n.id,n.title,n.description,base+'skills/#node='+encodeURIComponent(n.id),n.branch+' · '+n.cost+' point'+(n.cost===1?'':'s'));
   for(const [id,title,description]of guideEntries)add('Guides',id,title,description,base+'guides/#'+id,'Practical handbook');
   for(const [route,title,description]of articleEntries)add('Guides',route,title,description,base+route,'Official handbook');
+  for(const a of affixes) {
+    const type = affixTypes[a.type];
+    const source = a.kind === 'imbued_spell_trigger' ? words(a.id.split('/').at(-1))
+      : categories[a.categories[0]] + (a.categories.length > 1 ? ' +' + (a.categories.length - 1) : '');
+    add('Affixes',a.id,a.name,[a.suffix,a.label,a.group,type],base+'loot/affixes/?affix='+encodeURIComponent(a.id),a.label+' · '+source);
+  }
   for (const release of datasets.releases || []) {
     const terms = [release.title, release.date, release.summary, release.sections || []];
     if (release.version === '1.0.0') terms.push('From Towns & Kingdoms 2 to 3', 'Changes to progression, character systems, mods and equipment.');

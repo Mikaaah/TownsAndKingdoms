@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { href } from '../../lib/data';
+import { affixes, categories, rarities, tiers, fits } from '../../scripts/gear-rolls.mjs';
+import '../../styles/affixes.css';
+
+const counts = [
+  ['', 'All'], ['stat', 'Stats'], ['basic_effect', 'Effects'],
+  ['ability', 'Abilities'], ['boss', 'Boss signatures'], ['curio', 'Curios'],
+];
+---
+<Layout title="Affix guide" description="Look up Unidentified Loot affixes by gear type, loot tier and rarity. Compare stat ranges, effects, abilities, boss signatures and Curio bonuses." wide>
+  <article class="af" data-affix-guide data-base={href()}>
+    <p class="eyebrow"><a href={href('loot/')}>Loot &amp; Appraisal</a> / Unidentified Loot 1.2.1</p>
+    <div class="af-heading">
+      <h1>Affix guide</h1>
+      <a class="button button-primary" href={href('gear/')} data-builder><Icon name="sword"/> Gear builder</a>
+    </div>
+    <p class="intro">Gear type and rarity decide which affixes can roll. Loot tier sets how strong each roll can be.</p>
+
+    <section class="af-controls" aria-label="Affix filters">
+      <div class="af-pickers">
+        <img data-gear-art src={href('media/weapons/minecraft/diamond_sword.png')} width="48" height="48" alt=""/>
+        <label>Gear type
+          <select data-gear disabled>
+            <option value="">All gear</option>
+            {Object.entries(categories).filter(([id]) => id !== 'apotheosis:none').map(([id, label]) =>
+              <option value={id} selected={id === 'apotheosis:melee_weapon'}>{label}</option>)}
+            <option value="apotheosis:none">No affix pool</option>
+          </select>
+          <Icon name="chevron-right" size={16}/>
+        </label>
+        <label>Loot tier
+          <select data-tier disabled>
+            {tiers.map(t => <option value={t.rank} selected={t.rank === 7}>T{t.rank} · {t.name}</option>)}
+          </select>
+          <Icon name="chevron-right" size={16}/>
+        </label>
+        <label class="af-search">Find an affix or item
+          <span><Icon name="search" size={17}/><input type="search" data-search maxlength="100" placeholder="Crit chance, Hawk-Eyed, katana…" autocomplete="off" disabled /></span>
+        </label>
+      </div>
+      <div data-matches class="af-matches" hidden></div>
+      <div data-item class="af-item" hidden></div>
+      <label class="af-conditional" hidden><input type="checkbox" data-conditional /> Include rolls that require additional spell power or school affinity</label>
+      <div class="af-rarities" role="group" aria-label="Rarity">
+        {rarities.map(r => <button type="button" class={'af-' + r.id} data-rarity={r.id} aria-pressed={r.id === 'mythic' ? 'true' : 'false'} disabled>
+          <i aria-hidden="true"></i>{r.name}
+        </button>)}
+      </div>
+      <div class="af-slots" data-slots></div>
+    </section>
+
+    <section aria-label="Affix results">
+      <div class="af-filters">
+        <div class="af-types" role="group" aria-label="Affix type">
+          {counts.map(([id, title]) => <button type="button" data-type={id} aria-pressed={id ? 'false' : 'true'} hidden={!!id} disabled>{title} <span></span></button>)}
+        </div>
+        <button type="button" data-reset disabled>Reset filters</button>
+      </div>
+      <div class="af-meta">
+        <span role="status" data-count></span>
+        <span>Open a row to compare all eight tiers.</span>
+      </div>
+      <div data-list class="af-list">
+        <div class="af-columns af-grid" aria-hidden="true">
+          <span>Affix</span><span>Bonus</span><span>Rarities</span><span data-range-title>Tier 7 roll</span>
+        </div>
+        <div data-rows></div>
+      </div>
+      <div class="af-empty" data-empty hidden></div>
+      <noscript>
+        <p>Enable JavaScript for filters and tier ranges. This list shows all eligible gear and rarities.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Affix</th><th>Bonus</th><th>Gear and rarities</th></tr></thead>
+            <tbody>{affixes.map(a => <tr><td>{a.name}</td><td>{a.label}</td>
+              <td>{a.categories.map(id => <div>{categories[id]} · {rarities.filter(r => fits(a,id,r.id)).map(r => r.name).join(', ')}</div>)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </noscript>
+      <template data-row>
+        <details class="af-row">
+          <summary class="af-grid">
+            <span class="af-name"><strong></strong><small></small></span>
+            <span class="af-label"></span>
+            <span class="af-scale"></span>
+            <strong class="af-roll"></strong>
+            <Icon name="chevron-right" size={16}/>
+          </summary>
+          <div class="af-body"></div>
+        </details>
+      </template>
+    </section>
+
+    <section class="af-info" aria-label="How rolls work">
+      <h2>Reading a roll</h2>
+      <p>Check the token’s tier first. A <strong>Tier 7 · Legendary</strong> token can reveal a different rarity, including Mythic. Choose the rarity shown on the identified item to see its available stats, effects, abilities and natural sockets.</p>
+      <p>Ordinary encounters cap rarity at Rare for levels 1–10, Epic for 11–30 and Legendary for 31–50. Mythic becomes available at level 51 if your progression allows it. Bosses and special rewards can follow different rules.</p>
+      <p>Each affix takes one slot of its type. Some bonuses exclude each other or need a specific item. For spell rolls, check the item’s spell power and school. Imbuing a spell alone doesn’t grant affinity. Boss signatures come from eligible boss rewards. Identified Curios get one smaller stat and keep their built-in effects.</p>
+      <p><strong class="af-perfect">Perfect</strong> means every scored affix reached its highest step for that tier. The listed chance applies once per eligible full roll. Adding an enchantment or a socket does not increase that percentage.</p>
+      <div class="button-row">
+        <a class="button" href={href('loot/pools/')}><Icon name="layers"/> Find an item’s source</a>
+        <a class="button" href={href('loot/')}><Icon name="box"/> Identification costs</a>
+      </div>
+    </section>
+  </article>
+  <script>import '../../scripts/affix-guide.js';</script>
+</Layout>

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { href } from '../lib/data';
+import '../styles/gear.css';
+---
+<Layout title="Gear builder" description="Plan and share a Towns & Kingdoms loadout. Equip weapons, armor and Curios, tune affix rolls, add enchantments and socket gems." wide>
+  <article class="gb" data-builder-base={href()}>
+    <p class="eyebrow">Tools / Equipment</p>
+    <div class="gb-head">
+      <h1>Gear builder</h1>
+      <nav aria-label="Related pages"><a href={href('loot/affixes/')}>Affix guide</a> · <a href={href('skills/')}>Skilltree planner</a></nav>
+    </div>
+    <p class="intro">Pick a slot to change your gear, adjust its rolls and see your combined bonuses.</p>
+    <div class="gb-tools" role="group" aria-label="Manage build">
+      <input id="gb-name" aria-label="Build name" placeholder="Name your build" maxlength="55" />
+      <button data-do="new">New</button>
+      <button data-do="undo" disabled>Undo</button>
+      <button data-do="load">Load</button>
+      <button data-do="save">Save</button>
+      <button data-do="share" class="gb-primary">Copy link</button>
+    </div>
+    <div class="gb-grid">
+      <section class="gb-character gb-panel" aria-label="Equipped items">
+        <div class="gb-stage">
+          <div class="gb-model">
+            <canvas id="gb-preview" role="img" aria-label="3D preview of Mikaaah wearing your gear"></canvas>
+          </div>
+          <div id="gb-armor" class="gb-rail"></div>
+          <div id="gb-hands" class="gb-rail"></div>
+          <div class="gb-orbit">
+            <button data-do="left" aria-label="Rotate left">↶</button>
+            <button data-do="front" title="Reset view">Mikaaah</button>
+            <button data-do="right" aria-label="Rotate right">↷</button>
+          </div>
+        </div>
+        <div class="gb-accessories">
+          <div class="gb-line"><h2>Accessories</h2><button data-do="accessory">+ Add Curio</button></div>
+          <div id="gb-curios"></div>
+          <div id="gb-alerts"></div>
+        </div>
+      </section>
+      <section class="gb-panel gb-editor" id="gb-editor" aria-label="Item editor">
+        <p>Loading equipment…</p>
+        <noscript>Enable JavaScript to edit equipment and preview your build.</noscript>
+      </section>
+      <section class="gb-total gb-panel">
+        <h2>Affix &amp; gem totals</h2>
+        <div id="gb-stats"></div>
+        <p>Includes numeric bonuses on selected gear. Base stats, enchantments and triggered effects are separate. Slot and combat conditions still apply.</p>
+        <details><summary>All equipped items</summary><div id="gb-list"></div></details>
+      </section>
+    </div>
+    <div class="gb-notes">
+      <strong>Planning notes</strong>
+      <p>Drag Mikaaah to rotate the slim model. Some custom armor shapes are approximate. Accessories count towards bonuses and stay hidden on the model.</p>
+      <p>Based on Unidentified Loot 1.2.1 in Towns &amp; Kingdoms 3. Check <a href={href('loot/pools/')}>loot sources</a> and <a href={href('loot/')}>rarity odds</a> for your level. You can also model gear after reforging.</p>
+    </div>
+    <dialog id="gb-dialog" aria-labelledby="gb-title">
+      <div class="gb-line"><h2 id="gb-title"></h2><button data-do="close" aria-label="Close dialog">×</button></div>
+      <div id="gb-find"><input type="search" id="gb-search" aria-label="Search choices" autocomplete="off" placeholder="Search…" /><select id="gb-filter" aria-label="Filter choices"></select></div>
+      <div id="gb-count" aria-live="polite"></div>
+      <div id="gb-results"></div>
+    </dialog>
+    <div role="status" id="gb-message"></div>
+  </article>
+  <script>import '../scripts/gear-ui.js';</script>
+</Layout>
