@@ -1,0 +1,89 @@
+---
+import Icon from '../../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { CURSEFORGE_FILES, RELEASE_1_2_0, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
+import { href } from '../../lib/data';
+
+const { version, title, date, summary, clientDownload, serverDownload, minecraftVersion, neoforgeVersion } = RELEASE_1_2_0;
+---
+<Layout title={`Version ${version} · ${title}`} description={summary}>
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <p class="eyebrow">Beyond the Forge {version} · <time datetime={date}>{formatReleaseDate(date)}</time></p>
+  <h1>{title}</h1>
+  <p class="intro">{summary}</p>
+  <p>Minecraft {minecraftVersion} · NeoForge {neoforgeVersion}</p>
+  <div class="button-row">
+    <a class="button button-primary" href={clientDownload ?? CURSEFORGE_FILES}>{clientDownload ? 'Download the client' : 'Browse CurseForge files'}</a>
+    {serverDownload && <a class="button" href={serverDownload}>Download the server</a>}
+  </div>
+  <div class="prose">
+    <section id="quality">
+      <h2>What makes an item Perfect?</h2>
+      <p>Two Mythic swords can have the same affixes but very different rolls. <strong>Quality</strong> shows how close those rolls came to the best values possible for the item’s tier and rarity. When every affix that counts toward Quality reaches its maximum, the item earns a <strong>Perfect</strong> name with a gold-to-violet gradient.</p>
+      <p>TNK Unidentified Loot expands the pool of possible rolls at every rarity.</p>
+      <ul>
+        <li><strong>Common through Mythic</strong> each gain 30 new stat affixes across six groups.</li>
+        <li><strong>Rare and above</strong> can roll 12 new effects.</li>
+        <li><strong>Legendary and Mythic</strong> can also roll seven new abilities.</li>
+        <li><strong>Mythic weapons</strong> can roll critical hit chance and critical hit damage together.</li>
+      </ul>
+    </section>
+
+    <section id="tooltips">
+      <h2>Compare your gear</h2>
+      <p>Equipment tooltips group stats, affixes, enchantments and sockets. Supported weapons also show their fighting style and whether they suit one-handed, two-handed or dual-wield combat.</p>
+      <ul>
+        <li>Hold <strong>Shift</strong> to inspect individual rolls.</li>
+        <li>Hold <strong>Alt</strong> to see the original tooltip.</li>
+        <li>Use <strong>Page Up</strong> and <strong>Page Down</strong> to scroll through longer tooltips.</li>
+      </ul>
+      <p>Plain crafted gear gets a cyan <strong>Crafted</strong> label. Loot without affixes appears as <strong>Common</strong>. Eligible Simply Swords uniques found in chests now go through identification and keep their original weapon type and awakening data.</p>
+    </section>
+
+    <section id="accessories">
+      <h2>Artifacts and Curios</h2>
+      <p>Both the Identifier and Mechanical Identifier could give an accessory a name and rarity while leaving its affix empty. Newly identified accessories now keep their built-in abilities and roll one of eight bonuses. They no longer roll random gem sockets.</p>
+      <p><strong>Missing a roll on an older accessory?</strong> Eligible items in your inventory repair automatically when you log in. If the item is in storage, move it into your inventory and close the container. Existing rolls stay intact.</p>
+    </section>
+
+    <section id="drygmy">
+      <h2>Unidentified gear from Drygmy Henges</h2>
+      <p>Each Drygmy Henge gets one chance per completed cycle to produce unidentified gear from a hostile mob in an Ars Nouveau Containment Jar. The roll uses the captured mob’s saved level, up to level 100. A level 100 capture still rolls level 100 loot when a lower-level player is nearby.</p>
+      <p>Extra jars give the Henge more mobs to choose from without increasing the drop chance. Bosses and minibosses are excluded.</p>
+    </section>
+
+    <section id="fixes">
+      <h2>Crimson Rites, Spiral Abyss and Workshop fixes</h2>
+      <ul>
+        <li><strong>Crimson Rites</strong> can drop when you kill a Thaumaturge cultist. Looting applies as usual. All seven research curiosities drop as their original items.</li>
+        <li>Newly spawned cultists, including obelisk guards, receive their intended armor and weapons. Existing mobs keep their saved equipment.</li>
+        <li><strong>Spiral Abyss</strong> shield objectives count fully blocked melee hits and projectiles, even at zero damage. Existing progress carries over. Earlier blocks won’t count retroactively.</li>
+        <li><strong>TNK Workshop</strong> fixes the textures on the nine material slots so they line up with the wooden palette on the Builder’s Brush.</li>
+      </ul>
+    </section>
+
+    <section id="mods">
+      <h2>Added and updated mods</h2>
+      <p><strong>Added</strong></p>
+      <ul>
+        <li><a href="https://www.curseforge.com/minecraft/mc-mods/reliquified-l-ender-s-cataclysm">Reliquified L_Ender's Cataclysm</a> adds relics inspired by Cataclysm bosses.</li>
+        <li><a href="https://www.curseforge.com/minecraft/mc-mods/reliquified-l-ender-s-cataclysm-new-relics-fix">Reliquified L_Ender's Cataclysm – New Relics Fix</a> lets the add-on work with newer versions of Relics.</li>
+      </ul>
+      <p><strong>Updated</strong></p>
+      <ul>
+        <li>TNK Workshop</li>
+        <li>TNK Unidentified Loot</li>
+        <li>Relics</li>
+        <li>Ars 'n Spells</li>
+        <li>Apotheosis x Iron's Spellbooks Compat</li>
+        <li>Epic Fight: Weapons of Miracles Expansion (WoM Plus)</li>
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .release-back { margin-bottom: 20px; }
+</style>

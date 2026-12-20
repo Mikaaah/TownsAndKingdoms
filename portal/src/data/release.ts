@@ -199,8 +199,22 @@ export const RELEASE_1_1_3 = {
   javaVersion: 21,
 } as const;
 
+export const RELEASE_1_2_0 = {
+  version: '1.2.0',
+  date: '2026-12-20',
+  title: 'The Equipment Quality Update',
+  summary: 'How close did your gear come to a perfect roll? Hold Shift to check each affix. Every rarity gains 30 new stat affixes, and Mythic weapons can roll both critical hit chance and critical hit damage.',
+  notes: { path: 'releases/1-2-0/', label: 'Read the patch notes' },
+  clientDownload: null,
+  serverDownload: null,
+  minecraftVersion: '1.21.1',
+  neoforgeVersion: '21.1.267',
+  javaVersion: 21,
+} as const;
+
 // Keep the newest changelog first. Only link specific files once their IDs are verified.
 export const RELEASES = [
+  RELEASE_1_2_0,
   RELEASE_1_1_3,
   RELEASE_1_1_2,
   ...PATCH_RELEASES,

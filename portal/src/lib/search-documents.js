@@ -56,6 +56,7 @@ export function buildSearchDocuments(datasets, base) {
     if (release.version === '1.0.3h1') terms.push('1.0.3 hotfix');
     if (release.version === '1.0.1') terms.push('Combat Punchy Curios Deepslate Vault');
     if (release.version === '1.1.3') terms.push('Steam Engine, Brass Machine, Gravel to Flint, Mechanical Press, Limestone, Millstone, Suspicious Rock, Nautilus Shells, milling byproducts, dyes, seeds, straw, Thaumaturge cultists, obelisks, Drygmy Henge, Unidentified Loot, Workshop, Spiral Abyss shield objectives, spell damage and Builder’s Brush');
+    if (release.version === '1.2.0') terms.push('Unidentified Loot, Perfect gear, quality percentage, affix rolls, crit chance, crit damage, Shift, Alt, Simply Swords, Artifacts, Curios, Mechanical Identifier, Drygmy Henge, Containment Jar, Crimson Rites, Spiral Abyss shield, Workshop, Builder’s Brush, Reliquified, Cataclysm, Relics, Ars, Apotheosis, Iron’s Spellbooks, Epic Fight, WoM Plus');
     add('Guides', release.notes.path, 'TNK3 ' + release.version + ' release notes', terms, base + release.notes.path, 'Update Log');
   }
   const tooltipCategories = {spell:'Spells',glyph:'Glyphs',enchantment:'Enchantments'};

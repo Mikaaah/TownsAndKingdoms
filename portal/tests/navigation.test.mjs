@@ -127,8 +127,9 @@ test('Nether and End cards open their own exploration sections', () => {
  dom.window.close();
 });
 
-test('release history starts with Steam, Shells & Crimson Rites and links only verified files', () => {
+test('release history starts with The Equipment Quality Update and links only verified files', () => {
   const versions = [
+    ['1.2.0', '2026-12-20', 'all', null],
     ['1.1.3', '2026-12-17', 'all', null],
     ['1.1.2', '2026-12-14', 'all', null],
     ['1.1.1', '2026-12-13', '10270980', null],
@@ -150,7 +151,7 @@ test('release history starts with Steam, Shells & Crimson Rites and links only v
     const [notes, ...files] = article.querySelectorAll('.release-links a');
     assert.deepEqual(files.map(a => a.href.split('/').pop()), [client, server].filter(Boolean));
     assert.ok(search.some(doc => doc.url === notes.href && doc.name.includes(version)), version);
-    if (index >= 5) continue;
+    if (index >= 6) continue;
     const page = new JSDOM(route(notes.href.split('/TownsAndKingdoms/')[1].slice(0, -1)));
     const main = page.window.document.querySelector('main');
     assert.ok(main.querySelectorAll('section h2').length >= 3);
@@ -163,8 +164,9 @@ test('release history starts with Steam, Shells & Crimson Rites and links only v
     assert.deepEqual([...main.querySelectorAll('.button-row a')].map(a => a.href), files.map(a => a.href));
     page.window.close();
   }
-  assert.match(published[0].querySelector('h2').textContent, /1\.1\.3 · Steam, Shells & Crimson Rites/);
-  assert.match(published[1].querySelector('h2').textContent, /1\.1\.2 · The Dragon Returns/);
+  assert.match(published[0].querySelector('h2').textContent, /1\.2\.0 · The Equipment Quality Update/);
+  assert.match(published[1].querySelector('h2').textContent, /1\.1\.3 · Steam, Shells & Crimson Rites/);
+  assert.match(published[2].querySelector('h2').textContent, /1\.1\.2 · The Dragon Returns/);
   assert.equal(search.filter(doc => doc.url.endsWith('/releases/1-1-2/')).length, 1);
   assert.doesNotMatch(JSON.stringify(search), /1\.1\.2 preview/i);
   for (const routeName of ['releases', 'releases/1-1-2', 'bosses', 'mechanics', 'guides/server-setup']) {
@@ -176,7 +178,29 @@ test('release history starts with Steam, Shells & Crimson Rites and links only v
   log.window.close();
 });
 
-test('1.1.3 is the current release in the handbook and search', () => {
+test('1.2.0 is the current release in the handbook and search', () => {
+  const url = '/TownsAndKingdoms/releases/1-2-0/';
+  const notes = new JSDOM(route('releases/1-2-0'));
+  const main = notes.window.document.querySelector('main');
+  assert.match(main.querySelector('.eyebrow').textContent, /1\.2\.0 · 20 December 2026/);
+  assert.doesNotMatch(notes.window.document.title + main.textContent, /preview|planned changes/i);
+  assert.equal(main.querySelector('.release-back').getAttribute('href'), '/TownsAndKingdoms/releases/');
+  assert.match(main.querySelector('#quality').textContent, /Perfect/);
+  assert.match(main.querySelector('#tooltips').textContent, /Shift/);
+  assert.equal(main.querySelectorAll('#mods ul:first-of-type li').length, 2);
+  assert.equal(main.querySelectorAll('#mods ul:last-of-type li').length, 6);
+  assert.doesNotMatch(main.textContent, /Simply Tooltips/i);
+  const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
+  assert.deepEqual(search.filter(doc => doc.url === url).map(doc => doc.name), ['TNK3 1.2.0 release notes']);
+  for (const page of ['releases', 'guides/server-setup', 'servers']) {
+    const doc = new JSDOM(route(page));
+    assert.ok(doc.window.document.querySelector(`main a[href="${url}"]`), page);
+    doc.window.close();
+  }
+  notes.window.close();
+});
+
+test('1.1.3 remains available in the handbook and search', () => {
   const url = '/TownsAndKingdoms/releases/1-1-3/';
   const notes = new JSDOM(route('releases/1-1-3'));
   const main = notes.window.document.querySelector('main');
@@ -185,11 +209,6 @@ test('1.1.3 is the current release in the handbook and search', () => {
   assert.equal(main.querySelector('.release-back').getAttribute('href'), '/TownsAndKingdoms/releases/');
   const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
   assert.deepEqual(search.filter(doc => doc.url === url).map(doc => doc.name), ['TNK3 1.1.3 release notes']);
-  for (const page of ['releases', 'guides/server-setup', 'servers']) {
-    const doc = new JSDOM(route(page));
-    assert.ok(doc.window.document.querySelector(`main a[href="${url}"]`), page);
-    doc.window.close();
-  }
   notes.window.close();
 });
 
@@ -203,7 +222,7 @@ test('searching an exact dotted pack version puts its own notes first', async ()
     await import('../src/scripts/search.worker.js');
     await client.onmessage({ data: { type: 'init', base: '/TownsAndKingdoms/' } });
     assert.equal(client.response.type, 'ready');
-    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2', '1.1.3']) {
+    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2', '1.1.3', '1.2.0']) {
       await client.onmessage({ data: { type: 'search', query: version } });
       assert.ok(client.response.items[0].name.startsWith('TNK3 ' + version + ' '), version);
     }
