@@ -5,13 +5,11 @@ import {
   conflict,decodePlan,demo,eligibleAffixes,enchants,encodePlan,enchantMax,fillPiece,fixed,
   fromGuide,gemCapacity,gemsFor,grade,items,piece,slotKeys,slotName,warnings
 } from './gear-builder.mjs';
-import {mountPreview} from './gear-preview.js';
 
 const root=document.querySelector('[data-builder-base]');
 const base=root.dataset.builderBase;
 const el=id=>root.querySelector('#gb-'+id);
 const control=name=>root.querySelector('[data-do="'+name+'"]');
-const preview=mountPreview(el('preview'),base);
 const dialog=el('dialog'), search=el('search'), filter=el('filter');
 const drafts='tnk3:gear:draft:1', saves='tnk3:gear:saved:1';
 let build=blank(),key='mainhand',tab='affixes',stack=[],sliderStart,noticeTimer;
@@ -64,30 +62,20 @@ function replace(b,newKey='mainhand'){
 }
 function slot(k){
   const p=build.gear[k], i=byItem.get(p?.id);
-  const title=slotName(k)+(p?' · '+i.name:' · Empty');
-  const placeholder=k==='mainhand'?'weapon':k==='offhand'?'tool':k;
+  const meta=p?'T'+p.tier+' · '+rarityName(p):'';
+  const title=[slotName(k),i?.name||'Empty',meta].filter(Boolean).join(' · ');
   return `<button data-do="slot" data-key="${k}" class="gb-slot" style="--tint:${tint(p)}"
     title="${esc(title)}" aria-label="${esc(title)}" aria-pressed="${key===k}">
-    ${i?img(i):`<img class="gb-ghost" src="${base}media/loot/tokens/unidentified_${placeholder}.png" alt="">`}
-    ${p?.enchants.length?'<span>✦</span>':''}
-    </button>`;
+    <span class="gb-sprite" aria-hidden="true">${i?img(i):'+'}${p?.enchants.length?'<span>✦</span>':''}</span>
+    <span class="gb-label"><small>${slotName(k)}</small>${esc(i?.name||'Choose item')}</span>
+    ${p?`<small class="gb-rank">${meta}</small>`:''}
+  </button>`;
 }
-function renderLeft(){
-  const view={};
-  for(const k of fixed){
-    const p=build.gear[k], i=byItem.get(p?.id);
-    if(i)view[k]={...i,image:art(i),enchanted:p.enchants.length>0};
-  }
-  preview.update(view);
-  el('armor').innerHTML=fixed.slice(0,4).map(slot).join('');
-  el('hands').innerHTML=fixed.slice(4).map(slot).join('');
+function renderEquipment(){
+  el('slots').innerHTML=[...fixed.slice(4),...fixed.slice(0,4)].map(slot).join('');
   el('curios').innerHTML=curioKeys().map(slot).join('')||'<small>No accessories equipped</small>';
   control('accessory').disabled=!nextCurio();
   el('alerts').innerHTML=warnings(build).map(n=>`<p>${esc(n)}</p>`).join('');
-  el('list').innerHTML=[...fixed,...curioKeys()].map(k=>{
-    const i=byItem.get(build.gear[k]?.id);
-    return `<button data-do="slot" data-key="${k}"><small>${slotName(k)}</small> ${esc(i?.name||'Empty')}</button>`;
-  }).join('');
 }
 function updateScores(){
   const totals=bonuses(build);
@@ -103,7 +91,7 @@ function updateScores(){
 function render(){
   sliderStart=null;
   el('name').value=build.name;
-  renderLeft();
+  renderEquipment();
   const p=current(), i=byItem.get(p?.id);
   if(!p){
     el('editor').innerHTML=`<div class="gb-empty"><h2>${slotName(key)}</h2><p>Select equipment for this slot.</p><button class="gb-primary" data-do="change">Choose item</button></div>`;
@@ -346,15 +334,13 @@ root.addEventListener('click',event=>{
   const {do:act,key:k}=btn.dataset;
   const n=Number(btn.dataset.n),p=current();
   switch(act){
-    case 'new':replace(blank());preview.reset();break;
+    case 'new':replace(blank());break;
     case 'load':loadBuild();break;
     case 'save':saveBuild();break;
     case 'share':share().catch(()=>notify('Unable to create a share link.'));break;
     case 'undo':if(stack.length){({build,key,tab}=stack.pop());remember();render()}break;
     case 'slot':selectSlot(k);break;
-    case 'left':preview.rotate(-30);break;
-    case 'right':preview.rotate(30);break;
-    case 'front':preview.reset();break;
+    case 'front':break;
     case 'change':pickItem(key);break;
     case 'accessory':pickItem(nextCurio());break;
     case 'unequip':edit(()=>{delete build.gear[key];if(!fixed.includes(key))key='mainhand';tab='affixes'});break;
