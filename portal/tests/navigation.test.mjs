@@ -178,6 +178,30 @@ test('release history starts with The Equipment Quality Update and links only ve
   log.window.close();
 });
 
+test('1.2.1 preview links every section without replacing the public release', () => {
+  const url = '/TownsAndKingdoms/releases/1-2-1/';
+  const log = new JSDOM(route('releases'));
+  const notes = new JSDOM(route('releases/1-2-1'));
+  const main = notes.window.document.querySelector('main');
+  assert.equal(log.window.document.querySelector('#v1-2-1 a').getAttribute('href'), url);
+  assert.equal(log.window.document.querySelector('main article').id, 'v1-2-0');
+  assert.equal(main.querySelector('.release-back').getAttribute('href'), '/TownsAndKingdoms/releases/');
+  assert.ok(main.querySelector('a[href="/TownsAndKingdoms/releases/1-2-0/"]'));
+  assert.ok(!main.querySelector('a[href*="/modpacks/towns-kingdoms/files/"]'));
+  for (const link of main.querySelectorAll('a[href^="#"]')) {
+    assert.ok(main.querySelector(link.hash), link.hash);
+  }
+  assert.equal(main.querySelectorAll('#capes details dt').length, 11);
+  assert.equal(main.querySelectorAll('#music .score dt').length, 24);
+  assert.equal(main.querySelectorAll('#scripts .file-list dt').length, 23);
+  assert.match(main.querySelector('#mods').textContent, /CreativeCore/);
+  assert.match(main.querySelector('#mods').textContent, /AstemirLib/);
+  const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
+  assert.equal(search.filter(doc => doc.url === url).length, 1);
+  log.window.close();
+  notes.window.close();
+});
+
 test('1.2.0 is the current release in the handbook and search', () => {
   const url = '/TownsAndKingdoms/releases/1-2-0/';
   const notes = new JSDOM(route('releases/1-2-0'));
@@ -222,7 +246,7 @@ test('searching an exact dotted pack version puts its own notes first', async ()
     await import('../src/scripts/search.worker.js');
     await client.onmessage({ data: { type: 'init', base: '/TownsAndKingdoms/' } });
     assert.equal(client.response.type, 'ready');
-    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2', '1.1.3', '1.2.0']) {
+    for (const version of ['1.0.0', '1.0.1', '1.0.2', '1.0.3h1', '1.0.4', '1.1.0', '1.1.1', '1.1.2', '1.1.3', '1.2.0', '1.2.1']) {
       await client.onmessage({ data: { type: 'search', query: version } });
       assert.ok(client.response.items[0].name.startsWith('TNK3 ' + version + ' '), version);
     }

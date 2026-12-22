@@ -20,6 +20,7 @@ const articleEntries = [
   ['dimensions/','Dimensions','Travel to the Aether, Twilight Forest, the Otherside, Nether and End.'],
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
+  ['releases/1-2-1/', 'TNK3 1.2.1 preview · Capes, Concertos & Contraptions', 'Update Log, changelog, TNK Progression cape selector, Birthday Monarch, tnkcape, Workshop, Trading Hub, Create Nuclear radiation, Unidentified Loot, Armory, Elytra, Hunting Seals, awakening, corruption, set bonuses, keystones, Resonant Arcana, School of Music, Cadence, Create mixers, Andesite Alloy, Rose Quartz, Printed Silicon, Diesel Generators, Immersive Engineering, Factory Gauge, Thaumaturge Research Helper, Create Thaumaturgy, Pech Trading Depot, Trading Floor, KubeJS, assets, CreativeCore, AstemirLib.'],
   ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
   ['mechanics/#campaign-ceilings','Story level caps by chapter','Compare the 1.1.1 and 1.1.2 chapter unlocks, character level ceilings and prestige at 100–105.'],
   ['bosses/#ender-dragon','Ender Dragon fight · 1.1.2','Crystal Link, Sky Snare, Updraft, Wingbeat, Riftstorm, Shulker’s Call, Voidfire, Dragonfire, End Crystal waves, armor and the Dragon Egg.'],

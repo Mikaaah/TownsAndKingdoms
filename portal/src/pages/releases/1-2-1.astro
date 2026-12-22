@@ -1,0 +1,445 @@
+---
+import Icon from '../../components/Icon.astro';
+import QuestIcon from '../../components/QuestIcon.astro';
+import Layout from '../../layouts/Layout.astro';
+import { PACK_VERSION, RELEASE_LOG_PATH, RELEASE_PATH, formatReleaseDate } from '../../data/release';
+import { href } from '../../lib/data';
+
+const updated = '2026-12-22';
+const title = 'Capes, Concertos & Contraptions';
+const summary = 'Preview your cape on Elytra, conduct 24 new Music spells and take a weapon from its first kill to the Ender Dragon. Back at the factory, make nine Printed Silicon in one pass.';
+const topics = [
+  ['capes', 'Capes', 'mirror'], ['loot', 'Gear & Elytra', 'sack'], ['music', 'Music', 'horn'],
+  ['workshop', 'Workshop', 'hammer'], ['factory', 'Factories', 'rotation_mechanism'],
+  ['fuel', 'Fuels', 'lantern'], ['research', 'Research', 'bookopen'],
+  ['pack', 'Settings', 'map'], ['scripts', 'KubeJS', 'journal'], ['mods', 'Mod list', 'quest_mods']
+];
+const capes = [
+  ['Beta Tester', 'Original beta testing roster'],
+  ['Birthday Monarch', 'The ten winners of Mikaaah’s 18 December giveaway'],
+  ['Beyond the Forge', 'Finish the main Story.'],
+  ['Beyond the Horizon', 'Complete the Exploration finale.'],
+  ['Seasoned Adventurer', 'Complete Town & Trails, covering Exploration, Useful & Unique Items and the Market.'],
+  ['Guild Veteran', 'Complete all ten Bulletin Boards and their finale.'],
+  ['Archmage', 'Finish the Ars Nouveau, Iron’s Spells, Witchery and Thaumaturge quests.'],
+  ['Completionist', 'Earn the five category awards, forge the trophy and finish Pack Completed.'],
+  ['Winterbound 2026', 'Complete The Midwinter Gathering during the winter event.'],
+  ['Community Champion', 'Server quest board reward'],
+  ['Secret Challenge', 'A hidden Bulletin Board challenge']
+];
+const scores = [
+  { role: 'Party boosts', spells: [
+    ['Piper’s Quickstep', 'Novice', 'Give the party Speed I. Sprint on the beat for Speed II.'],
+    ['Hammer and String', 'Novice', 'Grant Haste I. Break a block during the song for a burst of Haste III.'],
+    ['Wellspring Aria', 'Adept', 'Restore mana on four beats. Allies get three times your share.'],
+    ['Lullaby of the Vale', 'Adept', 'Heal the ally with the lowest health percentage. Healing rises by half below 50% health.'],
+    ['Highland Call', 'Adept', 'Grant Jump Boost II and catch falling allies with Slow Falling.'],
+    ['Twin Counterpoint', 'Expert', 'Link with a nearby ally. Heal the more injured player and echo half the heal to the other.'],
+    ['Cellist’s Vigil', 'Expert', 'Cleanse one ailment per chord. Allies with no eligible ailments gain Regeneration.'],
+    ['Horn of the Hunt', 'Expert', 'Reveal enemies and give allies 20% more direct melee damage against marked targets.'],
+    ['Fervor in D Minor', 'Master', 'Alternate Strength and faster attacks, then combine them in the final passage.'],
+    ['Royal Encore', 'Master', 'Grant 15% spell power. Damaging spells restore six mana up to once per second.'],
+    ['Ode to Eternity', 'God', 'Cycle through healing, Haste II and mana. The tenth beat delivers all three.']
+  ] },
+  { role: 'Defensive spells', spells: [
+    ['Silver Parry', 'Adept', 'Parry one hit within two seconds. Catch it in the first half-second for four temporary HP.'],
+    ['Cathedral of Silence', 'Master', 'Stop incoming hostile projectiles with an organ ward. Your party can still fire out.'],
+    ['Sanctum of Glass', 'God', 'Raise seven glass panels. Each protects an ally from one hit before it breaks.']
+  ] },
+  { role: 'Attacks', spells: [
+    ['Staccato', 'Novice', 'Fire three violin notes that jump to a second enemy for half damage.'],
+    ['The Thirteenth Bell', 'Adept', 'Place a delayed blast that weakens enemies near the center.'],
+    ['Glissando', 'Expert', 'Sweep a lane with five harp strikes. Consecutive hits deal extra damage.'],
+    ['Timpani Faultline', 'Expert', 'Send three ruptures through the ground. The third launches ordinary enemies.'],
+    ['Canon of Arrows', 'Master', 'Aim five volleys of three piercing notes. Each target takes one hit per volley.'],
+    ['The Hollow Requiem', 'Master', 'Draw enemies together with the cello, then hit them with a triple-damage finale.'],
+    ['Tempest Concerto', 'Cataclysm', 'Release six shockwaves from your changing position as you move.'],
+    ['Boléro of Blades', 'Cataclysm', 'Mark a target for eight crossing cuts. Keep it in the blades for stronger hits.'],
+    ['Symphony of the Last Dawn', 'God', 'Conduct seven waves and finish with a double-damage wave that reaches 24 blocks.'],
+    ['Dies Irae', 'God', 'Aim six delayed brass strikes, then land a seventh at triple power in a 16-block radius.']
+  ] }
+];
+const fuels = [
+  ['Creosote', '—', '—', '—', '—', '1 s'],
+  ['Plant Oil', '2,048', '2,560', '4,096', '20', '2.5 s'],
+  ['Ethanol', '2,560', '3,072', '6,144', '22', '5 s'],
+  ['Gasoline', '4,096', '6,144', '12,288', '24', '10 s'],
+  ['Biodiesel', '5,120', '7,168', '14,336', '26', '12.5 s'],
+  ['Diesel', '6,144', '8,192', '16,384', '28', '20 s'],
+  ['High-Cetane Biodiesel', '7,168', '9,216', '18,432', '30', '25 s']
+];
+const scripts = [
+  ['Server', [
+    ['01_core/01_tags_and_materials.js', 'Material unification and ore-loop detection share a scan. Only merged recipes need a fresh read.'],
+    ['01_core/02_removals_and_fixes.js', 'Group machine rules by tier, check prerequisite IDs before removals and register interaction handlers once per script load.'],
+    ['02_progression/01_early_chapters.js', 'Chapters II–IV share recipe matching and stone recycling. The IE conversion keeps full recipe data only when needed.'],
+    ['02_progression/02_late_chapters.js', 'Share replacement logic in V, VIII and IX. Both bud families still use three separate 100 mB Spout steps. Result callbacks no longer hold the recipe event.'],
+    ['02_progression/03_vibrant_vaults.js', 'Match the Factory Gauge cost and output for every Stock Link color.'],
+    ['03_recipes/06_factory_throughput.js', 'Adjust mixer times and register six batch recipes and five block-printing routes.'],
+    ['03_recipes/07_fuel_compat.js', 'Handle seed pressing, burner times, legacy fluids and buckets, plus the two chemical mixing timers.'],
+    ['04_integration/01_automation.js', 'Resolve scroll matches against the current recipe manager and clear the index on unload. Add the research-aware Pech recipe when Trading Floor is present.'],
+    ['04_integration/02_mod_compatibility.js', 'Keep only relevant Shipyard, masonry and dye candidates while preserving recipe priority and fallback choices.'],
+    ['05_gameplay/01_loot.js', 'Read drops directly from the shared gameplay table. The drop weights stay the same.'],
+    ['05_gameplay/03_events_and_commands.js', 'Check the one-input Unstable Creation Gem laser rule at startup and data reload. Clear pending /copychest requests on logout and copy only edited title records.'],
+    ['05_gameplay/04_ender_dragon.js', 'Look up the Sky Snare target by UUID in the End and reuse crystal search bounds. Attack timing and crystal thresholds stay the same.'],
+    ['05_gameplay/05_cape_rewards.js', 'Apply beta and birthday grants through Progression. The older cape handler runs only if the native service is absent.'],
+    ['06_data/01_eu_data_overrides.js', 'Load 43 overrides from their existing JSON files at the same final priority. Missing or malformed files now log their individual paths.'],
+    ['06_data/02_fuel_types.js', 'Set Create engine strength and fuel rates, register IE generator fuels and update the Biodiesel fluid ingredients.'],
+    ['06_data/03_diesel_generator_compat.js', 'Guard the optional girder drop and repair piston, turret, boat, recycling, asphalt and cement recipes.'],
+    ['07_bulletin/01_bulk_stock.js', 'Share one inventory snapshot across eligible stock checks and refresh it when progress changes. Stop counting at the task limit.']
+  ]],
+  ['Client', [
+    ['01_display/01_particles.js', 'Reuse particle classes without keeping the player or world in memory.'],
+    ['01_display/02_jei_emi_hide.js', 'Share the recipe viewer rules across hidden items, categories and trim recipes.'],
+    ['01_display/03_capes.js', 'Leave cape sync to Progression when available so the fallback cannot apply the same update twice.'],
+    ['02_integrations/03_ponder.js', 'Share scene helpers while giving each Ponder callback its own scene data.']
+  ]],
+  ['Startup', [
+    ['01_content/01_items.js', 'Validate prepared batches, reuse model settings and keep the registry event out of long-lived lookups.'],
+    ['01_content/02_item_changes_and_tabs.js', 'Group durability settings and share legacy block and item mappings for existing worlds.']
+  ]]
+] as const;
+---
+<Layout title={`Version 1.2.1 preview · ${title}`} description={summary}>
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}>
+    <Icon name="chevron-left" size={16} /> Back to Update Log
+  </a>
+  <p class="eyebrow">Beyond the Forge 1.2.1 · Preview · Updated <time datetime={updated}>{formatReleaseDate(updated)}</time></p>
+  <h1 id="top">{title}</h1>
+  <p class="intro">{summary}</p>
+  <p class="release-meta"><span>Minecraft 1.21.1 · NeoForge 21.1.267 · Java 21</span><a href={href(RELEASE_PATH)}>Current release {PACK_VERSION}</a></p>
+  <nav class="topics" aria-label="In this update">
+    {topics.map(([id, label, icon]) => <a href={`#${id}`}><QuestIcon name={icon} size={22} />{label}</a>)}
+  </nav>
+
+  <div class="prose notes">
+    <section id="capes">
+      <h2>Choose your cape</h2>
+      <p>Open <strong>Character → Capes</strong> or run <code>/tnkcape</code>. TNK Progression 1.1.16 shows all 11 designs, how many you own and how to unlock the others. Switch to <strong>Owned</strong>, compare the cape and Elytra previews side by side, then choose <strong>Equip</strong> or <strong>Remove</strong>.</p>
+      <p><strong>Birthday Monarch</strong> joins the collection for the ten giveaway winners. Existing unlocks and manual selections carry over. The server checks ownership, shows your choice to other players and clears the overlay when you disconnect.</p>
+      <details>
+        <summary>Where to find all 11 capes</summary>
+        <dl class="pairs">{capes.map(([name, source]) => <div><dt>{name}</dt><dd>{source}</dd></div>)}</dl>
+      </details>
+      <h3>Character screen and progression fixes</h3>
+      <ul>
+        <li>Level-cap hints now point to the Story chapter that raises your cap. At level 80, for example, the next step is Chapter VII. XP requirements and prestige costs stay the same.</li>
+        <li>Player badges and titles clear correctly when players leave. XP awards, skills, activity history and menu rendering reuse more of their calculations.</li>
+        <li>Operators can inspect tracked mining and logging marks with <code>/tnkprogress diagnostics sections</code>.</li>
+      </ul>
+    </section>
+
+    <section id="loot">
+      <h2>The Armory and the Elytra fix</h2>
+      <p>Unidentified Loot 1.3.0.2 gives you new ways to build around an item. Hold <kbd>Shift</kbd> to compare it with your equipped gear, including the relevant Curios slot. The comparison shows effective stat changes, points above a cap, set bonuses and corruption penalties.</p>
+      <aside class="callout">
+        <strong>Missing Elytra from an End ship?</strong>
+        <p>Vanilla Elytra now stay out of identification, affix rolls and reforging. Dedicated Lootr wing chests keep their Elytra, and mixed rewards and Enderscape ship vaults keep their other loot. An older unidentified item can still yield wings if it explicitly saved an Elytra reward. Previously emptied chests stay empty.</p>
+      </aside>
+      <h3>What can roll on new gear?</h3>
+      <p>These are independent default chances. Your Quality score still measures affix rolls. Reforging preserves these traits.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Chance per eligible item</caption>
+          <thead><tr><th>Trait</th><th>Eligible equipment</th><th>Chance</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Set</th><td>Rare or better weapons, armor and shields</td><td>30%</td></tr>
+            <tr><th scope="row">Corruption</th><td>Rare or better weapons, armor and shields</td><td>4%</td></tr>
+            <tr><th scope="row">Awakening</th><td>Supported Legendary or Mythic weapons</td><td>10%</td></tr>
+            <tr><th scope="row">Keystone</th><td>Mythic weapons, armor and shields</td><td>4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Awaken a weapon.</strong> Get 250 hostile kills to unlock its passive, defeat five bosses to awaken it, then slay the Ender Dragon to ascend. Use the same weapon for all three stages. It remembers its progress. Eclipse gives blades shadow slashes, Titan gives heavy weapons a slowing quake, and Gale sends ranged hits on to nearby enemies.</p>
+      <details>
+        <summary>Three sets and four corruptions</summary>
+        <p>Bonuses stack at two, four and six pieces across your armor and both hands. Curios slots do not count.</p>
+        <ul>
+          <li><strong>Ashen Monarch</strong> adds fire damage, extra damage against burning targets and an eruption when you kill a burning enemy.</li>
+          <li><strong>Winterguard</strong> adds armor, chills attackers and reduces damage from slowed foes.</li>
+          <li><strong>Stormstrider</strong> raises movement speed and arrow damage, then adds a burst of projectile damage.</li>
+        </ul>
+        <p>Each distinct corruption counts once. You can combine different ones.</p>
+        <dl class="pairs">
+          <div><dt>Bloodthirsty</dt><dd>+25% life steal, −30% maximum health</dd></div>
+          <div><dt>Glass Cannon</dt><dd>+60% attack damage, −40% armor</dd></div>
+          <div><dt>Overcharged</dt><dd>+50% spell power, +35% mana cost</dd></div>
+          <div><dt>Reckless</dt><dd>+40% attack speed, −25% armor</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>Four affix combinations and seven Mythic keystones</summary>
+        <p>You can complete an affix pair across different equipped items.</p>
+        <ul>
+          <li><strong>Shatter</strong> combines frost and a critical affix to deal extra damage to frozen targets.</li>
+          <li><strong>Blood Ward</strong> combines life steal and maximum health to turn excess healing into absorption.</li>
+          <li><strong>Chain Lightning</strong> pairs lightning with attack speed. Three quick hits arc to nearby enemies.</li>
+          <li><strong>Wildfire</strong> pairs fire with wind or movement speed to spread flames from a burning enemy.</li>
+        </ul>
+        <p>One keystone can be active at a time. Priority runs from main hand to offhand, chest, head, legs and feet.</p>
+        <dl class="pairs">
+          <div><dt>Second Wind</dt><dd>Survive a qualifying lethal hit at 25% health once every five minutes.</dd></div>
+          <div><dt>Spellblade</dt><dd>Your next melee hit within eight seconds of casting deals 40% extra damage.</dd></div>
+          <div><dt>Blood Pact</dt><dd>Spend one HP per ten missing mana, leaving at least one HP.</dd></div>
+          <div><dt>Executioner</dt><dd>Finish an ordinary hostile below 12% health with a melee hit.</dd></div>
+          <div><dt>Afterimage</dt><dd>Repeat every fifth qualifying melee strike after 0.6 seconds.</dd></div>
+          <div><dt>Arcane Echo</dt><dd>Gain a 20% chance to repeat a supported attack spell at half power.</dd></div>
+          <div><dt>Soul Harvest</dt><dd>Recover 5% of maximum mana on a hostile kill, up to once per second.</dd></div>
+        </dl>
+      </details>
+      <h3>Target drops with Hunting Seals</h3>
+      <p>Right-click a seal to favor specific drops from ordinary chests and mobs for <strong>30 minutes</strong>. Use another while sneaking to switch. Check the timer with <code>/huntingseal</code>. The timer survives death and runs while the server is ticking, even when you log out. Your usual level and rarity limits still apply.</p>
+      <p>Put gold nuggets in the four corners, an amethyst shard at the top, paper at the bottom and string on each side. The center ingredient selects the seal.</p>
+      <dl class="pairs">
+        <div><dt>Duelist</dt><dd>Iron ingot · One-handed weapons</dd></div>
+        <div><dt>Colossus</dt><dd>Obsidian · Two-handed weapons</dd></div>
+        <div><dt>Arcanist</dt><dd>Ender Pearl · Magic equipment</dd></div>
+        <div><dt>Precision</dt><dd>Spectral Arrow · Critical chance and critical damage affixes</dd></div>
+      </dl>
+      <h3>Identification and item history</h3>
+      <ul>
+        <li>Legendary, Mythic and Perfect gear records its origin, identification, owners, kills and boss kills. Older items start tracking when first seen.</li>
+        <li>Open Identifier menus and idle Mechanical Identifiers pick up price changes after a reload. Gear comparisons refresh when your Epic Fight grip changes.</li>
+        <li>Inventory and discovery checks share a scan. Loot rolls reuse eligible item lists, tooltips and journals copy less data, and Identifier villagers need fewer position corrections.</li>
+      </ul>
+    </section>
+
+    <section id="music">
+      <h2>Resonant Arcana 1.4.0 · The Orchestra Update</h2>
+      <p>The <strong>School of Music</strong> adds 24 craftable rank I scrolls, each with its own score. Eight instruments play in time with your baton. You can move and aim while conducting one piece at a time. Support pieces reach you and up to 11 eligible allies in sight.</p>
+      <aside class="callout">
+        <strong>Try a two-spell opener</strong>
+        <p>Combine paper, common ink and a note block with sugar for <strong>Piper’s Quickstep</strong>. Swap the sugar for flint to make <strong>Staccato</strong>. Finish Quickstep to earn Cadence, then fire Staccato for 20% more direct damage. Defensive spells preserve Cadence. The baton appears automatically.</p>
+      </aside>
+      {scores.map(({ role, spells }) => (
+        <details class="score">
+          <summary>{role} · {spells.length}</summary>
+          <dl class="pairs">
+            {spells.map(([name, tier, effect]) => (
+              <div><dt>{name}<small>{tier}</small></dt><dd>{effect}</dd></div>
+            ))}
+          </dl>
+        </details>
+      ))}
+      <h3>Spell ranks and longer buffs</h3>
+      <ul>
+        <li>Novice through Master spells reach rank X, Cataclysm reaches V and God reaches III. Each extra rank adds 25% of base spell power. Utility spells improve their own range, timing, defense or movement.</li>
+        <li>Lasting benefits from <strong>52 spells</strong> now run from 10 minutes at rank I to 30 minutes at maximum rank. Reapplying a blessing refreshes it. Healing beats, attacks, parries and ward durations still follow the cast.</li>
+        <li>All 11 Music boosts extend the time to spend Cadence. Eight also leave a lasting party buff. Allies can carry the buffs from Warscream, Last Stand, Dawn Ward and Eclipse away from the casting area.</li>
+        <li>All ten Zodiac signs persist after the orbit fades. You can change signs after the shared 32-second cooldown. Gemini restores more mana in the first 12 seconds. Scorpio heals up to 2 HP on each hit, with up to 12 HP available every 32 seconds.</li>
+        <li>Absolution grants full Resistance even without an ailment to remove. Phantom Formation remembers unused swords.</li>
+        <li>Cadence raises the ordinary attack limit by 20%. Direct damage to each boss remains capped at 10% of its maximum health per cast, or less if a lower cap applies. Thunderbrand counts the opening hit toward that limit.</li>
+      </ul>
+      <details>
+        <summary>Casting, sound and visual fixes</summary>
+        <ul>
+          <li>The baton and floating instruments follow each score. Notes rise on downbeats, wave trails follow the impact front and broken glass panels shed fragments. The last chord can ring for another 1.2 seconds without delaying your next spell.</li>
+          <li>Search the spell archive by instrument or style. The 24 Music icons match the original icon set, and 26 older spells return to that style.</li>
+          <li>Destroyer of Worlds lowers your arms after the beam and clears the charge if interrupted. Its seven planets and 19-second sequence stay intact.</li>
+          <li>Fixed stuck casts, Void Exile returns after logging out, petrified mobs failing to resume movement and spells triggered during another spell’s tick.</li>
+          <li>Wands display ranks through X without covering the action bar. Meteor Dive follows God-tier crafting rules. Arcane Bind, Glacial Prison and Angel Scream gain range above rank V without extending the hold.</li>
+          <li>Corrected Bosses’Rise tags, the Void Empowerment icon, rank descriptions, Stellar pulse text and Lodestone Snare spacing. Pausing no longer queues Zodiac effects. Closing a world releases client effects, and rendering reuses model lookups.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="workshop">
+      <h2>TNK Workshop · Shops, quests and radiation</h2>
+      <p><strong>Trading Hubs</strong> can take you to a valid shop on the first attempt even if its chunk is unloaded. Keep your existing hub. Access, cooldown and landing checks still apply. Active market cooldowns survive reconnects and expired entries clear automatically.</p>
+      <p><strong>Still irradiated after cleaning the biome?</strong> With Workshop 1.1.20, use the Biome Irradiation Extractor again while affected players and mobs are loaded within its four-chunk radius. It clears stored exposure as well as the visible effect, including on Target Dummies, Identifiers, Starbuncles and Bookwyrms.</p>
+      <ul>
+        <li>Cleaning a group costs one restoration. A clean area costs nothing. Contact alone can no longer keep a group reinfecting itself. Radioactive items, contaminated biomes and pipe leaks can still expose you.</li>
+        <li>When radiation expires or an operator clears it with <code>/effect clear</code>, stored exposure clears too.</li>
+        <li>Workshop connects the cape selector to CapeJS. Discord presence follows the FTB Quests chapter or quest you are viewing.</li>
+        <li>Workshop keeps at most eight generated menu backgrounds and releases them on resource reload. It also clears stale remote images and reduces repeated quest, satchel refill and projector area checks.</li>
+      </ul>
+    </section>
+
+    <section id="factory">
+      <h2>Faster mixers and full-block prints</h2>
+      <p>Existing Create mixing recipes use half their previous processing time, rounded up. Single Andesite Alloy takes 20 base ticks, down from 100. Feed a Basin enough ingredients for <strong>2, 4 or 8</strong> Andesite Alloy or Rose Quartz and the mixer can run the larger batch. Single crafts remain available.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Choose either recipe for the batch size shown</caption>
+          <thead><tr><th>Output</th><th>Andesite Alloy</th><th>Rose Quartz</th><th>Base ticks</th></tr></thead>
+          <tbody>
+            {[2, 4, 8].map((n, i) => <tr><th scope="row">{n} items</th><td>{n} Andesite + {n} Clay Balls</td><td>{n} Quartz + {2*n} Redstone</td><td>{30 + 10*i}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>RPM and the mixer’s movement still affect total cycle time. Ingredient cost per item stays the same.</p>
+      <h3>AE2 and ExtendedAE</h3>
+      <p>Feed a storage block into the same Deployer and Mechanical Press line. The matching press stays in the Deployer for the next run. Single-item printing and final processor assembly still work as before.</p>
+      <dl class="pairs">
+        <div><dt>Block of Silicon</dt><dd>9 Printed Silicon</dd></div>
+        <div><dt>Gold Block</dt><dd>9 Printed Logic Circuits</dd></div>
+        <div><dt>Diamond Block</dt><dd>9 Printed Engineering Circuits</dd></div>
+        <div><dt>Certus Quartz Block</dt><dd>4 Printed Calculation Circuits</dd></div>
+        <div><dt>Entro Block</dt><dd>4 Printed Concurrent Circuits</dd></div>
+      </dl>
+      <p><strong>Factory Gauge fix.</strong> One Stock Link and two Precision Mechanisms make two gauges. This now costs the same for a plain link and all 16 dyed variants.</p>
+    </section>
+
+    <section id="fuel">
+      <h2>One fuel line for Create and Immersive Engineering</h2>
+      <p>Pipe Diesel from Create Diesel Generators directly into an <strong>Immersive Engineering Diesel Generator</strong>. The IE Drill and Buzzsaw now take it too, alongside Biodiesel and High-Cetane Biodiesel. The generator also accepts Gasoline, which the tools cannot use.</p>
+      <p>Better fuels provide more stress capacity and last longer in Create engines. Shaft speeds stay the same. The IE generator holds at <strong>4,096 FE/t</strong> and burns better fuels for longer. At full output, one bucket of Diesel gives 1,638,400 FE. High-Cetane Biodiesel gives 2,048,000 FE.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Engine and generator fuel comparison">
+        <table class="fuel-table">
+          <caption>Engine capacity and generator runtime at 20 ticks per second</caption>
+          <thead><tr><th>Fuel</th><th>Normal SU</th><th>Modular SU</th><th>Huge SU</th><th>Create ticks/mB</th><th>IE per bucket</th></tr></thead>
+          <tbody>
+            {fuels.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map(value => <td>{value}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <h3>Making fuel and using up old stock</h3>
+      <ul>
+        <li>Press common seeds for 100 mB of Plant Oil or Industrial Hemp Seeds for 120 mB. The shared recipe replaces duplicate seed entries and keeps hemp separate.</li>
+        <li>Mix 100 mB of Plant Oil with 100 mB of Ethanol for 200 mB of Biodiesel. Heat 95 mB of Biodiesel with 5 mB of Strength potion to make 100 mB of High-Cetane Biodiesel.</li>
+        <li>Liquid Blaze Burners get 24 minutes per bucket of Biodiesel, 30 minutes from Diesel or 40 minutes from High-Cetane Biodiesel. Heat levels stay the same.</li>
+        <li>Convert older IE Plant Oil, Ethanol and Biodiesel or Create Crafts &amp; Additions Seed Oil at a 1:1 ratio. Use the mixer for 1,000 mB at a time or bulk fermentation for 1 mB leftovers. Convert old buckets by hand to avoid getting an extra bucket back.</li>
+      </ul>
+      <details>
+        <summary>Diesel Generators recipe and loot fixes</summary>
+        <ul>
+          <li>The Andesite Girder Strut loot table loads only with Struts installed. This clears the missing-block error during data loading.</li>
+          <li>The iron-rod Engine Piston recipe checks the same tag it consumes and produces two pistons. A Chemical Turret crafted with a lighter now keeps that upgrade when placed.</li>
+          <li>Chest boats use their own crushing route. Eight Wood Chips make a Chip Wood Block or four molded sticks. One ladder returns three chips, with a 50% chance of a fourth. These changes close recycling loops.</li>
+          <li>All 16 cement mixes accept 100 mB of water and one matching Concrete Powder for 1,000 mB of cement, with a 25% chance to return the powder. Two Gravel, two Sand and 100 mB of Crude Oil produce four Asphalt Blocks in a heated mixer.</li>
+          <li>Herbicide and Redstone Acid now use the processing-time field Create reads.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="research">
+      <h2>Research notes and Pech trading</h2>
+      <p><strong>Thaumaturge Research Helper</strong> adds a green button at the top left of the Research Table. Insert a note and usable scribing tools, then click the button or press <kbd>R</kbd> to solve the puzzle. The helper uses your available aspects and ink. Hover over the indicator to see why it stopped.</p>
+      <h3>Create: Thaumaturgy 1.0.0 × Trading Floor</h3>
+      <ol>
+        <li>Complete <strong>Arcane Stock Keeping</strong>, scan a Pech and finish <strong>Trading with Pechs</strong>.</li>
+        <li>At an Arcane Workbench, put a Trading Depot in the center, Greatwood Planks on both sides, any color of Nitor above and a TNK Arcane Mechanism below. The Pech Trading Depot costs <strong>15 vis</strong>.</li>
+        <li>Place a seat behind the depot and offer an Ender Pearl on the tray at night. A Pech within eight blocks can come over. A tame Pech trades once every 30 seconds with the same odds as hand trading.</li>
+        <li>Clear the payment before the next trade. Belts, funnels and Mechanical Arms can handle the tray. Check the Pech’s mood before leaving it unattended. An untamed Pech can take goods without paying.</li>
+      </ol>
+      <p>Wrench a Warded Tank face to open or close a port. Once you set a port, only open faces connect. Close the last one to reconnect on all sides. A Brain in a Jar now handles category filters and tablecloth sales at a Stock Ticker. Essentia listings show the aspect being sold.</p>
+      <h3>Also included from 0.21.0</h3>
+      <ul>
+        <li>Spout 100 mB of Vitium onto Netherrack for Crimson Nylium or 100 mB of Alienis for Warped Nylium. Use a belt, a depot or a placed block two spaces under the Spout. A new Ponder scene shows the setup.</li>
+        <li>Silent Engines accept regular or Warded Glass and draw Potentia through ordinary Thaumaturge tubes. Leave the entire 7 × 7 × 9 space clear, including the hollow under the deck.</li>
+        <li>On a nearly complete frame, Salis Mundus highlights missing and obstructed blocks for 30 seconds without consuming the dust. The frame turns gold when ready. Formation clears replaceable plants and snow.</li>
+        <li>Sneak with a wrench to restore the frame in place, or break a block with a pickaxe. Wards return with the glass. The vessel glass looks foggier and the build tutorial fits larger GUI scales.</li>
+      </ul>
+    </section>
+
+    <section id="pack">
+      <h2>Assets, menus and performance settings</h2>
+      <ul>
+        <li><strong>Processor models.</strong> Incomplete Logic, Engineering, Calculation and Concurrent Processors now use their current circuit and chip artwork during assembly.</li>
+        <li><strong>Sky textures.</strong> The sun texture goes from 2,048 × 2,048 to 1,024 × 1,024. The moon phases go from 8,192 × 4,092 to 2,048 × 1,024, with even frames for all eight phases.</li>
+        <li><strong>Main menu.</strong> The pack information panel shows 1.2.1. The first four music slots shared identical audio. Both menus now use one copy for those slots. Tracks five through eight are untouched.</li>
+        <li><strong>Recipe browsing.</strong> Sophisticated Storage shows one wood example per tier in JEI and the creative tab. You can still craft the other wood variants.</li>
+      </ul>
+      <details>
+        <summary>Client rendering, maps and world settings</summary>
+        <ul>
+          <li>Create fan particle density drops from 0.5 to 0.25. Filter items render within six blocks, down from ten. Flywheel uses trilinear light smoothing.</li>
+          <li>Particular generates falling leaves less often and turns off mob dust. Iron’s Spells disables shield particle collisions. Resonant Arcana keeps its own particle settings.</li>
+          <li>FTB Chunks keeps up to 16 recently used regions when you close the map, down from 32. The region release interval changes from five minutes to two.</li>
+          <li>Better Chunk Loading reduces its prediction area from seven chunks to four. Sable tracks moving sub-levels within 224 blocks, down from 320. The world border and pregenerated terrain stay unchanged.</li>
+          <li>Create checks kinetic sources every 100 ticks instead of 60 and fan obstructions every 60 ticks instead of 30. A changed obstruction can take longer to register.</li>
+          <li>Lootr writes container data when a chest is first opened. Unopened containers no longer need a save file up front.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="scripts">
+      <h2>KubeJS changes by file</h2>
+      <p>The patch changes <strong>49 files</strong>, including 17 server scripts, four client scripts and two startup scripts. The scripts do less work on recipe reloads, avoid keeping old worlds and recipe managers in memory, and share inventory checks across Bulletin Board tasks. Alternate crafts, individual chance rolls and the single-item routes remain available.</p>
+      {scripts.map(([area, entries]) => (
+        <details class="file-list">
+          <summary>{area} scripts · {entries.length}</summary>
+          <p>Under <code>kubejs/{area.toLowerCase()}_scripts/</code></p>
+          <dl>{entries.map(([path, change]) => <div><dt><code>{path}</code></dt><dd>{change}</dd></div>)}</dl>
+        </details>
+      ))}
+      <details>
+        <summary>Recipe data, cape files and configuration</summary>
+        <ul>
+          <li><code>kubejs/pack_data/server_tables.json</code> adds the Pech Trading Depot rule. The original recipe ID, research and 15 vis cost remain intact. The seven previous Thaumaturgy rules are unchanged.</li>
+          <li><code>kubejs/data/immersiveengineering/tags/fluid/drill_fuel.json</code> and <code>kubejs/data/tnk/recipe/ie_compat/generator_fuel/create_diesel.json</code> accept still and flowing Create Diesel.</li>
+          <li><code>kubejs/config/tnk_capes.json</code> and <code>kubejs/assets/capejs/textures/capes/tnk/birthday_monarch.png</code> add the giveaway entry and artwork.</li>
+          <li>The other six assets are the four models in <code>kubejs/assets/kubejs/models/item/</code> and the two sky textures in <code>kubejs/assets/minecraft/textures/environment/</code>.</li>
+          <li>The 15 files in <code>config/</code> cover the menu, rendering and world settings above, plus the Create: Thaumaturgy common and server settings for Nylium, Warded Tanks and nighttime trading. Trading Floor keeps its separate limit of two trades per villager work session.</li>
+        </ul>
+      </details>
+      <p>Update clients and servers together and restart fully to apply startup scripts. No manual file cleanup or world reset is required.</p>
+    </section>
+
+    <section id="mods">
+      <h2>Mod changes since 1.2.0</h2>
+      <p><strong>Added</strong> · <a href="https://www.curseforge.com/minecraft/mc-mods/thaumaturge-research-helper/files/9646627">Thaumaturge Research Helper</a> for the client.</p>
+      <h3>Updated · TNK and Create</h3>
+      <ul>
+        <li><a href="#loot">TNK Unidentified Loot</a> · 1.2.1 → <a href="https://www.curseforge.com/minecraft/mc-mods/unidentified-loot-a-towns-kingdoms-mod/files/10511746">1.3.0.2</a></li>
+        <li><a href="#workshop">TNK Workshop</a> · 1.1.16 → 1.1.20</li>
+        <li><a href="#capes">TNK Progression</a> · 1.1.14 → <a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-progression/files/10511744">1.1.16</a></li>
+        <li><a href="#music">Resonant Arcana</a> · 1.3.11 → <a href="https://www.curseforge.com/minecraft/mc-mods/resonant-arcana/files/10509262">1.4.0</a></li>
+        <li><a href="#research">Create: Thaumaturgy</a> · 0.20.0 → <a href="https://www.curseforge.com/minecraft/mc-mods/createthaumaturgy/files/10332021">0.21.0</a> → <a href="https://www.curseforge.com/minecraft/mc-mods/createthaumaturgy/files/10464646">1.0.0</a></li>
+      </ul>
+      <h3>Updated · Magic, creatures, sound and combat</h3>
+      <ul>
+        <li><a href="https://www.curseforge.com/minecraft/mc-mods/ars-n-spells/files/10469337">Ars ’n Spells</a> fixes spellbook selection, lost spell properties and items disappearing or duplicating at the Inscription Table and Spell Loom. It also restores Glyph Press visuals, corrects mana regeneration and fixes a server join issue with large settings.</li>
+        <li><a href="https://www.curseforge.com/minecraft/mc-mods/ars-elemental/files/10384458">Ars Elemental</a> repairs Experience Gem recipes.</li>
+        <li><a href="https://www.curseforge.com/minecraft/mc-mods/archies-dinosaurs/files/10388325">Archie’s Dinosaurs</a> updates alongside its required library, <a href="https://www.curseforge.com/minecraft/mc-mods/astemirlib-re/files/10324153">Astemir Re Lib (AstemirLib)</a>. The library fixes a crash on some AMD drivers.</li>
+        <li><a href="https://modrinth.com/mod/ambientsounds/version/T5hbW7m4">AmbientSounds 6</a> fixes a crash when entering the Nether. Its required library, <a href="https://www.curseforge.com/minecraft/mc-mods/creativecore/files/10385702">CreativeCore</a>, also updates.</li>
+        <li><a href="https://modrinth.com/mod/cubes-without-borders/version/CiVVVQZd">Cubes Without Borders</a> fixes fullscreen and window shadows on affected Macs and prevents other mods from overriding framebuffer scaling.</li>
+        <li><a href="https://www.curseforge.com/minecraft/mc-mods/epic-fight-dawn-day/files/10497237">Epic Fight: DawnDay</a> adds a stun-breaking shockwave with Bull Force, a strength drain with Devotion, unarmed blocking with Honor Guard and a Vitality potion for regeneration. It also limits repeated stuns and keeps mobs visible until their death animations finish.</li>
+      </ul>
+    </section>
+    <a class="button" href="#top">Back to the top</a>
+  </div>
+</Layout>
+
+<style>
+  .release-back { margin-bottom: 20px; }
+  .release-meta { color: var(--subtle); font-size: 14px; line-height: 1.7; margin: -12px 0 24px; }
+  .release-meta { display: flex; flex-wrap: wrap; column-gap: 1.3em; }
+  .topics, .notes { max-width: 820px; }
+  .topics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .topics a { display: flex; align-items: center; gap: 9px; padding: 10px 12px; min-height: 48px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 14px; }
+  .topics a:hover { background: var(--surface); border-color: var(--accent); text-decoration: none; }
+  section + section { margin-top: 40px; border-top: 1px solid var(--border); }
+  .notes p, .notes li { max-width: 76ch; }
+  .notes a:not(.button) { text-decoration: underline; text-underline-offset: .2em; }
+  details { margin: 10px 0; border: 1px solid var(--border); border-radius: 7px; padding: 0 18px; }
+  details:last-of-type { margin-bottom: 22px; }
+  summary { padding: 15px 18px; margin: 0 -18px; color: var(--text); font-weight: 550; line-height: 1.45; }
+  summary::marker { color: var(--accent); }
+  summary:hover, details[open] > summary { background: var(--surface); border-radius: 6px; }
+  .notes .table-wrap { margin: 18px 0 22px; }
+  .notes table { min-width: 0; border: 0; width: 100%; margin: 0; }
+  .notes caption { padding: 14px; background: var(--surface); font-weight: 550; text-align: left; }
+  .notes th, .notes td { padding: 12px; line-height: 1.45; }
+  .notes tbody th { background: transparent; text-transform: none; font-size: 14px; letter-spacing: normal; color: var(--text); border-top: 1px solid var(--border-soft); }
+  .notes .fuel-table { min-width: 590px; font-variant-numeric: tabular-nums; }
+  .fuel-table td, .fuel-table thead th:not(:first-child) { text-align: right; }
+  dl { margin: 0 0 20px; }
+  dl div { border-bottom: 1px solid var(--border-soft); padding: 11px 0; line-height: 1.55; }
+  dl div:last-child { border-bottom: 0; }
+  dt { font-weight: 550; }
+  dd { margin: 0; color: var(--muted); }
+  dt small { display: block; color: var(--accent); }
+  .pairs div { display: grid; grid-template-columns: 30% 1fr; gap: 16px; }
+  .file-list code { overflow-wrap: anywhere; }
+  .file-list dd { margin-top: 4px; }
+  @media (max-width: 1100px) { .topics { grid-template-columns: repeat(auto-fit, minmax(142px, 1fr)); } }
+  @media (max-width: 620px) {
+    .topics { grid-template-columns: 1fr 1fr; }
+    .topics a { padding-inline: 8px; gap: 6px; }
+    .pairs div { grid-template-columns: 1fr; gap: 4px; }
+    dt small { display: inline-block; margin-left: 8px; }
+    .notes th, .notes td { font-size: 13px; padding: 9px 7px; }
+    .notes thead th { font-size: 10px; }
+  }
+</style>
