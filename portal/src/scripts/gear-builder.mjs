@@ -1,3 +1,7 @@
+import {eligibility} from './armory-eligibility.mjs';
+import {cleanArmory,resolveArmory,sets,priority} from './gear-armory.mjs';
+import {baseStats} from './gear-base.mjs';
+import {calculateStats,inDisplayUnits} from './gear-attributes.mjs';
 import items from '../data/gear-items.json' with {type:'json'};
 import enchants from '../data/gear-enchants.json' with {type:'json'};
 import {getGems} from './gear-gems.mjs';
@@ -48,11 +52,12 @@ export function blocked(p,a,ignore=-1) {
   if(selected.filter(b=>b.type===a.type).length>=allowed(p)[a.type])return 'No open slot';
   return '';
 }
+export const canChooseRarity=item=>!!categories[item.category]||eligibility(item).traits;
 export function piece(id,tier,rarity='rare'){
   const item=byItem.get(id);
   if(!item) throw new Error('Unknown gear');
   const rank=item.tiers.includes(tier)?tier:(item.tiers.at(-1)??0);
-  const p={id,tier:rank,rarity:categories[item.category]&&(byRarity.has(rarity)||rarity==='plain')?rarity:'plain',
+  const p={id,tier:rank,rarity:canChooseRarity(item)&&(byRarity.has(rarity)||rarity==='plain')?rarity:'plain',
     super:false,affixes:[],enchants:[],gems:[]};
   p.gems=Array(allowed(p).sockets[0]).fill(null);
   return p;
@@ -62,6 +67,8 @@ export function piece(id,tier,rarity='rare'){
 export function cleanPiece(input) {
   const p=piece(input.id,input.tier,input.rarity), item=byItem.get(p.id);
   p.super=input.super===true;
+  const armory=cleanArmory(item,p.rarity,input.armory);
+  if(armory)p.armory=armory;
   const limit=allowed(p);
   for(const [id,value] of (input.affixes??[]).slice(0,12)){
     const a=byAffix.get(id);
@@ -139,7 +146,36 @@ export function demo() {
   equip('boots','minecraft:netherite_boots','rare',[['rolls/mobility/feather',65]]);
   equip('offhand','minecraft:shield','plain');
   equip('c0','artifacts:crystal_heart','epic',[['trinkets/briar',70]]);
+  b.gear.mainhand.armory={set:'frost',corruption:'bloodthirsty',awakening:'awakened',keystone:'second_wind'};
+  b.gear.chestplate.armory={set:'frost'};
+  b.gear.boots.armory={set:'storm'};
+  b.gear.leggings.armory={set:'storm'};
   return b;
+}
+export function setExample(set){
+  if(!Object.hasOwn(sets,set))throw new Error('Unknown set');
+  const b=blank();
+  b.name=sets[set].name;
+  const [weapon,shield,keystone,corruption]={
+    frost:['netherite_axe','legendary_monsters:frostbitten_shield','second_wind','reckless'],
+    ashen:['netherite_sword','block_factorys_bosses:dragon_guard_shield','executioner','glass_cannon'],
+    storm:['bow','cataclysm:azure_sea_shield','soul_harvest','bloodthirsty']
+  }[set];
+  for(const key of priority){
+    const id=key==='mainhand'?'minecraft:'+weapon:key==='offhand'?shield:'minecraft:netherite_'+key;
+    const p=piece(id,7,key==='mainhand'?'mythic':'epic');
+    p.armory=key==='mainhand'?{set,keystone,corruption,awakening:'ascended'}:{set};
+    b.gear[key]=p;
+  }
+  if(set==='ashen'){
+    b.gear.mainhand.affixes=[['rolls/assault/cinder',85]];
+    b.gear.boots.affixes=[['armor/attribute/windswept',80]];
+  }else if(set==='frost'){
+    b.gear.mainhand.affixes=[['rolls/assault/winter',85],['rolls/precision/falcon',80]];
+  }else{
+    b.gear.offhand.affixes=[['rolls/resolve/heart',85]];
+  }
+  return cleanBuild(b);
 }
 export function fillPiece(p) {
   const copy=structuredClone(p);
@@ -162,22 +198,54 @@ export function grade(p){
   });
   return {percent,complete,perfect:percent===100&&complete};
 }
-export function bonuses(build) {
-  const groups=new Map();
-  function add(stat){
-    if(!stat)return;
-    const key=[stat.id,stat.operation,stat.unit].join('|');
-    const cur=groups.get(key)??{...stat,value:0};
-    cur.value=cur.operation==='add_multiplied_total'&&cur.unit==='%'
-      ? ((1+cur.value/100)*(1+stat.value/100)-1)*100 : cur.value+stat.value;
-    groups.set(key,cur);
-  }
-  for(const p of Object.values(build.gear)){
-    for(const [id,n] of p.affixes) add(roll(byAffix.get(id),p.rarity,p.tier,n).stat);
-    for(const pair of p.gems) if(pair){
-      const chosen=gemsFor(p).find(g=>g.id===pair[0]);
-      chosen?.levels[pair[1]]?.stats.forEach(add);
+export const armoryState=build=>resolveArmory(build,byItem);
+const weaponOffhand=(item,key)=>key==='offhand'&&['apotheosis:melee_weapon','apotheosis:trident'].includes(item.category);
+
+// Preserve the source of each modifier so the player can inspect an individual
+// total. Never add triggered damage or chance-based effects to static stats.
+export function loadoutStats(build,armory=armoryState(build)){
+  const native=[],mods=[],effects=[],missing=[],held=new Set();
+  for(const key of slotKeys){
+    const p=build.gear[key];
+    if(!p)continue;
+    const i=byItem.get(p.id),label=slotName(key);
+    const attrs=baseStats(i,key);
+    if(!attrs)missing.push(i.name);
+    for(const stat of attrs??[])native.push({...stat,source:label+' · '+i.name});
+    const inactive=weaponOffhand(i,key);
+    for(const [id,n] of p.affixes){
+      const a=byAffix.get(id),r=roll(a,p.rarity,p.tier,n);
+      if(!r.stat){
+        effects.push({slot:key,name:a.name,text:a.label+' · '+r.text});
+      }else if(!inactive){
+        if(i.curio==='held'&&a.type==='curio'){
+          if(held.has(r.stat.id))continue;
+          held.add(r.stat.id);
+        }
+        mods.push({...r.stat,source:label+' · '+a.name});
+      }
     }
+    for(const pair of p.gems) if(pair){
+      const gem=gemsFor(p).find(g=>g.id===pair[0]),level=gem?.levels[pair[1]];
+      if(!level)continue;
+      if(!level.stats.length)effects.push({slot:key,name:gem.name,text:level.description});
+      else if(!inactive)for(const stat of level.stats)mods.push({...stat,source:label+' · '+gem.name});
+    }
+    if(p.enchants.length)effects.push({slot:key,name:'Enchantments',
+      text:p.enchants.map(([id,n])=>byEnchant.get(id).name+' '+n).join(' · ')});
+  }
+  mods.push(...armory.stats);
+  return {...calculateStats([...native,...mods]),native,mods,effects,missing,armory};
+}
+export function bonuses(build,mods=loadoutStats(build).mods) {
+  const groups=new Map();
+  for(const mod of mods){
+    const {id,name,operation,unit,value}=inDisplayUnits(mod);
+    const key=[id,operation,unit].join('|');
+    const cur=groups.get(key)??{id,name,operation,unit,value:0};
+    cur.value=operation==='add_multiplied_total'
+      ? ((1+cur.value/100)*(1+value/100)-1)*100 : cur.value+value;
+    groups.set(key,cur);
   }
   return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
@@ -186,6 +254,12 @@ export function warnings(b){
   const main=byItem.get(b.gear.mainhand?.id);
   if(b.gear.offhand && ['Two-handed','Ranged'].includes(main?.grip))
     notes.push('Your main hand uses both hands. Offhand effects may be inactive in combat.');
+  const other=byItem.get(b.gear.offhand?.id);
+  if(other&&weaponOffhand(other,'offhand'))
+    notes.push('Offhand weapon affix and gem attributes require the main hand. Its Armory traits and synergy matches still count.');
+  if(main?.curio==='held'&&other?.curio==='held'&&b.gear.mainhand.affixes.some(([id])=>
+    b.gear.offhand.affixes.some(([second])=>byAffix.get(id).attribute===byAffix.get(second).attribute)))
+    notes.push('Both held accessories roll the same attribute. The estimate counts only the main-hand roll.');
   const seen=new Set();
   for(const p of Object.values(b.gear)){
     const item=byItem.get(p.id);

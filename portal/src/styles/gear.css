@@ -41,7 +41,7 @@
 #gb-stats .gb-line{padding:4px 0}
 #gb-stats b,.gb-range output,#gb-results b{font-variant-numeric:tabular-nums;color:var(--success);font-weight:600}
 #gb-stats small{display:inline}
-.gb-editor{grid-area:editor;scroll-margin-top:calc(var(--header-height) + 10px);container:editor / inline-size}
+.gb-editor{scroll-margin-top:calc(var(--header-height) + 10px);container:editor / inline-size}
 .gb-piece{padding:var(--pad);gap:14px;background:linear-gradient(105deg,color-mix(in srgb,var(--tint) 9%,var(--paper)),var(--paper) 80%)}
 .gb-piece h2{font-size:clamp(19px,4cqw,26px);overflow-wrap:anywhere}
 .gb-piece small{margin-bottom:3px;font-size:13px}
@@ -150,3 +150,83 @@
 .gb-pair small{display:block;color:var(--muted);margin:3px 0;font-size:13px}
 .gb-pair a{text-decoration:underline;text-underline-offset:.2em}
 .gb-total .gb-pair p{margin:4px 0 0}
+
+/* Keep the selected piece and its totals side by side where space permits. */
+.gb-work{grid-area:editor;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.gb-equip-heading{margin-bottom:12px}
+.gb-equip-heading a,.gb-total>.gb-line a,.gb-active>.gb-line a{font-size:13px}
+#gb-total,#gb-active{scroll-margin-top:calc(var(--header-height) + 12px)}
+.gb small.gb-set-label{font-size:11px;color:var(--gold-text)}
+.gb-tabs button{min-width:0}
+.gb-armory-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding-block:18px}
+.gb-trait{min-width:0}
+.gb-trait label{font-size:13px;color:var(--muted);font-weight:550}
+.gb-trait select{display:block;width:100%;margin:5px 0 7px;padding:8px;font-size:14px;color:var(--text);font-weight:500}
+.gb-trait select:disabled{opacity:.68}
+.gb-trait small,.gb-active small{font-size:13px;line-height:1.55}
+.gb-armory-tools{border-top:1px solid var(--trim);padding:13px 0 0}
+.gb-armory-tools button[data-do=match]{border-color:var(--accent);background:var(--accent-dark)}
+.gb-active{padding:var(--pad);font-size:14px;min-width:0}
+.gb-active h3{margin:18px 0 3px;font-size:16px}
+.gb-effect,.gb-set{border-top:1px solid var(--trim);padding-top:10px;margin-top:8px;overflow-wrap:anywhere}
+.gb-set{margin-top:14px;padding-top:14px}
+.gb-effect small{margin-top:3px}
+.gb-track{display:grid;gap:4px;grid-template-columns:repeat(6,1fr);margin:9px 0 6px}
+.gb-track i{height:5px;border-radius:4px;background:var(--border)}
+.gb-track i.is-on{background:var(--accent)}
+.gb-track i:nth-child(2n):not(:last-child){margin-right:5px}
+.gb-set ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.gb-set li{display:flex;gap:12px;font-size:13px;line-height:1.5;color:var(--subtle)}
+.gb-set li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gb-set li.is-on{color:var(--text)}
+.gb-set li.is-on b{color:var(--success)}
+.gb-tag{display:inline-block;font-size:11px;border-radius:4px;color:var(--gold-text);background:var(--bg);padding:2px 6px;margin-left:6px;vertical-align:middle}
+.gb-switch{display:flex;gap:4px;margin-top:14px;padding:3px;border-radius:7px;background:var(--bg);border:1px solid var(--trim)}
+.gb-switch button{flex:1;background:transparent;color:var(--muted);min-height:32px;padding:5px;border:1px solid transparent;border-radius:5px;font-size:13px}
+.gb-switch button[aria-pressed=true]{background:var(--accent-dark);border-color:var(--accent);color:var(--text)}
+#gb-stats .gb-stat-header,#gb-stats summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(56px,auto);align-items:center;gap:9px;text-align:right}
+#gb-stats summary{list-style:none;cursor:pointer;font-size:13px;min-height:34px;padding:6px 0;font-variant-numeric:tabular-nums}
+#gb-stats summary::-webkit-details-marker{display:none}
+#gb-stats details{border-bottom:1px solid var(--trim)}
+#gb-stats summary:hover,#gb-stats details[open] summary{color:var(--accent)}
+#gb-stats summary span:first-child,.gb-stat-header span:first-child{text-align:left;overflow-wrap:anywhere}
+#gb-stats summary span:first-child{position:relative;padding-left:13px}
+#gb-stats summary span:first-child:before{content:'›';position:absolute;left:1px;color:var(--subtle);font-size:17px;line-height:1}
+#gb-stats details[open] summary span:first-child:before{transform:rotate(90deg)}
+.gb-stat-header{font-size:11px;letter-spacing:.035em;text-transform:uppercase;color:var(--subtle);margin-bottom:3px}
+#gb-stats summary b{grid-column:3;color:var(--text)}
+#gb-stats .is-up{color:var(--success)}
+#gb-stats .is-down{color:var(--gold-text)}
+.gb-breakdown{background:var(--bg);border-radius:5px;padding:6px 10px;margin-bottom:8px;font-size:12px;color:var(--muted)}
+#gb-stats .gb-breakdown b{color:var(--text);min-width:42px;text-align:right;overflow-wrap:anywhere}
+.gb-method{font-size:13px;color:var(--muted);margin:12px 0}
+.gb-method summary{cursor:pointer;color:var(--accent)}
+.gb-method p{margin:6px 0}
+@container gear (min-width:1010px){
+  .gb-grid{grid-template-columns:minmax(236px,23%) minmax(0,1fr) minmax(278px,26%);grid-template-areas:'equipment editor stats';grid-template-rows:auto;gap:14px}
+  .gb-panel{--pad:16px}
+  .gb-equip-heading a,.gb-total>.gb-line a{display:none}
+  .gb-slot .gb-rank{display:none}
+  .gb-equipment{position:sticky;top:calc(var(--header-height) + 12px)}
+  .gb-slot .gb-label{font-size:13px}
+}
+@container gear (min-width:1460px){.gb-slot .gb-rank{display:block}}
+@container editor (max-width:435px){
+  .gb-armory-fields{grid-template-columns:1fr;gap:13px}
+  .gb-trait select{margin-block:3px 4px}
+  .gb-trait small{font-size:12px}
+  .gb-tabs button{padding-inline:0;font-size:13px}
+}
+@container gear (max-width:720px){
+  .gb-work{display:contents}
+  .gb-editor{grid-area:editor}
+  .gb-active{grid-area:active}
+  .gb-grid{grid-template-areas:'equipment' 'editor' 'stats' 'active';grid-template-rows:auto auto auto auto}
+  .gb-active[hidden]{display:none}
+}
+.gb-derived{font-size:13px;font-variant-numeric:tabular-nums}
+.gb-derived .gb-line{margin-block:5px;flex-wrap:wrap;gap:3px}
+.gb-derived b{color:var(--gold-text)}
+#gb-triggers .gb-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 8px}
+#gb-triggers input{width:100%;margin-top:4px;padding:6px}
+#gb-triggers output{display:block;color:var(--text);line-height:1.55}

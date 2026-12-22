@@ -49,7 +49,7 @@ const articleEntries = [
   ['custom-mods/resonant-arcana/changelog/#v142','Resonant Arcana 1.4.2','School power, scroll recipes, spellbooks, orbs and focuses.'],
   ['guides/tooltips/?school=Music#lookup','School of Music spells','Music, Cadence, ranks and casting times.'],
   ['faq/#storage-woods','Missing wood variants in Sophisticated Storage','Oak and spruce limited barrels, JEI, creative inventory and showSingleWoodVariantOnly.'],
-  ['gear/','Gear builder','Equipment planner for armor, weapons, Curios, affixes, enchantments, sockets and gems.'],
+  ['gear/','Gear builder','Compare total stats, armor sets, corruption, awakening, keystones, synergies, weapons, Curios, affixes, enchantments, sockets and gems.'],
   ['servers/','Official and public servers','Official Server button, hub, EU and US regions, community rules, and public servers via BisectHosting.'],
   ['discord/','Discord community','Official invite, community, support and announcements.'],
   ['support/','Report a bug or suggest a feature','Issue reports, reproduction steps, crash reports and log submission.'],

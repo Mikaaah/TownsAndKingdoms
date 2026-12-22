@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { href } from '../lib/data';
+import { sets } from '../scripts/gear-armory.mjs';
 import { byAffix } from '../scripts/gear-rolls.mjs';
 import { blank, encodePlan, piece } from '../scripts/gear-builder.mjs';
 import { parts, synergies } from '../scripts/gear-synergies.mjs';
@@ -43,7 +44,7 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
         <a href={href('skills/')}>Skilltree planner</a>
       </nav>
     </div>
-    <p class="intro">Pick a slot to change your gear, adjust its rolls and see your combined bonuses.</p>
+    <p class="intro">Pick an item and open <strong>Armory</strong> to plan its set, corruption, awakening and keystone. Expand a stat to see what changed it.</p>
     <div class="gb-tools" role="group" aria-label="Manage build">
       <input id="gb-name" aria-label="Build name" placeholder="Name your build" maxlength="55" />
       <button data-do="new">New</button>
@@ -54,7 +55,7 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
     </div>
     <div class="gb-grid">
       <section class="gb-equipment gb-panel" aria-label="Equipped items">
-        <h2>Equipment</h2>
+        <div class="gb-line gb-equip-heading"><h2>Equipment</h2><a href="#gb-total">View stats ↓</a></div>
         <div id="gb-slots"></div>
         <div class="gb-accessories">
           <div class="gb-line"><h2>Accessories</h2><button data-do="accessory">+ Add Curio</button></div>
@@ -62,20 +63,34 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
           <div id="gb-alerts"></div>
         </div>
       </section>
+      <div class="gb-work">
       <section class="gb-panel gb-editor" id="gb-editor" aria-label="Item editor">
         <p>Loading equipment…</p>
         <noscript>Enable JavaScript to edit and save your equipment.</noscript>
       </section>
-      <section class="gb-total gb-panel">
-        <h2>Affix &amp; gem totals</h2>
+      <section class="gb-panel gb-active" id="gb-active" aria-label="Equipped Armory traits" hidden></section>
+      </div>
+      <section id="gb-total" class="gb-total gb-panel" aria-label="Build stats">
+        <div class="gb-line"><h2>Build stats</h2><a href="#gb-editor">Edit item ↑</a></div>
+        <div class="gb-switch" role="group" aria-label="Stat display">
+          <button data-do="view" data-key="totals" aria-pressed="true">Totals</button>
+          <button data-do="view" data-key="bonuses" aria-pressed="false">Bonuses</button>
+        </div>
         <div id="gb-stats"></div>
-        <p>Totals include numeric affix and gem bonuses. The builder checks equipped affixes for synergy matches. Synergy effects, other Armory traits, base stats and enchantments stay out of these totals.</p>
+        <div id="gb-triggers"></div>
+        <div id="gb-other"></div>
+        <details class="gb-method">
+          <summary>What’s included?</summary>
+          <p>Totals start with a player at base attributes, wearing the equipment shown. Flat bonuses add first. Base multipliers add together, then total multipliers apply individually. The last step applies the attribute’s limits.</p>
+          <p>Bonuses shows affixes, gems and passive Armory modifiers before limits. Movement speed uses Minecraft’s attribute units. Spell power and arrow stats start at 100%.</p>
+          <p>Triggered effects and enchantments are listed separately. Skills, Origins, temporary buffs, Epic Fight stances and dynamic Curio abilities can change the numbers in game.</p>
+        </details>
         <div id="gb-pairs"></div>
       </section>
     </div>
     <div class="gb-notes">
       <strong>Planning a drop?</strong>
-      <p>Check <a href={href('loot/pools/')}>which items can drop</a> and <a href={href('loot/#rarity')}>rarity odds</a> for your level. Use the guide below to check which bonuses your equipped items unlock together.</p>
+      <p>Check <a href={href('loot/pools/')}>which items can drop</a> and <a href={href('loot/#rarity')}>rarity odds</a> for your level. Use <strong>Load</strong> to try a six-piece set. <strong>Undo</strong> brings back your previous build.</p>
     </div>
     <dialog id="gb-dialog" aria-labelledby="gb-title">
       <div class="gb-line"><h2 id="gb-title"></h2><button data-do="close" aria-label="Close dialog">×</button></div>
@@ -125,6 +140,9 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
     <section id="sets">
       <h3>Equipment sets</h3>
       <p>Count the armor you wear and the weapons or shields in your two hands. Curios and armor held in your hand never count. Bonuses stack, so four Winterguard pieces and two Stormstrider pieces give you armor, retaliation and movement speed.</p>
+      <div class="button-row set-examples">
+        {Object.entries(sets).map(([id,set])=><a class="button" href={href('gear/?example='+id)} target="_blank" rel="noopener">Try {set.name} ↗</a>)}
+      </div>
       <div class="table-wrap">
         <table aria-label="Cumulative set bonuses">
           <thead><tr><th scope="col">Set</th><th scope="col">2 pieces</th><th scope="col">4 pieces</th><th scope="col">6 pieces</th></tr></thead>
@@ -139,7 +157,7 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
 
     <section id="synergies">
       <h3>Affix synergies</h3>
-      <p>Combine two matching affixes on one item or across your equipped armor and hands. Hold <kbd>Shift</kbd> to see which half you still need. Duplicate pairs give the same bonus once. Base stats, gems, enchantments and Curio bonuses do not complete a pair.</p>
+      <p>Combine two matching affixes on one item or across your equipped armor and hands. Bloodthirsty supplies life steal and Reckless supplies attack speed. Hold <kbd>Shift</kbd> to see which half you still need. Duplicate pairs give the same bonus once. Base stats, gems, enchantments and Curio bonuses do not complete a pair.</p>
       <div class="pairs">
         {sampleBuilds.map(({ name, pair, effect, example, url }) => (
           <div>
@@ -184,7 +202,7 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
           </tbody>
         </table>
       </div>
-      <p>Progress stays with the weapon. Awakened attacks share a 3-second cooldown.</p>
+      <p>Progress stays with the weapon. The passive requires the main hand. Awakened attacks share a 3-second cooldown.</p>
     </section>
 
     <section id="keystones">
@@ -238,6 +256,7 @@ const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, eff
   .armory :is(th, td) { padding: 12px 14px; }
   .armory th[scope="row"] { text-transform: none; letter-spacing: normal; color: var(--text); font-size: 14px; vertical-align: top; border-top: 1px solid var(--border-soft); }
   .armory th small { display: block; font-size: 13px; font-weight: normal; color: var(--subtle); }
+  .set-examples { margin-block: 0 16px; }
   .armory .table-wrap { margin-bottom: 16px; }
   .pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr)); gap: 14px; margin-bottom: 16px; }
   .pairs div { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); font-size: 15px; }

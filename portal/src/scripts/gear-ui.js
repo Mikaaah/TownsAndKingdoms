@@ -1,8 +1,10 @@
+import {armoryEditor,armoryOverview,eligibleMatches,esc,renderStats,triggerInfo} from './gear-armory-view.js';
+import {changeRarity,sets,traitCount} from './gear-armory.mjs';
 import {buildPairs,parts,pairFor} from './gear-synergies.mjs';
 import icons from '../data/gear-icons.json' with {type:'json'};
-import {byAffix,byRarity,categories,nativeAffinity,quality,rarities,tiers,types,rangeText,roll,signed} from './gear-rolls.mjs';
+import {byAffix,byRarity,categories,nativeAffinity,quality,rarities,tiers,types,rangeText,roll} from './gear-rolls.mjs';
 import {
-  allowed,blank,blocked,bonuses,byEnchant,byItem,canEnchant,cleanBuild,compatibleSlot,
+  allowed,blank,blocked,armoryState,canChooseRarity,loadoutStats,setExample,byEnchant,byItem,canEnchant,cleanBuild,compatibleSlot,
   conflict,decodePlan,demo,eligibleAffixes,enchants,encodePlan,enchantMax,fillPiece,fixed,
   fromGuide,gemCapacity,gemsFor,grade,items,piece,slotKeys,slotName,warnings
 } from './gear-builder.mjs';
@@ -17,7 +19,7 @@ let build=blank(),key='mainhand',tab='affixes',stack=[],sliderStart,noticeTimer;
 const current=()=>build.gear[key];
 const curioKeys=()=>slotKeys.slice(fixed.length).filter(k=>build.gear[k]);
 const nextCurio=()=>slotKeys.slice(fixed.length).find(k=>!build.gear[k]);
-const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let view='totals';
 const human=s=>s.replaceAll('_',' ').replace(/\b\w/g,x=>x.toUpperCase());
 const tint=p=>byRarity.get(p?.rarity)?.color??(p?'#64eafa':'#938899');
 const art=i=>i.icon?base+'media/weapons/'+i.id.replace(':','/')+'.png':
@@ -58,17 +60,18 @@ function edit(fn){
   remember();
   render();
 }
-function replace(b,newKey='mainhand'){
-  edit(()=>{build=b;key=newKey;tab='affixes'});
+function replace(b,newKey='mainhand',newTab='affixes'){
+  edit(()=>{build=b;key=newKey;tab=newTab});
 }
 function slot(k){
   const p=build.gear[k], i=byItem.get(p?.id);
   const meta=p?'T'+p.tier+' · '+rarityName(p):'';
-  const title=[slotName(k),i?.name||'Empty',meta].filter(Boolean).join(' · ');
+  const setName=sets[p?.armory?.set]?.name;
+  const title=[slotName(k),i?.name||'Empty',meta,setName].filter(Boolean).join(' · ');
   return `<button data-do="slot" data-key="${k}" class="gb-slot" style="--tint:${tint(p)}"
     title="${esc(title)}" aria-label="${esc(title)}" aria-pressed="${key===k}">
     <span class="gb-sprite" aria-hidden="true">${i?img(i):'+'}${p?.enchants.length?'<span>✦</span>':''}</span>
-    <span class="gb-label"><small>${slotName(k)}</small>${esc(i?.name||'Choose item')}</span>
+    <span class="gb-label"><small>${slotName(k)}</small>${esc(i?.name||'Choose item')}${setName?`<small class="gb-set-label">${setName}</small>`:''}</span>
     ${p?`<small class="gb-rank">${meta}</small>`:''}
   </button>`;
 }
@@ -91,9 +94,10 @@ function updatePairs(){
 function rollLabel(r){
   return r.share===null ? 'Unscored' : quality([r.share])+'% quality';
 }
-function updateScores(){
-  const totals=bonuses(build);
-  el('stats').innerHTML=totals.map(s=>`<div class="gb-line"><span>${esc(s.name)}${s.operation==='add_multiplied_total'?' <small>×</small>':''}</span><b>${signed(+s.value.toFixed(4))}${s.unit}</b></div>`).join('')||'<small>Add a stat affix or a gem to see its bonus.</small>';
+function updateScores(state=armoryState(build)){
+  const result=loadoutStats(build,state);
+  renderStats(el('stats'),build,result,view);
+  triggerInfo(el('triggers'),result,buildPairs(build));
   const p=current();
   if(!p||!el('quality'))return;
   const g=grade(p);
@@ -107,16 +111,21 @@ function render(){
   el('name').value=build.name;
   renderEquipment();
   updatePairs();
+  const state=armoryState(build);
+  const overview=armoryOverview(state);
+  el('active').innerHTML=overview;
+  el('active').hidden=!overview;
   const p=current(), i=byItem.get(p?.id);
   if(!p){
     el('editor').innerHTML=`<div class="gb-empty"><h2>${slotName(key)}</h2><p>Select equipment for this slot.</p><button class="gb-primary" data-do="change">Choose item</button></div>`;
-    updateScores();
+    updateScores(state);
     return;
   }
   const opts=eligibleAffixes(p), limits=allowed(p);
   const count=Object.keys(types).reduce((sum,t)=>sum+(opts.some(a=>a.type===t)?limits[t]:0),0);
   const sections=[
     ['affixes','Affixes',p.affixes.length+'/'+count],
+    ['armory','Armory',traitCount(p)],
     ['enchants','Enchants',p.enchants.length],
     ['gems','Sockets',p.gems.filter(Boolean).length+'/'+p.gems.length]
   ];
@@ -128,18 +137,19 @@ function render(){
   </div>
   <div class="gb-fields">
     <label>Loot tier<select id="gb-tier">${i.tiers.map(t=>option(t,`T${t} · ${tiers[t].name}`,t===p.tier)).join('')}</select></label>
-    <label>Rarity<select id="gb-rarity" ${categories[i.category]?'':'disabled'} style="--tint:${tint(p)}">
+    <label>Rarity<select id="gb-rarity" ${canChooseRarity(i)?'':'disabled'} style="--tint:${tint(p)}">
       ${option('plain','Unaffixed',p.rarity==='plain')}
-      ${categories[i.category]?rarities.map(r=>option(r.id,r.name,r.id===p.rarity)).join(''):''}</select></label>
+      ${canChooseRarity(i)?rarities.map(r=>option(r.id,r.name,r.id===p.rarity)).join(''):''}</select></label>
     <output id="gb-quality" title="Average of scored rolls at this tier. Complete the available affix slots to earn Perfect."></output>
   </div>
   <div class="gb-tabs" role="group" aria-label="Item options">
     ${sections.map(([id,label,n])=>`<button data-do="tab" data-key="${id}" aria-pressed="${tab===id}">${label} <small>${n}</small></button>`).join('')}
   </div>
-  <div class="gb-body">${tab==='affixes'?renderAffixes(p,i,opts,limits):tab==='enchants'?renderEnchants(p,i):renderGems(p,limits)}</div>`;
-  updateScores();
+  <div class="gb-body">${tab==='armory'?armoryEditor(p,i,key,build,state):tab==='affixes'?renderAffixes(p,i,opts,limits):tab==='enchants'?renderEnchants(p,i):renderGems(p,limits)}</div>`;
+  updateScores(state);
 }
 function renderAffixes(p,i,opts,limits){
+  if(!categories[i.category]&&canChooseRarity(i))return '<p>This item has no compatible affix pool. Choose <strong>Armory</strong> to plan its traits.</p>';
   if(p.rarity==='plain')return `<p>${categories[i.category]?'Choose a rarity to plan affix slots on this item.':'This item has no compatible affix pool.'}</p>`;
   let rows='',open=false;
   for(const [type,label] of Object.entries(types)){
@@ -261,7 +271,7 @@ function pickItem(k){
   showChoices('Choose '+slotName(k).toLowerCase(),rows,({i})=>{
     if(build.gear[k]?.id!==i.id)edit(()=>{
       const old=build.gear[k];
-      key=k;tab='affixes';
+      key=k;tab=tab==='armory'?'armory':'affixes';
       build.gear[k]=piece(i.id,old?.tier,i.crafted?'plain':old?.rarity==='plain'?'rare':old?.rarity);
     });
     else{key=k;render()}
@@ -301,12 +311,13 @@ function pickGem(p,n){
 }
 function loadBuild(){
   const local=read(saves,[]);
-  const rows=[{name:'Netherite duelist',desc:'Example build',b:demo()}];
+  const rows=[{name:'Netherite duelist',desc:'Example · Winterguard and Stormstrider',b:demo(),example:true},
+    ...Object.keys(sets).map(id=>({name:sets[id].name,desc:'Six-piece example · Ascended weapon',b:setExample(id),example:true}))];
   const draft=read(drafts,null);
   if(draft)rows.unshift({name:draft.name,desc:'Last edit on this device',b:draft});
   for(const b of local)rows.push({name:b.name,desc:Object.keys(b.gear).length+' equipped · Saved on this device',b});
-  showChoices('Load build',rows,({b})=>{
-    try{replace(cleanBuild(b),b.gear.mainhand?'mainhand':Object.keys(b.gear)[0]||'mainhand')}
+  showChoices('Load build',rows,({b,example})=>{
+    try{replace(cleanBuild(b),b.gear.mainhand?'mainhand':Object.keys(b.gear)[0]||'mainhand',example||b.gear.mainhand?.armory?'armory':'affixes')}
     catch{notify('Unable to load this build.')}
   });
 }
@@ -340,7 +351,7 @@ function showEditor(){
 }
 function selectSlot(k){
   if(!build.gear[k])return pickItem(k);
-  key=k;tab='affixes';render();showEditor();
+  key=k;tab=tab==='armory'?'armory':'affixes';render();showEditor();
 }
 search.addEventListener('input',()=>listChoices());
 filter.addEventListener('change',()=>listChoices());
@@ -361,6 +372,20 @@ root.addEventListener('click',event=>{
     case 'accessory':pickItem(nextCurio());break;
     case 'unequip':edit(()=>{delete build.gear[key];if(!fixed.includes(key))key='mainhand';tab='affixes'});break;
     case 'tab':tab=k;render();controlForTab(k)?.focus({preventScroll:true});break;
+    case 'view':
+      view=k;
+      for(const button of root.querySelectorAll('[data-do="view"]'))button.setAttribute('aria-pressed',String(button===btn));
+      updateScores();
+      break;
+    case 'clear-traits':edit(v=>{delete v.armory});controlForTab('armory')?.focus({preventScroll:true});break;
+    case 'match':
+      edit(v=>{
+        for(const other of eligibleMatches(build,v.armory.set))
+          other.armory={...other.armory,set:v.armory.set};
+      });
+      el('set')?.focus({preventScroll:true});
+      notify('Matched eligible pieces. Undo restores their previous sets.');
+      break;
     case 'fill':edit(v=>{build.gear[key]=fillPiece(v)});break;
     case 'max':edit(v=>v.affixes.forEach(pair=>{pair[1]=100}));break;
     case 'affix':pickAffix(p,k,n);break;
@@ -395,7 +420,8 @@ root.addEventListener('change',({target:t})=>{
     return;
   }
   if(t===el('tier'))edit(p=>{p.tier=Number(t.value)});
-  else if(t===el('rarity'))edit(p=>{p.rarity=t.value});
+  else if(t===el('rarity'))edit(p=>changeRarity(p,t.value));
+  else if(t.hasAttribute('data-trait'))edit(p=>{p.armory={...p.armory,[t.dataset.trait]:t.value}});
   else if(t===el('super'))edit(p=>{p.super=t.checked});
   else if(t.hasAttribute('data-enchant'))edit(p=>{p.enchants[t.dataset.enchant][1]=Number(t.value)});
   else if(t.hasAttribute('data-gem'))edit(p=>{p.gems[t.dataset.gem][1]=Number(t.value)});
@@ -407,6 +433,7 @@ async function start(){
   const code=new URLSearchParams(location.hash.slice(1)).get('build');
   try{
     if(code)build=await decodePlan(code);
+    else if(params.has('example')&&Object.hasOwn(sets,params.get('example')))build=setExample(params.get('example'));
     else if(params.has('category')||params.has('item')||params.has('affix')){
       const seed=fromGuide(params);
       if(!seed)throw new Error('No matching gear');
@@ -421,7 +448,7 @@ async function start(){
     notify('Couldn’t open this build. Showing the example instead.');
   }
   if(!build.gear[key])key=Object.keys(build.gear)[0]||'mainhand';
-  tab='affixes';
+  tab=build.gear[key]?.armory?'armory':'affixes';
   render();
 }
 window.addEventListener('hashchange',()=>{

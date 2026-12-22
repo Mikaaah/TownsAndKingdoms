@@ -1,3 +1,4 @@
+import {corruptions} from './gear-armory.mjs';
 import {byAffix} from './gear-rolls.mjs';
 
 // Unidentified Loot 1.3.0.4, armory/synergy/Pair. Some effects (e.g. Storm)
@@ -41,10 +42,12 @@ export function rollMatches(a,filter) {
   if(filter==='precision')return precision(a);
   return synergyPart(a)===filter || pairFor(a)?.id===filter;
 }
-// Only equipped affixes are simulated. No Curios, gem or enchantment bonuses.
+// Only equipped affixes and two named corruptions supply synergy flags.
 export function buildPairs(build) {
   const found = new Set();
   for(const slot of ['mainhand','offhand','helmet','chestplate','leggings','boots']){
+    const part=corruptions[build.gear[slot]?.armory?.corruption]?.part;
+    if(part)found.add(part);
     for(const [id] of build.gear[slot]?.affixes ?? []){
       const part=synergyPart(byAffix.get(id));
       if(part)found.add(part);
