@@ -212,8 +212,22 @@ export const RELEASE_1_2_0 = {
   javaVersion: 21,
 } as const;
 
+export const RELEASE_1_2_1 = {
+  version: '1.2.1',
+  date: '2026-12-22',
+  title: 'Capes, Concertos & Contraptions',
+  summary: 'Try on capes and Elytra, conduct 24 new Music spells and awaken a weapon as you hunt matching gear sets. Back at the factory, mix eight Andesite Alloy or Rose Quartz at once and print nine Printed Silicon from one block.',
+  notes: { path: 'releases/1-2-1/', label: 'Read the full 1.2.1 changelog' },
+  clientDownload: null,
+  serverDownload: null,
+  minecraftVersion: '1.21.1',
+  neoforgeVersion: '21.1.267',
+  javaVersion: 21,
+} as const;
+
 // Keep the newest changelog first. Only link specific files once their IDs are verified.
 export const RELEASES = [
+  RELEASE_1_2_1,
   RELEASE_1_2_0,
   RELEASE_1_1_3,
   RELEASE_1_1_2,

@@ -127,8 +127,9 @@ test('Nether and End cards open their own exploration sections', () => {
  dom.window.close();
 });
 
-test('release history starts with The Equipment Quality Update and links only verified files', () => {
+test('release history starts with Capes, Concertos & Contraptions and links only verified files', () => {
   const versions = [
+    ['1.2.1', '2026-12-22', 'all', null],
     ['1.2.0', '2026-12-20', 'all', null],
     ['1.1.3', '2026-12-17', 'all', null],
     ['1.1.2', '2026-12-14', 'all', null],
@@ -151,7 +152,7 @@ test('release history starts with The Equipment Quality Update and links only ve
     const [notes, ...files] = article.querySelectorAll('.release-links a');
     assert.deepEqual(files.map(a => a.href.split('/').pop()), [client, server].filter(Boolean));
     assert.ok(search.some(doc => doc.url === notes.href && doc.name.includes(version)), version);
-    if (index >= 6) continue;
+    if (index >= 7) continue;
     const page = new JSDOM(route(notes.href.split('/TownsAndKingdoms/')[1].slice(0, -1)));
     const main = page.window.document.querySelector('main');
     assert.ok(main.querySelectorAll('section h2').length >= 3);
@@ -164,9 +165,10 @@ test('release history starts with The Equipment Quality Update and links only ve
     assert.deepEqual([...main.querySelectorAll('.button-row a')].map(a => a.href), files.map(a => a.href));
     page.window.close();
   }
-  assert.match(published[0].querySelector('h2').textContent, /1\.2\.0 · The Equipment Quality Update/);
-  assert.match(published[1].querySelector('h2').textContent, /1\.1\.3 · Steam, Shells & Crimson Rites/);
-  assert.match(published[2].querySelector('h2').textContent, /1\.1\.2 · The Dragon Returns/);
+  assert.match(published[0].querySelector('h2').textContent, /1\.2\.1 · Capes, Concertos & Contraptions/);
+  assert.match(published[1].querySelector('h2').textContent, /1\.2\.0 · The Equipment Quality Update/);
+  assert.match(published[2].querySelector('h2').textContent, /1\.1\.3 · Steam, Shells & Crimson Rites/);
+  assert.match(published[3].querySelector('h2').textContent, /1\.1\.2 · The Dragon Returns/);
   assert.equal(search.filter(doc => doc.url.endsWith('/releases/1-1-2/')).length, 1);
   assert.doesNotMatch(JSON.stringify(search), /1\.1\.2 preview/i);
   for (const routeName of ['releases', 'releases/1-1-2', 'bosses', 'mechanics', 'guides/server-setup']) {
@@ -178,16 +180,19 @@ test('release history starts with The Equipment Quality Update and links only ve
   log.window.close();
 });
 
-test('1.2.1 preview links every section without replacing the public release', () => {
+test('1.2.1 is the current release and links every section', () => {
   const url = '/TownsAndKingdoms/releases/1-2-1/';
   const log = new JSDOM(route('releases'));
   const notes = new JSDOM(route('releases/1-2-1'));
   const main = notes.window.document.querySelector('main');
   assert.equal(log.window.document.querySelector('#v1-2-1 a').getAttribute('href'), url);
-  assert.equal(log.window.document.querySelector('main article').id, 'v1-2-0');
+  assert.equal(log.window.document.querySelector('main article').id, 'v1-2-1');
   assert.equal(main.querySelector('.release-back').getAttribute('href'), '/TownsAndKingdoms/releases/');
-  assert.ok(main.querySelector('a[href="/TownsAndKingdoms/releases/1-2-0/"]'));
-  assert.ok(!main.querySelector('a[href*="/modpacks/towns-kingdoms/files/"]'));
+  assert.match(main.querySelector('.eyebrow').textContent, /1\.2\.1 · 22 December 2026/);
+  assert.doesNotMatch(notes.window.document.title + main.querySelector('.eyebrow').textContent, /preview/i);
+  assert.doesNotMatch(log.window.document.querySelector('main').textContent, /1\.2\.1 preview/i);
+  assert.match(main.querySelector('#scripts').textContent, /50 files/);
+  assert.match(main.querySelector('#scripts').textContent, /45 missing JEI spell guides/);
   for (const link of main.querySelectorAll('a[href^="#"]')) {
     assert.ok(main.querySelector(link.hash), link.hash);
   }
@@ -197,12 +202,17 @@ test('1.2.1 preview links every section without replacing the public release', (
   assert.match(main.querySelector('#mods').textContent, /CreativeCore/);
   assert.match(main.querySelector('#mods').textContent, /AstemirLib/);
   const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
-  assert.equal(search.filter(doc => doc.url === url).length, 1);
+  assert.deepEqual(search.filter(doc => doc.url === url).map(doc => doc.name), ['TNK3 1.2.1 release notes']);
+  for (const page of ['releases', 'guides/server-setup', 'servers']) {
+    const doc = new JSDOM(route(page));
+    assert.ok(doc.window.document.querySelector(`main a[href="${url}"]`), page);
+    doc.window.close();
+  }
   log.window.close();
   notes.window.close();
 });
 
-test('1.2.0 is the current release in the handbook and search', () => {
+test('1.2.0 remains available in the handbook and search', () => {
   const url = '/TownsAndKingdoms/releases/1-2-0/';
   const notes = new JSDOM(route('releases/1-2-0'));
   const main = notes.window.document.querySelector('main');
@@ -216,11 +226,6 @@ test('1.2.0 is the current release in the handbook and search', () => {
   assert.doesNotMatch(main.textContent, /Simply Tooltips/i);
   const search = JSON.parse(readFileSync(resolve(root, 'dist/data/search.json'), 'utf8'));
   assert.deepEqual(search.filter(doc => doc.url === url).map(doc => doc.name), ['TNK3 1.2.0 release notes']);
-  for (const page of ['releases', 'guides/server-setup', 'servers']) {
-    const doc = new JSDOM(route(page));
-    assert.ok(doc.window.document.querySelector(`main a[href="${url}"]`), page);
-    doc.window.close();
-  }
   notes.window.close();
 });
 

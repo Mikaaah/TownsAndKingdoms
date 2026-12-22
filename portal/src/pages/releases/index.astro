@@ -7,10 +7,6 @@ import { href } from '../../lib/data';
   <p class="eyebrow">Handbook</p>
   <h1>Update Log</h1>
   <p class="intro">Public releases of Towns &amp; Kingdoms 3 — Beyond the Forge, newest first.</p>
-  <aside class="callout" id="v1-2-1">
-    <strong>1.2.1 preview · Capes, Concertos &amp; Contraptions</strong>
-    <p>Browse your capes, conduct 24 Music spells, collect matching gear sets and print nine circuits in one pass. <a href={href('releases/1-2-1/')}>Read the full 1.2.1 changelog</a>.</p>
-  </aside>
   <div class="prose update-log">
     {RELEASES.map(({ version, date, title, summary, notes, clientDownload, serverDownload }) => (
       <article id={`v${version.replaceAll('.', '-')}`}>

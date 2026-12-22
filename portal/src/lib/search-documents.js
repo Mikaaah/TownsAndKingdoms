@@ -20,7 +20,6 @@ const articleEntries = [
   ['dimensions/','Dimensions','Travel to the Aether, Twilight Forest, the Otherside, Nether and End.'],
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
-  ['releases/1-2-1/', 'TNK3 1.2.1 preview · Capes, Concertos & Contraptions', 'Update Log, changelog, TNK Progression cape selector, Birthday Monarch, tnkcape, Workshop, Trading Hub, Create Nuclear radiation, Unidentified Loot, Armory, Elytra, Hunting Seals, awakening, corruption, set bonuses, keystones, Resonant Arcana, School of Music, Cadence, Create mixers, Andesite Alloy, Rose Quartz, Printed Silicon, Diesel Generators, Immersive Engineering, Factory Gauge, Thaumaturge Research Helper, Create Thaumaturgy, Pech Trading Depot, Trading Floor, KubeJS, assets, CreativeCore, AstemirLib.'],
   ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
   ['mechanics/#campaign-ceilings','Story level caps by chapter','Compare the 1.1.1 and 1.1.2 chapter unlocks, character level ceilings and prestige at 100–105.'],
   ['bosses/#ender-dragon','Ender Dragon fight · 1.1.2','Crystal Link, Sky Snare, Updraft, Wingbeat, Riftstorm, Shulker’s Call, Voidfire, Dragonfire, End Crystal waves, armor and the Dragon Egg.'],
@@ -68,6 +67,7 @@ export function buildSearchDocuments(datasets, base) {
     if (release.version === '1.0.1') terms.push('Combat Punchy Curios Deepslate Vault');
     if (release.version === '1.1.3') terms.push('Steam Engine, Brass Machine, Gravel to Flint, Mechanical Press, Limestone, Millstone, Suspicious Rock, Nautilus Shells, milling byproducts, dyes, seeds, straw, Thaumaturge cultists, obelisks, Drygmy Henge, Unidentified Loot, Workshop, Spiral Abyss shield objectives, spell damage and Builder’s Brush');
     if (release.version === '1.2.0') terms.push('Unidentified Loot, Perfect gear, quality percentage, affix rolls, crit chance, crit damage, Shift, Alt, Simply Swords, Artifacts, Curios, Mechanical Identifier, Drygmy Henge, Containment Jar, Crimson Rites, Spiral Abyss shield, Workshop, Builder’s Brush, Reliquified, Cataclysm, Relics, Ars, Apotheosis, Iron’s Spellbooks, Epic Fight, WoM Plus');
+    if (release.version === '1.2.1') terms.push('Update Log, changelog, TNK Progression cape selector, Birthday Monarch, tnkcape, Workshop, Trading Hub, Create Nuclear radiation, Unidentified Loot, Armory, Elytra, Hunting Seals, awakening, corruption, set bonuses, keystones, Resonant Arcana, School of Music, Cadence, Create mixers, Andesite Alloy, Rose Quartz, Printed Silicon, Diesel Generators, Immersive Engineering, Factory Gauge, Thaumaturge Research Helper, Create Thaumaturgy, Pech Trading Depot, Trading Floor, KubeJS, assets, CreativeCore, AstemirLib, JEI, spell guides, Meteor Dive');
     add('Guides', release.notes.path, 'TNK3 ' + release.version + ' release notes', terms, base + release.notes.path, 'Update Log');
   }
   const tooltipCategories = {spell:'Spells',glyph:'Glyphs',enchantment:'Enchantments'};
