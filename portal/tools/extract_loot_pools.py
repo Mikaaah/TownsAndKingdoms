@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-# ProgressionMath.rollTier in TNK Progression 1.1.14, called by LevelTierRoll.
+# ProgressionMath.rollTier in TNK Progression 1.1.16, called by LevelTierRoll.
 LEVEL_GROUPS = (
     (1, 10, ((0, 20), (1, 80))),
     (11, 20, ((1, 55), (2, 45))),
@@ -16,9 +16,11 @@ LEVEL_GROUPS = (
     (81, 94, ((4, 15), (5, 55), (6, 30))),
     (95, 100, ((5, 60), (6, 35), (7, 5))),
 )
-# TNK Loot 1.1.5 applies LootRuleSet after reading the configured tier ranges.
+# TNK Loot 1.3.0.4 normalizes older weapon entries in ConfigCategoryMixin.
+HELD_RELICS = {'relics:chorus_staff', 'reliquified_ars_nouveau:architects_staff'}
+# LootRuleSet and NativeElytra exclude these after reading the tier ranges.
 RESERVED = {
-    'ars_nouveau:apprentice_spell_book', 'ars_nouveau:archmage_spell_book', 'ars_nouveau:summon_focus',
+    'minecraft:elytra', 'ars_nouveau:apprentice_spell_book', 'ars_nouveau:archmage_spell_book', 'ars_nouveau:summon_focus',
     'cataclysm:astrape', 'cataclysm:bulwark_of_the_flame', 'cataclysm:ceraunus',
     'cataclysm:ignitium_elytra_chestplate', 'cataclysm:meat_shredder', 'cataclysm:the_annihilator',
     'cataclysm:the_immolator', 'cataclysm:unbreakable_skull', 'legendary_monsters:anchor_handle',
@@ -101,8 +103,9 @@ def catalog(pack: Path, metadata_path: Path, tiers_config: dict, boss_config: di
         for prefix, dimension in REQUIRED_ORIGIN.items():
             if item.startswith(prefix):
                 routes = [dimension]
+        category = 'accessory' if item in HELD_RELICS and row['category'] == 'weapon' else row['category']
         equipment.append({
-            'id': item, 'name': name_of(item), 'category': row['category'],
+            'id': item, 'name': name_of(item), 'category': category,
             'minTier': low, 'maxTier': high, 'dimensions': routes,
         })
 

@@ -43,7 +43,7 @@ for origin in origin_rows:
     entry['bonuses']=origin['bonuses']
     origins.append(entry)
 
-# TNK Progression 1.1.14, ProgressionMath. The last step repeats the total cost to reach 104.
+# TNK Progression 1.1.16, ProgressionMath. The last step repeats the total cost to reach 104.
 campaign_max=100
 maximum=105
 prestige_steps=[1_000_000,1_200_000,1_400_000,1_600_000]
@@ -132,7 +132,7 @@ leveling={
      'Level 105 also grants the Eternal Sovereign title and permanent bonuses to mining speed, maximum mana and damage reduction.'
    ],anchor='prestige'),
    section('Campaign ceilings',[
-     f'Characters begin with a level ceiling of {progression["ceilings"][0]}. These are the configured loot brackets for 1.1.1. The Story skips some brackets.',
+     f'Characters begin with a level ceiling of {progression["ceilings"][0]}. The Story raises your cap after each chapter. At 100, prestige opens the path to 105.',
      'At a ceiling below level 100, XP pauses until you unlock the next bracket. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending remain personal.',
      'Mark completed chapters in The Story to unlock the next cap. Exploration dimensions and the Wither remain accessible.'
    ],ceilings),
@@ -219,7 +219,7 @@ for tier in tiers:
     band=rarities['tier_affix_bands'][tier['rank']]
     tier_rows.append({'Tier':tier['rank'],'Name':tier['name'],'Base identification XP':base_costs.get(str(tier['rank']),loot_config['identification_costs']['default']),
                       'Affix roll band':f'{number(band["min"]*100)}–{number(band["max"]*100)}%'})
-# TNK Loot 1.1.5 uses RarityOdds and tnk-beta.json for sealed drops.
+# TNK Loot 1.3.0.4 uses RarityOdds and tnk-beta.json for sealed drops.
 def percentage(value):
     return number(100*value)+'%'
 
@@ -289,23 +289,24 @@ dimension_rows=[{'Dimension':label(d['dimension']),'Local equipment families':',
                  'Global equipment':'Included'if d['include_global_equipment']else 'Local pool only'}for d in dimensions['routes']]
 loot={
  'title':'Unidentified Loot',
- 'summary':'Bring equipment discoveries home, reveal their identity and affixes, then keep, trade or salvage what you find.',
+ 'summary':'Choose a Hunting Seal, check which items can drop and compare rarity odds. Use the Identifier to reveal up to seven pieces of equipment at once.',
  'equipmentEntries':equipment_count,
  'tiers':tiers,
  'rarities':[{k:v for k,v in q.items() if k not in ('weight','boss_weight')} for q in rarities['qualities']],
  'sections':[
    section('The appraisal loop',[
      'Find unidentified equipment in exploration loot or from eligible enemies. Its token carries the equipment category, loot tier, source and sealed roll information.',
-     'Bring it to an Identifier station to inspect the pool and reveal the result. Handheld identification is disabled; the station and Mechanical Identifier provide the reveal routes.',
+     'Inspect the possible results at an Identifier. Use the seven-slot tray to identify a batch or pipe XP fluid into a Mechanical Identifier.',
      'Identification at the manual station spends vanilla XP points after applying any available salvage credit.',
      'Keep a useful find, trade it, or salvage unwanted identified gear. Discoveries fill your personal collection and pool previews help you plan future expeditions.'
    ]),
    section('Equipment discovery',[
      f'Eligible ordinary hostile kills have a {percentage(drop["equipmentDropChance"])} equipment roll.',
+     f'A Drygmy Henge has one {percentage(drop["equipmentDropChance"] * 0.25)} chance per completed cycle with an eligible hostile mob in a Containment Jar. Tier and rarity use the chosen mob’s captured level, up to 100. Extra jars expand the selection without raising the chance. Bosses and minibosses are excluded.',
      'Each eligible chest makes one draw. It can select equipment, a utility accessory or neither. An empty pool gives no item. Vanilla End City treasure uses a dedicated pool for players in the End.'
    ],chest_rows),
    section('Tier, rarity and fighting style',[
-     'Loot tier describes the equipment band. Rarity controls the quality of its roll. Neither is the weapon’s Epic Fight moveset or the production chapter used to craft machines.',
+     'Tier determines which equipment is available and the range of its bonuses. Rarity determines the available affix slots. Quality measures where the scored bonuses landed within their ranges.',
      f'The ordinary pools list {equipment_count:,} entries across tiers 0 to 7. Common through Mythic are six separate rarity grades.',
      'Tier bounds the relative affix roll band. The band is a quality range for attribute rolls, not a direct percentage increase to attack damage.'
    ],tier_rows),
@@ -323,7 +324,7 @@ loot={
    section('Special rarity rolls',[
      'These sources use their own odds independently of ordinary rarity ceilings. A dedicated miniboss pool always uses miniboss odds. Other dedicated boss pools use tier 7 odds at tier 7 and standard boss odds below that.'
    ],special_rows),
-   section('Rarity ceilings','These are the 1.1.1 loot brackets. In 1.1.2, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.',ceilings),
+   section('Rarity ceilings','Both character level and your Story ceiling restrict ordinary rarity. For example, a ceiling of 60 permits Mythic drops, but your character must also reach level 51.',ceilings),
    section('Identification prices',[
      'For affix-capable equipment and native jewellery, identification cost is the loot-tier base price multiplied by the rarity multiplier, rounded up to a whole vanilla XP point. Other compatibility items retain their base price.',
      'At the manual station, stored salvage credit reduces the bill before vanilla XP is charged. The table shows the full price before credit.',
@@ -355,8 +356,8 @@ loot={
      'Regional equipment uses the ordinary discovery rules. The item’s origin dimension helps choose which local families can appear.'
    ],dimension_rows),
    section('Affixes and collections',[
-     'Apotheosis supplies the affix system. The item’s loot tier and rarity shape its bounded roll while native item properties and supported custom weapon behavior remain part of the result.',
-     'Collection records, pool previews, rarity reveals and salvaging are enabled. Unseen collection entries can remain silhouettes until discovered.'
+     'Hold Shift to compare a piece with your equipped gear. Check each affix’s percentage to see how close it came to its best roll. An item earns Perfect when all its scored rolls reach their maximum.',
+     'The Loot Journal records discoveries. Unseen items can appear as silhouettes. A Relic’s research prompt and progress appear on its gear card.'
    ])
  ]
 }

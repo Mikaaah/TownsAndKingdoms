@@ -51,18 +51,42 @@ const processLinks = [
   ['ars_nouveau:imbuement', 'Imbuement'],
 ].filter(([id]) => processes.has(id));
 const percent = (value: number) => new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 2 }).format(value);
+const detail = (id: string) => '#recipe=' + encodeURIComponent(id);
+const batches = [
+  ['Andesite Alloy', 'tnk:chapter_02/mixing/andesite_alloy_batch_'],
+  ['Rose Quartz', 'tnk:chapter_04/mixing/rose_quartz_batch_'],
+];
 ---
 <Layout title="Recipes" description="Search recipes added or changed by Towns & Kingdoms, including mechanisms, crafting patterns and machine processes." wide>
   <p class="eyebrow">Reference / Production</p>
   <h1>Recipes</h1>
   <p class="intro">Search the pack’s recipes by result or ingredient. Open a recipe to see its materials, crafting pattern or machine steps.</p>
-  <p>In <a href={href('releases/1-1-2/')}>1.1.2</a>, a Deployer holding the <a href={href('bosses/#dragon-egg')}>Dragon Egg</a> turns one Echo Shard into one Boss Respawn Token. The Deployer keeps the egg.</p>
-  <p>The same patch adds clay unpacking, halves the rubber compression time and lets you combine the parts for a Windmill Bearing, Sticky Mechanical Piston, Packager, Repackager or Arcane Pump in any order.</p>
   <div class="button-row recipe-jump-links">
     <a class="button button-primary" href="#recipe-results">Find a recipe</a>
     <a class="button" href={href('tutorials/')}>Build guides</a>
     <a class="button" href={href('chapters/')}>Chapter guide</a>
   </div>
+
+  <section aria-labelledby="latest-recipes">
+    <h2 id="latest-recipes">New in 1.2.1</h2>
+    <p>Load the Basin before the mixer starts. It picks the largest matching batch. The three sizes take 30, 40 and 50 base ticks respectively. RPM affects the full cycle.</p>
+    <ul>
+      {batches.map(([name, prefix]) => <li><strong>{name}</strong>
+        {[2, 4, 8].map(n => <span> · <a aria-label={`Mix ${n} ${name}`} href={detail(prefix + n)}>{n} items</a></span>)}
+      </li>)}
+      <li>One Block of Silicon yields <a href={detail('tnk:ae2_compat/sequenced_assembly/printed_silicon_from_block')}>9 Printed Silicon</a>. The Deployer keeps the press. <a href={href('recipes/?q=from_block&type=create%3Asequenced_assembly#recipe-results')}>See all five block prints</a>.</li>
+      <li>One <a href={detail('tnk:machines/tier_03/native_upgrade/create/factory_gauge/0')}>plain</a> or <a href={detail('create_vibrant_vaults:crafting/factory_gauge_from_vibrant_stock_links')}>dyed Stock Link</a> and two Precision Mechanisms make two Factory Gauges.</li>
+      <li>Craft a <a href={detail('create_thaumaturgy:arcane_workbench/pech_trading_depot')}>Pech Trading Depot</a> for 15 vis after <a href={href('releases/1-2-1/#research')}>Trading with Pechs</a>. Put the Arcane Mechanism below the Trading Depot.</li>
+      <li>Choose a <a href={href('gear/#hunting-seals')}>Hunting Seal</a> before your next loot run. Open the recipe for
+        <a href={detail('tnkloot:seal_of_the_duelist')}>Duelist</a>, <a href={detail('tnkloot:seal_of_the_colossus')}>Colossus</a>, <a href={detail('tnkloot:seal_of_the_arcanist')}>Arcanist</a> or <a href={detail('tnkloot:seal_of_precision')}>Precision</a>.</li>
+    </ul>
+    <p><a href={href('releases/1-2-1/#factory')}>Compare batch costs and print yields</a> · <a href={href('releases/1-2-1/#fuel')}>Compare fuels and convert old stock</a></p>
+    <details>
+      <summary>Boss Respawn Tokens and earlier recipe changes</summary>
+      <p>A Deployer holding the <a href={href('bosses/#dragon-egg')}>Dragon Egg</a> turns one Echo Shard into one Boss Respawn Token. The Deployer keeps the egg.</p>
+      <p><a href={href('releases/1-1-2/')}>Update 1.1.2</a> also added clay unpacking, halved rubber compression time and made the Windmill Bearing, Sticky Mechanical Piston, Packager, Repackager and Arcane Pump shapeless.</p>
+    </details>
+  </section>
 
   {milestones.length > 0 && <section class="recipe-landmarks" aria-labelledby="landmark-title">
     <h2 id="landmark-title">Chapter recipes</h2>
@@ -148,7 +172,7 @@ const percent = (value: number) => new Intl.NumberFormat('en', { style: 'percent
   {rules.length > 0 && <section class="section" id="production-rules">
     <p class="eyebrow">Industrial processes</p>
     <h2>Excavator deposits &amp; liquid fuel</h2>
-    <p class="muted">Check the yield and chance of each ore, or compare how fuels behave in a diesel engine.</p>
+    <p class="muted">Check the yield and chance of each ore, or the burn time of a bucket in a Liquid Blaze Burner. See <a href={href('releases/1-2-1/#fuel')}>diesel engines and generators</a> for power and runtime.</p>
     <div class="process-rules">{rules.map((rule: any) => {
       const recipe = rule.recipe;
       return <details id={'rule-' + rule.id.replace(':', '/')} class="process-rule">

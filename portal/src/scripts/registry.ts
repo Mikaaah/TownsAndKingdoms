@@ -79,7 +79,7 @@ function recipeMatches(recipe:any,query:string,scope:string) {
  const output = [recipe.name,recipe.outputComponentLabel,...outputIds,...arr(recipe.outputs).map(row=>row.name)];
  const ingredients = inputs.flatMap(input=>[input.name,input.id,input.componentLabel]);
  const fields = scope==='output' ? output : scope==='ingredient' ? ingredients
-  : [...output,...ingredients,recipe.id,recipe.modName,recipe.processName];
+  : [...output,...ingredients,recipe.id,...arr(recipe.aliases),recipe.modName,recipe.processName];
  const haystack = fields.join(' ').toLowerCase();
  return query.split(/\s+/).every(term=>haystack.includes(term));
 }
@@ -215,6 +215,8 @@ function recipeDetail(record:any) {
     <div><dt>Process</dt><dd>${escape(record.processName||words(record.type))}</dd></div>
     ${hasTier(record)?`<div><dt>Production tier</dt><dd>${escape(tierName(record))}${record.chapter?' · '+escape(chapterName(record.chapter)):''}</dd></div>`:''}
     ${recipe.heat_requirement?`<div><dt>Heat</dt><dd>${escape(words(recipe.heat_requirement))}</dd></div>`:''}
+    ${recipe.vis?`<div><dt>Vis cost</dt><dd>${escape(recipe.vis)} vis</dd></div>`:''}
+    ${recipe.type==='create:mixing'&&recipe.processing_time?`<div><dt>Base mixing time</dt><dd>${escape(recipe.processing_time)} ticks</dd></div>`:''}
   </dl>
   ${staging}
   <h3>Ingredients</h3><ul class="ingredient-list recipe-ingredient-list">${inputs}</ul>
@@ -224,7 +226,7 @@ function recipeDetail(record:any) {
   ${pathLinks}`;
 }
 function openDetail(id:string,updateHash=true) {
-  const r=records.find(r=>r.id===id);if(!r||!dialog||!body)return;
+  const r=records.find(r=>r.id===id || (type==='recipes' && r.aliases?.includes(id)));if(!r||!dialog||!body)return;
   let content='';
   if(type==='weapons')content=`<dl class="detail-grid"><div><dt>Weapon style</dt><dd>${escape(r.styleName||'Native handling')}</dd></div><div><dt>Moveset provider</dt><dd>${escape(r.provider||'Native')}</dd></div><div><dt>Archetype</dt><dd>${escape(r.archetype||'—')}</dd></div><div><dt>Grip</dt><dd>${escape(r.grip||'—')}</dd></div>${r.styleTier?`<div><dt>Style tier</dt><dd>${escape(r.styleTier)}</dd></div>`:''}${hasTier(r)?`<div><dt>Crafting progression</dt><dd>${escape(tierName(r))}</dd></div>`:''}${r.lootTier!==null&&r.lootTier!==undefined?`<div><dt>Loot tier</dt><dd>${escape(r.lootTier)}</dd></div>`:''}</dl>${r.styleId?`<p class="detail-note">Style ID <code>${escape(r.styleId)}</code></p>`:''}${statRows(r)}<div class="detail-section"><a href="${base}/recipes/?q=${encodeURIComponent(r.id)}" class="button">Find crafting recipes →</a></div>`;
   else if(type==='recipes')content=recipeDetail(r);

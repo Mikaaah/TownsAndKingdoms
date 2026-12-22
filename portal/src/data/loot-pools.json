@@ -1200,7 +1200,7 @@
     {
       "id": "relics:chorus_staff",
       "name": "Chorus Staff",
-      "category": "weapon",
+      "category": "accessory",
       "minTier": 2,
       "maxTier": 6,
       "dimensions": []

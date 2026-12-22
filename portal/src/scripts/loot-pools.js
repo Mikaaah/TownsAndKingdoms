@@ -17,6 +17,7 @@ function canonicalHash(hash) {
 function mountCatalog(root) {
   const scope = root.querySelector('[data-pool-scope]');
   const dimension = root.querySelector('[data-pool-dimension]');
+  const seal = root.querySelector('[data-pool-seal]');
   const boss = root.querySelector('[data-pool-boss]');
   const search = root.querySelector('[data-pool-search]');
   const category = root.querySelector('[data-pool-category]');
@@ -39,6 +40,8 @@ function mountCatalog(root) {
     element,
     id: element.dataset.item,
     category: element.dataset.category,
+    seals: element.dataset.seals?.split(' ') ?? [],
+    city: Boolean(element.dataset.city),
     minTier: Number(element.dataset.minTier),
     maxTier: Number(element.dataset.maxTier),
     dimensions: element.dataset.dimensions?.split(' ').filter(Boolean) ?? [],
@@ -59,7 +62,9 @@ function mountCatalog(root) {
   function matches(row, ranks, region, includeGlobal, encounter, terms) {
     if (category.value && row.category !== category.value) return false;
     if (exactItem && row.id !== exactItem) return false;
+    if (mode === 'city' && !row.city) return false;
     if (mode === 'levels') {
+      if (seal.value && !row.seals.includes(seal.value)) return false;
       if (!ranks.some(rank => row.minTier <= rank && rank <= row.maxTier)) return false;
       if (region && (row.dimensions.length ? !row.dimensions.includes(region) : !includeGlobal)) return false;
     }
@@ -128,6 +133,10 @@ function mountCatalog(root) {
         search.value = exactItem;
         category.value = '';
       }
+    } else if (hash === '#end-city') {
+      mode = 'city';
+      route = hash;
+      title.textContent = 'End City treasure';
     } else if (bossOptions.has(hash)) {
       mode = 'bosses';
       route = hash;
@@ -167,7 +176,7 @@ function mountCatalog(root) {
   });
   scope.addEventListener('change', () => navigate(scope.value));
   boss.addEventListener('change', () => navigate(boss.value));
-  for (const filter of [category, dimension]) {
+  for (const filter of [category, dimension, seal]) {
     filter.addEventListener('change', () => {
       page = 1;
       render();

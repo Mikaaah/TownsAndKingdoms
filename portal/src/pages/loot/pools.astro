@@ -41,6 +41,18 @@ interface SearchItem extends Equipment {
 }
 
 const catalog: LootCatalog = data('loot-pools');
+const targets: {
+  seals: Record<string, string[]>;
+  utility: string[];
+  endCityChance: number;
+  endCity: { name: string; weight: number; items: string[] }[];
+} = data('loot-targets');
+const seals = new Map<string, string[]>();
+for (const [name, ids] of Object.entries(targets.seals)) {
+  for (const id of ids) seals.set(id, [...(seals.get(id) ?? []), name]);
+}
+const city = new Map(targets.endCity.flatMap(group => group.items.map(id => [id, group] as const)));
+const groupTotal = targets.endCity.reduce((total, group) => total + group.weight, 0);
 const poolItems = new Map<string, SearchItem>();
 for (const item of catalog.equipment) poolItems.set(item.id, { ...item, ordinary: item, bosses: [] });
 for (const pool of catalog.bossPools) {
@@ -88,12 +100,13 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
 <Layout title="Unidentified Loot Pools" description="Find every configured unidentified loot option by encounter level, token tier, dimension, item or boss." wide>
   <p class="eyebrow"><a href={href('loot/')}>Loot &amp; Appraisal</a> / Pool catalog</p>
   <h1>Unidentified Loot Pools</h1>
-  <p class="intro">Look up what an unidentified token can reveal. Browse ordinary pools by encounter level or token tier, or see the equipment in a boss’s dedicated pool.</p>
+  <p class="intro">Look up an unidentified token by encounter level, tier or boss. For ordinary drops, choose a Hunting Seal to see which items it favors.</p>
 
   <section class="loot-catalog" data-loot-catalog data-page-size={pageSize} data-mode="levels" aria-label="Unidentified loot catalog">
     <nav class="pool-modes" aria-label="Browse loot by source">
       <a href={'#' + firstGroup.id} data-pool-mode="levels" aria-current="location"><Icon name="layers" /> Level pools</a>
       <a href="#bosses" data-pool-mode="bosses"><Icon name="sword" /> Boss drops</a>
+      <a href="#end-city" data-pool-mode="city"><Icon name="box" /> End City</a>
       <a href="#items" data-pool-mode="items"><Icon name="search" /> Find an item</a>
     </nav>
 
@@ -119,6 +132,13 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
           {catalog.dimensions.map(dimension => <option value={dimension.id} data-global={String(dimension.includeGlobal)}>{dimension.name}</option>)}
         </select>
       </div>
+      <div class="pool-filter" data-pool-controls="levels">
+        <label for="loot-pool-seal">Hunting Seal</label>
+        <select id="loot-pool-seal" data-pool-seal aria-controls="loot-pool-results">
+          <option value="">All equipment</option>
+          {Object.keys(targets.seals).map(name => <option value={name}>{name} targets</option>)}
+        </select>
+      </div>
       <div class="pool-filter" data-pool-controls="bosses" hidden>
         <label for="loot-pool-boss">Boss</label>
         <select id="loot-pool-boss" data-pool-boss aria-controls="loot-pool-results">
@@ -140,13 +160,18 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
     </div>
 
     <div class="pool-explanation" data-pool-controls="levels">
-      <p>Effective encounter level is capped by your unlocked character ceiling. A token’s tier, category and origin dimension determine which items it can reveal.</p>
+      <p>Effective encounter level is capped by your unlocked character ceiling. Mob drops can include accessories. Ordinary chest rolls draw accessories from a separate pool of {targets.utility.length} utility items.</p>
+      <p>The filter shows favored items. Other drops remain possible. <a href={href('gear/#hunting-seals')}>Precision</a> favors critical affixes, so it has no item filter.</p>
       {catalog.levelGroups.map(group => <ul class="tier-rolls" aria-label={`Tier rolls at levels ${range(group)}`}
         data-pool-info={'#' + group.id} hidden={group.id !== firstGroup.id}>
         {group.tiers.map(tier => <li>
           <a href={tierHash(tier.rank)} data-pool-route><strong>{tier.chance}%</strong> {tiers.get(tier.rank)!.name}</a>
         </li>)}
       </ul>)}
+    </div>
+    <div class="pool-explanation" data-pool-controls="city" hidden>
+      <p>Eligible End City treasure chests in the End have a <strong>{fmt(targets.endCityChance * 100)}% chance</strong> to add a Tier 5 token. The game picks a group, then one item from that group with equal odds. Filtering the list leaves these odds unchanged.</p>
+      <p><strong>Looking for Elytra?</strong> Check the ship’s dedicated wing chest. Vanilla Elytra stay outside the identification pool. Previously emptied chests stay empty.</p>
     </div>
     <div class="pool-explanation" data-pool-controls="bosses" hidden>
       <p>{catalog.bossRequiresPlayerKill ? 'Boss tokens require player participation in the kill. ' : ''}Each token appraises into one item from its encounter’s pool.</p>
@@ -170,6 +195,8 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
         <tbody>
           {items.map(item => {
             const ordinary = item.ordinary;
+            const favored = seals.get(item.id);
+            const cityGroup = city.get(item.id);
             const levelGroups = ordinary ? levelGroupsFor(ordinary) : [];
             const icon = iconFor(item);
             const initialRanks = ordinary ? firstGroup.tiers.map(tier => tier.rank).filter(
@@ -178,6 +205,7 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
             const firstTier = initialRanks.at(0) ?? ordinary?.minTier ?? 0;
             const lastTier = initialRanks.at(-1) ?? ordinary?.maxTier ?? 0;
             return <tr data-pool-row data-item={item.id} data-name={item.name} data-category={item.category}
+              data-seals={favored?.join(' ')} data-city={cityGroup?.name}
               data-min-tier={ordinary?.minTier} data-max-tier={ordinary?.maxTier}
               data-dimensions={ordinary?.dimensions.join(' ')} data-bosses={item.bosses.map(({ pool }) => pool.id).join(' ')}
               hidden={!initialVisible.has(item.id)}>
@@ -203,9 +231,17 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
                     <a href={tierHash(lastTier)} data-pool-route data-pool-tier-last hidden={firstTier === lastTier}>{tiers.get(lastTier)!.name}</a>
                   </span>
                   <span class="source-detail">{ordinary.dimensions.map(id => dimensions.get(id)).join(', ') || 'Global equipment'}</span>
+                  {ordinary.category === 'accessory' && <span class="source-detail">
+                    {targets.utility.includes(item.id) ? 'Mob drops and utility chest rolls' : 'Mob drops'}
+                  </span>}
+                  {favored && <span class="source-detail">Favored by {favored.join(' and ')}</span>}
                   <div class="pool-level-links" aria-label="Available at these effective encounter levels">
                     {levelGroups.map(group => <a href={'#' + group.id} data-pool-route aria-label={`Levels ${range(group)}`}>{range(group)}</a>)}
                   </div>
+                </div>}
+                {cityGroup && <div class="pool-city-source">
+                  <a href="#end-city" data-pool-route>End City · Tier 5</a>
+                  <span class="source-detail">{cityGroup.name} · {fmt(100 * cityGroup.weight / groupTotal)}% of tokens · 1 of {cityGroup.items.length} items</span>
                 </div>}
                 {item.bosses.length > 0 && <div class="pool-boss-source">
                   {item.bosses.map(({ pool, weight }) => <div class="pool-boss-link" data-pool-encounter={pool.id}>
@@ -275,6 +311,7 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
   .pool-filter :is(input, select) { width: 100%; min-height: 44px; min-width: 0; }
   .pool-explanation { margin: 12px 0 0; }
   .pool-explanation p { max-width: 80ch; margin: 0; color: var(--muted); font-size: 14px; }
+  .pool-explanation p + p { margin-top: 6px; }
   .tier-rolls { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; padding: 0; list-style: none; }
   .tier-rolls li { margin: 0; }
   .tier-rolls a {
@@ -328,9 +365,11 @@ const initialVisible = new Set(initialItems.slice(0, pageSize).map(item => item.
     font-size: 12px;
     line-height: 1.4;
   }
-  .pool-boss-link + .pool-boss-link { margin-top: 5px; }
+  .pool-boss-link + .pool-boss-link, .loot-catalog[data-mode='items'] .pool-city-source { margin-top: 5px; }
   .pool-level-source + .pool-boss-source { margin-top: 6px; }
   .loot-catalog:not([data-mode='items']) .pool-level-links,
+  .loot-catalog:is([data-mode='levels'], [data-mode='bosses']) .pool-city-source,
+  .loot-catalog[data-mode='city'] :is(.pool-level-source, .pool-boss-source),
   .loot-catalog[data-mode='levels'] .pool-boss-source,
   .loot-catalog[data-mode='bosses'] .pool-level-source { display: none; }
   .pool-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 0; color: var(--muted); }

@@ -143,3 +143,10 @@
   #gb-curios .gb-slot:only-child{grid-column:1/-1}
   #gb-curios .gb-slot:only-child .gb-rank{display:block}
 }
+.gb-range small{color:var(--muted);font-size:12px}
+#gb-pairs h3{margin:18px 0 6px;font-size:16px}
+.gb-pair{border-top:1px solid var(--trim);padding:10px 0;color:var(--muted);font-size:13px}
+.gb-pair strong{color:var(--text);font-weight:600}
+.gb-pair small{display:block;color:var(--muted);margin:3px 0;font-size:13px}
+.gb-pair a{text-decoration:underline;text-underline-offset:.2em}
+.gb-total .gb-pair p{margin:4px 0 0}

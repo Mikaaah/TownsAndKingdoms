@@ -1,5 +1,6 @@
+import {buildPairs,parts,pairFor} from './gear-synergies.mjs';
 import icons from '../data/gear-icons.json' with {type:'json'};
-import {byAffix,byRarity,categories,nativeAffinity,rarities,tiers,types,rangeText,roll,signed} from './gear-rolls.mjs';
+import {byAffix,byRarity,categories,nativeAffinity,quality,rarities,tiers,types,rangeText,roll,signed} from './gear-rolls.mjs';
 import {
   allowed,blank,blocked,bonuses,byEnchant,byItem,canEnchant,cleanBuild,compatibleSlot,
   conflict,decodePlan,demo,eligibleAffixes,enchants,encodePlan,enchantMax,fillPiece,fixed,
@@ -77,6 +78,19 @@ function renderEquipment(){
   control('accessory').disabled=!nextCurio();
   el('alerts').innerHTML=warnings(build).map(n=>`<p>${esc(n)}</p>`).join('');
 }
+function updatePairs(){
+  const pairs=buildPairs(build);
+  el('pairs').innerHTML = !pairs.length ? '' : '<h3>Affix synergies</h3>'+pairs.map(s=>{
+    const present=s.keys.filter(k=>k!==s.missing).map(k=>parts[k]).join(' + ');
+    return `<div class="gb-pair"><strong>${s.name}</strong> · ${s.missing?'Needs a partner':'Paired'}
+      <small>${present}</small>${s.missing?
+        `<a href="${base}loot/affixes/?pair=${s.missing}">Find ${parts[s.missing].toLowerCase()} →</a>`:
+        `<p>${s.effect}</p>`}</div>`;
+  }).join('');
+}
+function rollLabel(r){
+  return r.share===null ? 'Unscored' : quality([r.share])+'% quality';
+}
 function updateScores(){
   const totals=bonuses(build);
   el('stats').innerHTML=totals.map(s=>`<div class="gb-line"><span>${esc(s.name)}${s.operation==='add_multiplied_total'?' <small>×</small>':''}</span><b>${signed(+s.value.toFixed(4))}${s.unit}</b></div>`).join('')||'<small>Add a stat affix or a gem to see its bonus.</small>';
@@ -92,6 +106,7 @@ function render(){
   sliderStart=null;
   el('name').value=build.name;
   renderEquipment();
+  updatePairs();
   const p=current(), i=byItem.get(p?.id);
   if(!p){
     el('editor').innerHTML=`<div class="gb-empty"><h2>${slotName(key)}</h2><p>Select equipment for this slot.</p><button class="gb-primary" data-do="change">Choose item</button></div>`;
@@ -142,7 +157,8 @@ function renderAffixes(p,i,opts,limits){
         </button>
         <div class="gb-range">
           <output id="gb-value-${idx}">${esc(r.text)}</output>
-          ${r.share!==null||range.includes(' – ')?`<input type="range" min="0" max="100" step="1" value="${n}" data-roll="${idx}" aria-label="${esc(a.label)} roll" aria-valuetext="${esc(r.text)}" title="${esc(range)}">`:''}
+          <small id="gb-share-${idx}">${rollLabel(r)}</small>
+          ${r.share!==null||range.includes(' – ')?`<input type="range" min="0" max="100" step="1" value="${n}" data-roll="${idx}" aria-label="${esc(a.label)} roll" aria-valuetext="${esc(r.text)}, ${rollLabel(r)}" title="${esc(range)}">`:''}
         </div>
         ${remove('unroll',idx,a.name)}
         ${a.note?`<small class="gb-note">${esc(a.note)}</small>`:''}
@@ -159,7 +175,7 @@ function renderAffixes(p,i,opts,limits){
     ${open?'<button data-do="fill" title="Sample compatible affixes without weighting drop odds">Fill slots</button>':''}
     <button data-do="max" ${p.affixes.length?'':'disabled'}>Max rolls</button></div></div>
     ${rows||'<p>No affixes available at this rarity.</p>'}
-    <p>Sliders set the roll within its tier range. Quality measures the share of available points across scored affixes. Changing rarity removes incompatible rolls and excess sockets.</p>`;
+    <p>Sliders set the roll within its tier range. Quality averages the scores of eligible rolls. Each slider shows its own score. Changing rarity removes incompatible rolls and excess sockets.</p>`;
 }
 
 function renderEnchants(p,i){
@@ -256,7 +272,7 @@ function pickAffix(p,type,index){
   const i=byItem.get(p.id);
   const rows=eligibleAffixes(p).filter(a=>a.type===type).map(a=>({
     a,name:a.name+' · '+a.label,group:nativeAffinity(a,i)?a.group:'Conditional spell rolls',
-    desc:a.note||a.suffix,extra:[a.suffix,a.id].join(' '),
+    desc:a.note||a.suffix,extra:[a.suffix,a.id,pairFor(a)?.name].join(' '),
     val:rangeText(a,p.rarity,p.tier),reason:blocked(p,a,index)
   })).sort((x,y)=>Number(nativeAffinity(y.a,i))-Number(nativeAffinity(x.a,i)));
   showChoices('Choose '+types[type].toLowerCase(),rows,({a})=>edit(v=>{
@@ -367,9 +383,10 @@ root.addEventListener('input',({target:t})=>{
   sliderStart??=snapshot();
   const index=Number(t.dataset.roll), p=current(), pair=p.affixes[index];
   pair[1]=Number(t.value);
-  const value=roll(byAffix.get(pair[0]),p.rarity,p.tier,pair[1]).text;
-  el('value-'+index).textContent=value;
-  t.setAttribute('aria-valuetext',value);
+  const r=roll(byAffix.get(pair[0]),p.rarity,p.tier,pair[1]);
+  el('value-'+index).textContent=r.text;
+  el('share-'+index).textContent=rollLabel(r);
+  t.setAttribute('aria-valuetext',r.text+', '+rollLabel(r));
   updateScores();
 });
 root.addEventListener('change',({target:t})=>{
@@ -407,5 +424,9 @@ async function start(){
   tab='affixes';
   render();
 }
-window.addEventListener('hashchange',()=>{key='mainhand';start()});
+window.addEventListener('hashchange',()=>{
+  if (!new URLSearchParams(location.hash.slice(1)).has('build')) return;
+  key='mainhand';
+  start();
+});
 start();

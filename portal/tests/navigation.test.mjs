@@ -129,7 +129,7 @@ test('Nether and End cards open their own exploration sections', () => {
 
 test('release history starts with Capes, Concertos & Contraptions and links only verified files', () => {
   const versions = [
-    ['1.2.1', '2026-12-22', 'all', null],
+    ['1.2.1', '2026-12-22', '10528249', null],
     ['1.2.0', '2026-12-20', 'all', null],
     ['1.1.3', '2026-12-17', 'all', null],
     ['1.1.2', '2026-12-14', 'all', null],
@@ -261,7 +261,7 @@ test('searching an exact dotted pack version puts its own notes first', async ()
   }
 });
 
-test('Story caps compare the 1.1.1 and 1.1.2 milestones', () => {
+test('Story caps show the previous and current milestones', () => {
   const { document } = new JSDOM(route('mechanics')).window;
   const rows = [...document.querySelectorAll('#campaign-ceilings tbody tr')];
   const column = i => rows.map(row => row.cells[i].textContent);

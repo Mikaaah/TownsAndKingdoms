@@ -4,6 +4,7 @@ import QuestIcon from '../../components/QuestIcon.astro';
 import Layout from '../../layouts/Layout.astro';
 import { CURSEFORGE_FILES, RELEASE_1_2_1, RELEASE_LOG_PATH, formatReleaseDate } from '../../data/release';
 import { href } from '../../lib/data';
+import { capes } from '../../data/capes';
 
 const { version, title, date, summary, clientDownload, serverDownload, minecraftVersion, neoforgeVersion, javaVersion } = RELEASE_1_2_1;
 const topics = [
@@ -11,19 +12,6 @@ const topics = [
   ['workshop', 'Workshop', 'hammer'], ['factory', 'Factories', 'rotation_mechanism'],
   ['fuel', 'Fuels', 'lantern'], ['research', 'Research', 'bookopen'],
   ['pack', 'Settings', 'map'], ['scripts', 'KubeJS', 'journal'], ['mods', 'Mod list', 'quest_mods']
-];
-const capes = [
-  ['Beta Tester', 'Original beta testing roster'],
-  ['Birthday Monarch', 'The ten winners of Mikaaah’s 18 December giveaway'],
-  ['Beyond the Forge', 'Finish the main Story.'],
-  ['Beyond the Horizon', 'Complete the Exploration finale.'],
-  ['Seasoned Adventurer', 'Complete Town & Trails, covering Exploration, Useful & Unique Items and the Market.'],
-  ['Guild Veteran', 'Complete all ten Bulletin Boards and their finale.'],
-  ['Archmage', 'Finish the Ars Nouveau, Iron’s Spells, Witchery and Thaumaturge quests.'],
-  ['Completionist', 'Earn the five category awards, forge the trophy and finish Pack Completed.'],
-  ['Winterbound 2026', 'Complete The Midwinter Gathering during the winter event.'],
-  ['Community Champion', 'Server quest board reward'],
-  ['Secret Challenge', 'A hidden Bulletin Board challenge']
 ];
 const scores = [
   { role: 'Party boosts', spells: [
@@ -105,7 +93,7 @@ const scripts = [
   <p class="eyebrow">Beyond the Forge {version} · <time datetime={date}>{formatReleaseDate(date)}</time></p>
   <h1 id="top">{title}</h1>
   <p class="intro">{summary}</p>
-  <p class="release-meta">Minecraft {minecraftVersion} · NeoForge {neoforgeVersion} · Java {javaVersion}</p>
+  <p class="release-meta">Minecraft {minecraftVersion} · NeoForge {neoforgeVersion} · Client profile Java 25 · Server Java {javaVersion}</p>
   <div class="button-row">
     <a class="button button-primary" href={clientDownload ?? CURSEFORGE_FILES}>{clientDownload ? 'Download the client' : 'Browse CurseForge files'}</a>
     {serverDownload && <a class="button" href={serverDownload}>Download the server</a>}
@@ -133,11 +121,12 @@ const scripts = [
 
     <section id="loot">
       <h2>The Armory and the Elytra fix</h2>
-      <p>Unidentified Loot 1.3.0.2 gives you new ways to build around an item. Hold <kbd>Shift</kbd> to compare it with your equipped gear, including the relevant Curios slot. The comparison shows effective stat changes, points above a cap, set bonuses and corruption penalties.</p>
+      <p>Unidentified Loot 1.3.0.4 adds sets, awakening paths, corruption and Mythic keystones. Hold <kbd>Shift</kbd> to compare an item with your equipped gear, including the relevant Curios slot. The comparison shows effective stat changes, points above a cap, set bonuses and corruption penalties.</p>
       <aside class="callout">
         <strong>Missing Elytra from an End ship?</strong>
         <p>Vanilla Elytra now stay out of identification, affix rolls and reforging. Dedicated Lootr wing chests keep their Elytra, and mixed rewards and Enderscape ship vaults keep their other loot. An older unidentified item can still yield wings if it explicitly saved an Elytra reward. Previously emptied chests stay empty.</p>
       </aside>
+      <p>The Chorus Staff now counts as a held accessory. Use the <a href={href('loot/affixes/')}>affix guide</a> to check which stats can roll on each item, then <a href={href('gear/#synergies')}>try a synergy build</a> or <a href={href('loot/pools/')}>find a drop source</a>.</p>
       <h3>What can roll on new gear?</h3>
       <p>These are independent default chances. Your Quality score still measures affix rolls. Reforging preserves these traits.</p>
       <div class="table-wrap">
@@ -207,7 +196,9 @@ const scripts = [
     </section>
 
     <section id="music">
-      <h2>Resonant Arcana 1.4.0 · The Orchestra Update</h2>
+      <h2>Resonant Arcana 1.4.2 · The Orchestra Update</h2>
+      <p>Scroll colors now distinguish 17 schools. Each has a crafting focus, spell power, resistance and a matching +5% upgrade orb. Nine existing spellbooks boost the new schools. <a href={href('custom-mods/resonant-arcana/changelog/#v142')}>Check the school and focus table</a>.</p>
+      <p>Ten pieces have revised scores. All 24 now flow from the windup into the first beat without changing cast times. Punchy no longer shows an extra hand while you conduct with a scroll. <a href={href('guides/tooltips/?school=Music#lookup')}>Browse Music spells</a>.</p>
       <p>The <strong>School of Music</strong> adds 24 craftable rank I scrolls, each with its own score. Eight instruments play in time with your baton. You can move and aim while conducting one piece at a time. Support pieces reach you and up to 11 eligible allies in sight.</p>
       <aside class="callout">
         <strong>Try a two-spell opener</strong>
@@ -341,7 +332,7 @@ const scripts = [
         <li><strong>Processor models.</strong> Incomplete Logic, Engineering, Calculation and Concurrent Processors now use their current circuit and chip artwork during assembly.</li>
         <li><strong>Sky textures.</strong> The sun texture goes from 2,048 × 2,048 to 1,024 × 1,024. The moon phases go from 8,192 × 4,092 to 2,048 × 1,024, with even frames for all eight phases.</li>
         <li><strong>Main menu.</strong> The pack information panel shows 1.2.1. The first four music slots shared identical audio. Both menus now use one copy for those slots. Tracks five through eight are untouched.</li>
-        <li><strong>Recipe browsing.</strong> Sophisticated Storage shows one wood example per tier in JEI and the creative tab. You can still craft the other wood variants.</li>
+        <li><strong>Recipe browsing.</strong> Sophisticated Storage shows one wood example per tier in JEI and the creative tab. You can still craft the other wood variants. <a href={href('faq/#storage-woods')}>Show every wood type again</a>.</li>
       </ul>
       <details>
         <summary>Client rendering, maps and world settings</summary>
@@ -385,10 +376,10 @@ const scripts = [
       <p><strong>Added</strong> · <a href="https://www.curseforge.com/minecraft/mc-mods/thaumaturge-research-helper/files/9646627">Thaumaturge Research Helper</a> for the client.</p>
       <h3>Updated · TNK and Create</h3>
       <ul>
-        <li><a href="#loot">TNK Unidentified Loot</a> · 1.2.1 → <a href="https://www.curseforge.com/minecraft/mc-mods/unidentified-loot-a-towns-kingdoms-mod/files/10511746">1.3.0.2</a></li>
-        <li><a href="#workshop">TNK Workshop</a> · 1.1.16 → 1.1.20</li>
+        <li><a href="#loot">TNK Unidentified Loot</a> · 1.2.1 → <a href="https://www.curseforge.com/minecraft/mc-mods/unidentified-loot-a-towns-kingdoms-mod/files/10527080">1.3.0.4</a></li>
+        <li><a href="#workshop">TNK Workshop</a> · 1.1.16 → <a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-workshop/files/10521464">1.1.20</a></li>
         <li><a href="#capes">TNK Progression</a> · 1.1.14 → <a href="https://www.curseforge.com/minecraft/mc-mods/towns-kingdoms-progression/files/10511744">1.1.16</a></li>
-        <li><a href="#music">Resonant Arcana</a> · 1.3.11 → <a href="https://www.curseforge.com/minecraft/mc-mods/resonant-arcana/files/10509262">1.4.0</a></li>
+        <li><a href="#music">Resonant Arcana</a> · 1.3.11 → <a href="https://www.curseforge.com/minecraft/mc-mods/resonant-arcana/files/10527382">1.4.2</a></li>
         <li><a href="#research">Create: Thaumaturgy</a> · 0.20.0 → <a href="https://www.curseforge.com/minecraft/mc-mods/createthaumaturgy/files/10332021">0.21.0</a> → <a href="https://www.curseforge.com/minecraft/mc-mods/createthaumaturgy/files/10464646">1.0.0</a></li>
       </ul>
       <h3>Updated · Magic, creatures, sound and combat</h3>

@@ -52,7 +52,7 @@ const topics = [
       {
         id: 'server-update',
         question: 'How do I update a dedicated server and keep the world?',
-        answer: 'Stop the server and make a complete backup. Extract the matching full server pack into a fresh folder, then copy over the existing world and access lists before launching it.',
+        answer: 'Stop the server and make a complete backup. Download and extract the new server pack. On the original server, replace only config, mods and kubejs with the new folders. Keep the world and access lists in place, restore any custom settings and restart.',
         link: { label: 'Follow the server upgrade steps', path: 'guides/server-setup/#update' },
       },
       {
@@ -88,7 +88,7 @@ const topics = [
       {
         id: 'level-cap',
         question: 'How do I raise my character level cap?',
-        answer: 'Finish a production chapter and check off its completion milestone in The Story. In 1.1.2, your cap starts at 10 and rises to 20 after Chapter I and 30 after Chapter II. Chapter X lets you reach 105 through prestige at level 100.',
+        answer: 'Finish a production chapter and check off its completion milestone in The Story. Your cap starts at 10 and rises to 20 after Chapter I and 30 after Chapter II. Chapter X lets you reach 105 through prestige at level 100.',
         link: { label: 'Compare Story level caps', path: 'mechanics/#campaign-ceilings' },
       },
       {
@@ -128,6 +128,24 @@ const topics = [
         link: { label: 'See the rarity odds', path: 'loot/#rarity' },
       },
       {
+        id: 'roll-quality',
+        question: 'What does the percentage next to an affix mean?',
+        answer: 'It measures the roll against its best possible result at the item’s tier and rarity. A Tier 7 Mythic Hawk-Eyed roll of +55.2% critical chance scores 76% in its +40% to +60% range. Perfect gear reaches the maximum on every scored roll.',
+        link: { label: 'Compare rolls in the affix guide', path: 'loot/affixes/?affix=rolls%2Fprecision%2Ffalcon' },
+      },
+      {
+        id: 'armor-bonuses',
+        question: 'Can two different items complete an affix synergy?',
+        answer: 'Yes. Armor and both hands count together. Pair a qualifying frost affix with critical chance or critical damage for Shatter. Gems, enchantments and Curio stats cannot supply either half.',
+        link: { label: 'Try the four synergy builds', path: 'gear/#synergies' },
+      },
+      {
+        id: 'wings',
+        question: 'Do I need to identify Elytra from an End ship?',
+        answer: 'No. Vanilla Elytra stay out of identification and reforging. The fix preserves wings in new eligible loot. It does not refill chests you already emptied.',
+        link: { label: 'Check End City rewards', path: 'loot/pools/#end-city' },
+      },
+      {
         id: 'staffs',
         question: 'How can I tell how a weapon handles in Fight Mode?',
         answer: 'Find the weapon in the registry and check its style and grip. Try its regular combo and innate skill in a safe area before taking it into a boss fight.',
@@ -139,6 +157,12 @@ const topics = [
     id: 'troubleshooting',
     title: 'Troubleshooting',
     questions: [
+      {
+        id: 'storage-woods',
+        question: 'Why are oak and spruce barrels missing from JEI and Creative?',
+        answer: 'Sophisticated Storage shows one wood type per tier to shorten the item lists. All wood types still craft normally. To show them again, close the game, set showSingleWoodVariantOnly = false in config/sophisticatedstorage-client.toml and restart the client.',
+        link: { label: 'More client settings', path: 'releases/1-2-1/#pack' },
+      },
       {
         id: 'shaders',
         question: 'What should I try if shaders make the world look wrong?',

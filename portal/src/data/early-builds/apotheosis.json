@@ -13,7 +13,7 @@
     {
       "id": "read-your-drops",
       "title": "Read your gear before equipping it",
-      "text": "Affixes are bonuses rolled on equipment. Rarity sets the pool and strength of its rolls. Read the actual bonuses and any gem sockets before keeping an item. A weapon with bonuses that fit your moveset or an armor piece with a useful defense can be worth keeping through several upgrades. Take sealed drops to an Identifier to reveal the equipment first."
+      "text": "Affixes are bonuses rolled on equipment. Rarity sets the pool and strength of its rolls. Read the actual bonuses and any gem sockets before keeping an item. A weapon with bonuses that fit your moveset or an armor piece with a useful defense can be worth keeping through several upgrades. Take sealed drops to an Identifier first. Compare the quality of each roll and check your other gear for matching affixes. Rimebound and Hawk-Eyed on the same sword can activate Shatter. Gems and enchantments cannot complete a pair."
     },
     {
       "id": "world-tier",

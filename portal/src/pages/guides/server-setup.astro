@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { href } from '../../lib/data';
-import { CLIENT_DOWNLOAD, JAVA_VERSION, MINECRAFT_VERSION, NEOFORGE_VERSION, PACK_VERSION, RELEASE_1_0_1, RELEASE_PATH } from '../../data/release';
+import { CURSEFORGE_FILES, JAVA_VERSION, MINECRAFT_VERSION, NEOFORGE_VERSION, PACK_VERSION, RELEASE_1_0_1, RELEASE_PATH } from '../../data/release';
 
 const motd = [
   'motd-enabled=true',
@@ -34,7 +34,7 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
     <a href="#files">Pack files</a>
     <a href="#launch">First launch</a>
     <a href="#update">Update an existing server</a>
-    <a href="#update-1-1-2">Update to 1.1.2</a>
+    <a href="#update-1-1-2">Older 1.1.2 patch</a>
     <a href="#motd">MOTD and icon</a>
     <a href="#settings">Server settings</a>
     <a href="#operations">Maintenance</a>
@@ -42,7 +42,7 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
   <div class="prose">
     <section id="files">
       <h2>Choose the matching files</h2>
-      <p>Use server files that match the pack version your players run. The <a href={CLIENT_DOWNLOAD}>CurseForge files list</a> includes client profiles and older versions. Check the version and file type before installing. Check the <a href={href(RELEASE_PATH)}>release notes</a> and update the server and clients together.</p>
+      <p>Use server files that match the pack version your players run. The <a href={CURSEFORGE_FILES}>CurseForge files list</a> includes client profiles and older versions. Check the version and file type before installing. Check the <a href={href(RELEASE_PATH)}>release notes</a> and update the server and clients together.</p>
       <p>Extract the dedicated package to your server root. If you already have a world, follow the <a href="#update">update instructions</a> before starting it.</p>
     </section>
     <section id="java">
@@ -72,16 +72,16 @@ const hostingLink = 'https://www.bisecthosting.com/mika';
       <p>Stop the server and back up the installation, including the folder named by <code>level-name</code> in <code>server.properties</code>. That folder holds dimension saves, player data, world datapacks and per-world mod configuration.</p>
       <h3>Full server package</h3>
       <ol>
-        <li>Extract the server package for your target version into a fresh directory. Check its release notes for the required loader and any extra steps.</li>
-        <li>Copy in the entire existing world folder, <code>server.properties</code>, <code>whitelist.json</code>, <code>ops.json</code> and any <code>banned-players.json</code> or <code>banned-ips.json</code> you use. Confirm <code>level-name</code> points to the copied world.</li>
-        <li>Reapply server-specific settings such as the port, MiniMOTD and custom mod settings to the updated files. Point the panel or startup script at the new directory and select Java {JAVA_VERSION}.</li>
+        <li>Download the new server pack and extract it on your computer. Confirm it includes <code>config/</code>, <code>mods/</code> and <code>kubejs/</code>. Check the release notes for any loader changes.</li>
+        <li>Check your backup outside the server directory. With the server still stopped, delete only those three folders from the existing server. Keep the world folder, <code>server.properties</code>, access lists and all other files in place.</li>
+        <li>Upload the new <code>config/</code>, <code>mods/</code> and <code>kubejs/</code> folders alongside <code>server.properties</code>. Reapply your custom settings to the new files.</li>
       </ol>
       <h3>Server overwrite ZIP</h3>
       <p>Check the base version named in the patch. Merge the supplied files into their matching directories. If a mod is being replaced, move its old JAR outside <code>mods</code> first. Keep server-specific settings and restart the entire server after changing startup scripts or mods.</p>
       <p>Start the server and join with the matching client. Confirm you loaded the right world and check inventories, quests and a few recipes. If the update fails, stop the server and restore the world and pack files from the same backup.</p>
     </section>
     <section id="update-1-1-2">
-      <h2 id="preview-1-1-2">Update to 1.1.2</h2>
+      <h2 id="preview-1-1-2">Archived instructions for 1.1.2</h2>
       <p><strong>Fresh client</strong> · Import the full 1.1.2 CurseForge ZIP into a new profile. Its manifest already selects the required mod versions. Skip the manual client patch.</p>
       <p><strong>Existing 1.1.1 server or client</strong> · Apply the matching 1.1.2 R4 patch directly to a complete 1.1.1 installation. Each patch includes all changes since 1.1.1. Both ZIPs omit <code>mods/</code> and require separate mod updates. The November CB-1.1.3 build uses a different script layout and is incompatible.</p>
       <ol>

@@ -1,3 +1,4 @@
+import { pairFor, precision, synergies, parts } from '../scripts/gear-synergies.mjs';
 import { affixes, categories, types as affixTypes } from '../scripts/gear-rolls.mjs';
 
 const clean = value => Array.isArray(value) ? value.map(clean).join(' ') : value && typeof value === 'object' ? Object.values(value).map(clean).join(' ') : String(value ?? '').replace(/<[^>]+>/g,' ').replace(/§./g,'');
@@ -21,18 +22,33 @@ const articleEntries = [
   ['dimensions/#nether','Explore the Nether','Jaden’s Nether Expansion, Nether biomes, dungeons, mobs and bosses.'],
   ['dimensions/#end','Explore the End','Enderscape, The Beyond, End dungeons, mobs, bosses and portals.'],
   ['releases/','Update Log','TNK3 changelog, public release dates, patch notes and CurseForge client and server downloads.'],
-  ['mechanics/#campaign-ceilings','Story level caps by chapter','Compare the 1.1.1 and 1.1.2 chapter unlocks, character level ceilings and prestige at 100–105.'],
+  ['mechanics/#campaign-ceilings','Story level caps by chapter','Story chapter unlocks, character and rarity ceilings, and prestige at levels 101–105.'],
   ['bosses/#ender-dragon','Ender Dragon fight · 1.1.2','Crystal Link, Sky Snare, Updraft, Wingbeat, Riftstorm, Shulker’s Call, Voidfire, Dragonfire, End Crystal waves, armor and the Dragon Egg.'],
   ['bosses/#crystal-link','Crystal Link and returning End Crystals','Interrupt the grounded dragon’s heal at half health. 1.1.2.'],
   ['bosses/#dragon-attacks','Sky Snare and dragon attacks','Escape the Elytra grab. Dodge Riftstorm, Shulker’s Call, Wingbeat, Updraft, Dragonfire and Voidfire. 1.1.2.'],
   ['custom-mods/','Pack-exclusive mods and mechanics','Progression, Workshop, Unidentified Loot, Resonant Arcana, Flow Control, Wildshape, Combat Punchy, Combat Afloat and Alchemical Lasers.'],
   ['guides/server-setup/','Dedicated server setup and administration','Minecraft 1.21.1, NeoForge, Java 21, server files, installation, memory, BisectHosting and code Mika.'],
-  ['guides/server-setup/#update','Update a dedicated server','Match client and server pack versions, replace mods and configs, apply an overwrite patch, back up your world and player data.'],
+  ['guides/server-setup/#update','Update a dedicated server','Match client and server pack versions, back up the world and player data, then replace mods, config and KubeJS.'],
   ['guides/server-setup/#motd','Change the server MOTD and icon','MiniMOTD, MiniMessage, server list description, colors, server-icon.png, server.properties.'],
   ['guides/server-setup/#settings','Customize server settings','Whitelist, difficulty, view distance, simulation distance, permissions, FTB Essentials and teleport cooldowns.'],
   ['guides/player-shops/','Player shops','Shop Teleporter, Trading Hub, market, Create shops, Table Cloth, Stock Ticker and selling items.'],
   ['loot/pools/','Unidentified Loot pool catalog','Loot per item, tier, enemy level group, dimension and boss drops.'],
   ['loot/affixes/','Affix guide','TNKLoot, Unidentified Loot affixes, item tiers, rarity, crit chance, stat ranges, abilities, effects, boss signatures, Curios and Perfect rolls.'],
+  ['gear/#armory','Armory guide','Unidentified Loot, equipment sets, awakening paths, corruption, Mythic keystones and Hunting Seals.'],
+  ['gear/#gear-quality','Gear quality and Perfect rolls','Compare gear with Shift, read roll percentages and hold Alt for the original tooltip.'],
+  ['gear/#sets','Equipment set bonuses','Ashen Monarch, Winterguard and Stormstrider bonuses at two, four and six pieces.'],
+  ['gear/#synergies','Affix synergies','Example builds and matching pairs for Shatter, Blood Ward, Chain Lightning and Wildfire.'],
+  ...synergies.map(s=>['loot/affixes/?pair='+s.id,s.name+' affixes',[...s.keys.map(k=>parts[k]),s.effect].join(' · ')]),
+  ['gear/#corruption','Corruption','Tradeoffs and penalties on corrupted equipment.'],
+  ['gear/#awakening','Awakening paths','How to awaken equipment and choose a path.'],
+  ['gear/#keystones','Mythic keystones','Second Wind, Spellblade, Blood Pact, Executioner, Afterimage, Arcane Echo and Soul Harvest.'],
+  ['gear/#hunting-seals','Hunting Seal recipes','Duelist, Precision, targeted drops and /huntingseal.'],
+  ['loot/#hunting-seals','Hunting Seal drop rates','Target specific rewards and check seal duration.'],
+  ['loot/pools/#end-city','End City equipment','Tier 5 End City rewards and End Ship Elytra.'],
+  ['mechanics/#capes','Capes and Elytra','Cape selector, unlocks, Birthday Monarch, Beta Tester, Winterbound 2026 and /tnkcape.'],
+  ['custom-mods/resonant-arcana/changelog/#v142','Resonant Arcana 1.4.2','School power, scroll recipes, spellbooks, orbs and focuses.'],
+  ['guides/tooltips/?school=Music#lookup','School of Music spells','Music, Cadence, ranks and casting times.'],
+  ['faq/#storage-woods','Missing wood variants in Sophisticated Storage','Oak and spruce limited barrels, JEI, creative inventory and showSingleWoodVariantOnly.'],
   ['gear/','Gear builder','Equipment planner for armor, weapons, Curios, affixes, enchantments, sockets and gems.'],
   ['servers/','Official and public servers','Official Server button, hub, EU and US regions, community rules, and public servers via BisectHosting.'],
   ['discord/','Discord community','Official invite, community, support and announcements.'],
@@ -58,7 +74,7 @@ export function buildSearchDocuments(datasets, base) {
     const type = affixTypes[a.type];
     const source = a.kind === 'imbued_spell_trigger' ? words(a.id.split('/').at(-1))
       : categories[a.categories[0]] + (a.categories.length > 1 ? ' +' + (a.categories.length - 1) : '');
-    add('Affixes',a.id,a.name,[a.suffix,a.label,a.group,type],base+'loot/affixes/?affix='+encodeURIComponent(a.id),a.label+' · '+source);
+    add('Affixes',a.id,a.name,[a.suffix,a.label,a.group,type,pairFor(a)?.name,precision(a)?'Seal of Precision':''].filter(Boolean),base+'loot/affixes/?affix='+encodeURIComponent(a.id),a.label+' · '+source);
   }
   for (const release of datasets.releases || []) {
     const terms = [release.title, release.date, release.summary, release.sections || []];

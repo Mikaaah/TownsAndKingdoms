@@ -1,8 +1,8 @@
 {
   "title": "Spellcasting and shared mana",
-  "description": "Equip your first spell loadout, build Ars Nouveau glyph chains, and use the Glyph Press and Spell Loom to cast across both systems.",
+  "description": "Equip your first spellbook, combine two Music spells with Cadence, build Ars Nouveau glyph chains and move spells between books.",
   "icon": "bookopen",
-  "keywords": ["Ars Nouveau", "Iron’s Spells ’n Spellbooks", "Ars ’n Spells", "Resonant Arcana", "shared mana", "Source", "arcane anvil", "Glyph Press", "Spell Loom", "Firebolt", "Heal", "Harvest", "Arcane Step"],
+  "keywords": ["Ars Nouveau", "Iron’s Spells ’n Spellbooks", "Ars ’n Spells", "Resonant Arcana", "shared mana", "Source", "arcane anvil", "Glyph Press", "Spell Loom", "Firebolt", "Heal", "Harvest", "Arcane Step", "School of Music", "Piper’s Quickstep", "Staccato", "Cadence", "Meteor Dive"],
   "materials": [
     { "label": "Flimsy Journal", "item": "irons_spellbooks:copper_spell_book", "description": "An early Iron’s spell book. Inscribe a spell scroll and equip the journal in Curios." },
     { "label": "Novice Spell Book", "item": "ars_nouveau:novice_spell_book", "description": "Write and cast Tier 1 Ars spells." },
@@ -19,6 +19,11 @@
       "id": "choose-spells",
       "title": "Pick spells for damage, recovery and movement",
       "text": "Firebolt deals damage and sets its target on fire. Heal restores your own health when the cast finishes, and Fortify gives temporary absorption hearts to you and nearby allies. For movement, look for Resonant Arcana’s Arcane Step, which blinks toward clear ground along your aim. Check mana cost, cast time and cooldown in the spell tooltip. The Arcane Anvil raises a scroll’s level with matching ink."
+    },
+    {
+      "id": "school-of-music",
+      "title": "Play Piper’s Quickstep, then cast Staccato",
+      "text": "Craft two rank I scrolls. Each takes Paper, Common Ink and a Note Block. Add Sugar for Piper’s Quickstep and Flint for Staccato. Inscribe both in your spellbook and equip it. Cast Quickstep and sprint on the beat for Speed II. When the flute finishes, you gain Cadence. Aim Staccato at one of two nearby enemies to spend it for 20% more direct damage. The two spells cost 60 mana together at rank I before bonuses. The baton appears automatically."
     },
     {
       "id": "combine-glyphs",
@@ -38,6 +43,16 @@
   ],
   "tips": [
     {
+      "id": "school-focus",
+      "title": "An Arcana spell is missing from automatic scroll binding",
+      "text": "The binding line accepts the nine original Iron’s schools. Check the school on your scroll. For the 17 Resonant Arcana schools, look up the individual spell in JEI. You can craft all 24 Music scrolls at a crafting table."
+    },
+    {
+      "id": "meteor-dive",
+      "title": "Meteor Dive will not launch",
+      "text": "Leave at least six clear blocks overhead. After launch, aim for three seconds to recover up to 30 mana. Fly through rings to accelerate and release shockwaves. The landing hits enemies within 13 blocks."
+    },
+    {
       "id": "glyph-automation",
       "title": "An imported glyph does not fire from a turret or rune",
       "text": "Imported Iron’s glyphs require a player caster. Build your automated Ars spells with glyphs supported by that caster, such as Touch, Harvest and Pickup in a harvesting turret."
@@ -52,8 +67,10 @@
     { "label": "Start with Iron’s Spells", "path": "guides/irons-spells/" },
     { "label": "Start with Ars Nouveau", "path": "guides/ars-nouveau/" },
     { "label": "Spell tooltip reference", "path": "guides/tooltips/#spell" },
+    { "label": "Music scroll recipes and casting times", "path": "guides/tooltips/?school=Music#lookup" },
+    { "label": "School focuses, upgrade orbs and spellbooks", "path": "custom-mods/resonant-arcana/changelog/#v142" },
     { "label": "Glyph tooltip reference", "path": "guides/tooltips/#glyph" },
-    { "label": "Ars ’n Spells 3.4.7 release", "path": "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells/files/10221897" },
+    { "label": "Ars ’n Spells in TNK3 1.2.1", "path": "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells/files/10469337" },
     { "label": "Ars ’n Spells Glyph Press reference", "path": "https://github.com/otectus/ars-n-spells/blob/main/docs/3.4.0/glyph-press.md" }
   ]
 }

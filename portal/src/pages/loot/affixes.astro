@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { href } from '../../lib/data';
 import { affixes, categories, rarities, tiers, fits } from '../../scripts/gear-rolls.mjs';
+import { synergies, parts } from '../../scripts/gear-synergies.mjs';
 import '../../styles/affixes.css';
 
 const counts = [
@@ -12,12 +13,12 @@ const counts = [
 ---
 <Layout title="Affix guide" description="Look up Unidentified Loot affixes by gear type, loot tier and rarity. Compare stat ranges, effects, abilities, boss signatures and Curio bonuses." wide>
   <article class="af" data-affix-guide data-base={href()}>
-    <p class="eyebrow"><a href={href('loot/')}>Loot &amp; Appraisal</a> / Unidentified Loot 1.2.1</p>
+    <p class="eyebrow"><a href={href('loot/')}>Loot &amp; Appraisal</a> / Unidentified Loot 1.3.0.4</p>
     <div class="af-heading">
       <h1>Affix guide</h1>
       <a class="button button-primary" href={href('gear/')} data-builder><Icon name="sword"/> Gear builder</a>
     </div>
-    <p class="intro">Gear type and rarity decide which affixes can roll. Loot tier sets how strong each roll can be.</p>
+    <p class="intro">Explore {affixes.length} affixes by gear type, tier and rarity. Choose a synergy to find matching rolls or open a row to compare all eight tiers.</p>
 
     <section class="af-controls" aria-label="Affix filters">
       <div class="af-pickers">
@@ -41,6 +42,18 @@ const counts = [
           <span><Icon name="search" size={17}/><input type="search" data-search maxlength="100" placeholder="Crit chance, Hawk-Eyed, katana…" autocomplete="off" disabled /></span>
         </label>
       </div>
+      <div class="af-pair-filter">
+        <label for="af-pair">Find a combination</label>
+        <select id="af-pair" data-pair disabled>
+          <option value="">All affixes</option>
+          <option value="precision">Seal of Precision</option>
+          {synergies.map(s => <optgroup label={s.name}>
+            <option value={s.id}>{s.name} · Both parts</option>
+            {s.keys.map(k => <option value={k}>{parts[k]}</option>)}
+          </optgroup>)}
+        </select>
+        <span data-pair-hint hidden></span>
+      </div>
       <div data-matches class="af-matches" hidden></div>
       <div data-item class="af-item" hidden></div>
       <label class="af-conditional" hidden><input type="checkbox" data-conditional /> Include rolls that require additional spell power or school affinity</label>
@@ -61,7 +74,7 @@ const counts = [
       </div>
       <div class="af-meta">
         <span role="status" data-count></span>
-        <span>Open a row to compare all eight tiers.</span>
+        <a href={href('gear/#synergies')}>How affix synergies work →</a>
       </div>
       <div data-list class="af-list">
         <div class="af-columns af-grid" aria-hidden="true">
@@ -99,6 +112,8 @@ const counts = [
       <p>Check the token’s tier first. A <strong>Tier 7 · Legendary</strong> token can reveal a different rarity, including Mythic. Choose the rarity shown on the identified item to see its available stats, effects, abilities and natural sockets.</p>
       <p>Ordinary encounters cap rarity at Rare for levels 1–10, Epic for 11–30 and Legendary for 31–50. Mythic becomes available at level 51 if your progression allows it. Bosses and special rewards can follow different rules.</p>
       <p>Each affix takes one slot of its type. Some bonuses exclude each other or need a specific item. For spell rolls, check the item’s spell power and school. Imbuing a spell alone doesn’t grant affinity. Boss signatures come from eligible boss rewards. Identified Curios get one smaller stat and keep their built-in effects.</p>
+      <p><strong>Roll quality.</strong> A Tier 7 Mythic <a href="?affix=rolls%2Fprecision%2Ffalcon">Hawk-Eyed</a> roll ranges from +40% to +60% critical chance. A roll of +55.2% uses 76 of the 100 available steps. The item’s Quality averages the unrounded scores of all scored affixes. A fixed bonus can have no score.</p>
+      <p><strong>Synergies.</strong> Pair eligible affixes on your armor and the items in your hands. For example, combine Rimebound with Hawk-Eyed for <a href="?category=&amp;pair=shatter">Shatter</a>. A Curio, gem or enchantment with the same stat cannot complete the pair. <a href={href('gear/#synergies')}>Check the four combinations and corruption alternatives</a>.</p>
       <p><strong class="af-perfect">Perfect</strong> means every scored affix reached its highest step for that tier. The listed chance applies once per eligible full roll. Adding an enchantment or a socket does not increase that percentage.</p>
       <div class="button-row">
         <a class="button" href={href('loot/pools/')}><Icon name="layers"/> Find an item’s source</a>

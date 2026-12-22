@@ -7,7 +7,10 @@ import '../styles/mechanics.css';
 const { loot } = data('mechanics', {});
 const sectionByTitle = (sections: any[], title: string) => sections.find(section => section.title === title);
 const costRows = sectionByTitle(loot.sections, 'Identification prices').rows;
-const rarityRows = sectionByTitle(loot.sections, 'Rarity rolls').rows;
+const levels = sectionByTitle(loot.sections, 'Ordinary rarity by level').rows;
+const sources = sectionByTitle(loot.sections, 'Special rarity rolls').rows;
+const defaultLevel = levels.at(-1);
+const defaultSource = sources.find((row: any) => row.Source === 'Standard boss');
 const fluidRows = sectionByTitle(loot.sections, 'Mechanical Identifier').rows;
 const sampleTier = costRows.find((row: any) => row.Tier.startsWith('4 ·'));
 const sampleRarity = 'Rare';
@@ -18,12 +21,13 @@ const steps = [
 ];
 ---
 <Layout title="Loot & Appraisal" description="Learn how to identify and salvage equipment, compare rarity odds, and estimate appraisal costs.">
-  <p class="eyebrow">Handbook / Equipment</p>
+  <p class="eyebrow">Handbook / Unidentified Loot 1.3.0.4</p>
   <h1 id="loot">Loot &amp; Appraisal</h1>
   <p class="intro">{loot.summary}</p>
   <div class="button-row">
     <a class="button button-primary" href={href('loot/pools/')}>Browse unidentified loot pools</a>
     <a class="button" href={href('loot/affixes/')}>Affix guide</a>
+    <a class="button" href={href('gear/#armory')}>Armory and set bonuses</a>
     <a class="button" href={href('gear/')}>Gear builder</a>
     <a class="button" href={href('guides/apotheosis/')}>Apotheosis gear and gems</a>
     <a class="button" href={href('guides/relics-and-artifacts/')}>Relics and Artifacts</a>
@@ -51,19 +55,37 @@ const steps = [
         </div>
         <output class="loot-price" for="loot-tier loot-rarity loot-route" data-loot-result><strong data-loot-price>{sampleTier[sampleRarity]}</strong> <span data-loot-unit>vanilla XP points</span></output>
       </div>
-      <div class="rarity-chart" id="rarity">
-        <h2>Prestige and boss rarity odds</h2>
-        <p>Compare ordinary prestige drops with standard boss pools. See Loot reference below for every level bracket and special pool.</p>
-        <table aria-label="Ordinary prestige and standard boss rarity odds">
-          <thead><tr><th scope="col">Rarity</th><th scope="col">Level 101–105</th><th scope="col">Boss</th></tr></thead>
-          <tbody>{rarityRows.map((row: any, index: number) => <tr style={`--rarity-color:${loot.rarities[index].color}`}>
-            <th scope="row"><span class="rarity-dot"></span>{row.Rarity}</th>
-            <td><span class="rarity-bar" style={`--odds:${row['Ordinary roll']}`}>{row['Ordinary roll']}</span></td>
-            <td><span class="rarity-bar" style={`--odds:${row['Boss roll']}`}>{row['Boss roll']}</span></td>
+      <div class="rarity-chart" id="rarity" data-rarity-chart>
+        <h2>Compare rarity odds</h2>
+        <p>Once equipment drops, how likely is each rarity? Compare your ordinary drops with an End City or boss reward.</p>
+        <div class="loot-options">
+          <div><label for="loot-level">Character level</label><select id="loot-level" data-odds-picker="ordinary" disabled>
+            {levels.map((row: any) => <option data-odds={JSON.stringify(row)} selected={row === defaultLevel}>{row['Character level']}</option>)}
+          </select></div>
+          <div><label for="loot-special">Special source</label><select id="loot-special" data-odds-picker="special" disabled>
+            {sources.map((row: any) => <option data-odds={JSON.stringify(row)} selected={row === defaultSource}>{row.Source}</option>)}
+          </select></div>
+        </div>
+        <table aria-label="Rarity odds for ordinary and special drops">
+          <thead><tr><th scope="col">Rarity</th><th scope="col" data-odds-title="ordinary">Level {defaultLevel['Character level']}</th><th scope="col" data-odds-title="special">{defaultSource.Source}</th></tr></thead>
+          <tbody>{loot.rarities.map(({name, color}: any) => <tr style={`--rarity-color:${color}`} data-grade={name}>
+            <th scope="row"><span class="rarity-dot"></span>{name}</th>
+            <td><span class="rarity-bar" data-odds-cell="ordinary" style={`--odds:${defaultLevel[name]}`}>{defaultLevel[name]}</span></td>
+            <td><span class="rarity-bar" data-odds-cell="special" style={`--odds:${defaultSource[name]}`}>{defaultSource[name]}</span></td>
           </tr>)}</tbody>
         </table>
       </div>
     </div>
+    <section class="appraisal-workshop" id="hunting-seals">
+      <h2>Target your next drop</h2>
+      <p>Right-click a <a href={href('gear/#hunting-seals')}>Hunting Seal</a> before you open chests or fight mobs. It lasts 30 minutes of server time, even while you’re offline. Check the timer with <code>/huntingseal</code>. Sneak and use another seal to switch.</p>
+      <p>Use the <a href={href('loot/pools/')}>pool catalog</a> to find items favored by Duelist, Colossus and Arcanist. For ordinary equipment rolls, a matching category gets twice its usual weight and a matching item gets three times its weight within that category. Precision triples the weight of eligible critical chance and critical damage affixes. A seal cannot change a token you already found.</p>
+    </section>
+    <section class="appraisal-workshop" id="special-drops">
+      <h2>End ships and Relics</h2>
+      <p><strong>Elytra</strong> come from the ship’s wing chest. They bypass identification, affixes and reforging. An old token can still reveal wings if it already stored that exact item. Opened chests do not refill. The <a href={href('loot/pools/#end-city')}>End City treasure pool</a> has a separate 25% chance to add a Tier 5 token.</p>
+      <p>Look for the <a href={href('loot/pools/#item=relics%3Achorus_staff')}>Chorus Staff</a> in Tier 2–6 <strong>accessory</strong> drops. It rolls one accessory affix. Older weapon tokens already bound to the staff still work. Slicer and Shadow Claws remain weapons.</p>
+    </section>
     <section id="automate-identification" class="appraisal-workshop" aria-labelledby="appraisal-workshop-title">
       <h2 id="appraisal-workshop-title">Automate appraisal</h2>
       <p>Feed sealed items into the top or any side except the XP port of the <strong>Mechanical Identifier</strong>. Pump a supported XP fluid into the right-hand port relative to the machine’s front. Extract the identified equipment underneath. The machine runs without rotational power and uses fluid XP even if you have salvage credit.</p>
@@ -137,7 +159,8 @@ const steps = [
     background: var(--gold-surface);
   }
   .loot-price strong { font-size: 25px; font-variant-numeric: tabular-nums; }
-  .rarity-chart table { margin-top: 12px; }
+  .rarity-chart table { margin-top: 12px; table-layout: fixed; }
+  .rarity-chart th { white-space: normal; overflow-wrap: anywhere; }
   .rarity-chart th,
   .rarity-chart td { padding: 5px 3px; background: transparent; }
   .rarity-chart [scope="row"] { text-transform: none; letter-spacing: 0; font-size: 14px; }
@@ -166,10 +189,10 @@ const steps = [
     border-radius: 2px;
     height: 2px;
     width: var(--odds);
-    min-width: 1px;
     background: var(--rarity-color);
   }
   @media (max-width: 960px) {
     .appraisal-steps { grid-template-columns: 1fr; }
+    .rarity-chart .loot-options { grid-template-columns: 1fr; }
   }
 </style>

@@ -1,4 +1,5 @@
 import { affixes, categories, rarities, tiers, rangeText, slots, fits, itemAllows, nativeAffinity, clash, types as labels, byAffix as byId } from './gear-rolls.mjs';
+import { parts, synergies, synergyPart, pairFor, precision, rollMatches } from './gear-synergies.mjs';
 import gear from '../data/gear-items.json';
 
 const artwork = {
@@ -13,7 +14,7 @@ const accessory = 'tnkloot:accessory';
 const fold = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
   .replace(/critical/g,'crit').replace(/[^a-z0-9]+/g,' ').trim();
 const matches = (entry, terms) => terms.every(term => entry.includes(term));
-const affixIndex = new Map(affixes.map(a => [a, fold([a.name,a.suffix,a.id,a.group,a.label,labels[a.type]].join(' '))]));
+const affixIndex = new Map(affixes.map(a => [a, fold([a.name,a.suffix,a.id,a.group,a.label,labels[a.type],pairFor(a)?.name,parts[synergyPart(a)],precision(a)?'Seal of Precision':''].join(' '))]));
 const itemIndex = gear.map(i => ({item:i, name:fold(i.name), text:fold([i.name,i.id,i.kind,i.style].join(' '))}));
 const element = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -36,12 +37,14 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
   const $ = sel => root.querySelector(sel);
   const base = root.dataset.base;
   const category = $('[data-gear]'), tier = $('[data-tier]'), search = $('[data-search]');
+  const pair = $('[data-pair]');
   const choices = [...root.querySelectorAll('[data-rarity]')];
   const rowTemplate = $('[data-row]').content.firstElementChild;
   const types = [...root.querySelectorAll('[data-type]')];
   const query = new URLSearchParams(location.search);
   const knownCategories = new Set([...category.options].map(o => o.value));
   const validCategory = id => knownCategories.has(id);
+  if ([...pair.options].some(o=>o.value===query.get('pair'))) pair.value=query.get('pair');
   const initialAffix = byId.get(query.get('affix'));
   let item = gear.find(i => i.id === query.get('item') && validCategory(i.category));
   let rarity = rarities.find(r => r.id === query.get('rarity')) ?? rarities.at(-1);
@@ -50,7 +53,7 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
   conditional.checked = query.has('conditional') || !!(item && initialAffix && !nativeAffinity(initialAffix,item));
   conditional.addEventListener('change',()=>render());
   let expanded = initialAffix?.id;
-  category.value = item?.category ?? (validCategory(query.get('category')) ? query.get('category') : initialAffix?.categories[0] ?? melee);
+  category.value = item?.category ?? (validCategory(query.get('category')) ? query.get('category') : initialAffix?.categories[0] ?? (pair.value ? '' : melee));
   if (tiers.some(t => String(t.rank) === query.get('tier'))) tier.value = query.get('tier');
   if (initialAffix && !canRoll(initialAffix,category.value,rarity.id))
     rarity = rarities.find(r => canRoll(initialAffix,category.value,r.id)) ?? rarity;
@@ -62,6 +65,7 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
     if (item) params.set('item',item.id);
     if (item && conditional.checked) params.set('conditional','1');
     if (type) params.set('type',type);
+    if (pair.value) params.set('pair',pair.value);
     if (search.value) params.set('q',search.value);
     if (expanded) params.set('affix',expanded);
     history.replaceState(null,'','?' + params);
@@ -98,12 +102,14 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
       option.disabled = !!item?.tiers?.length && !item.tiers.includes(Number(option.value));
     }
     conditional.parentElement.hidden = !item || !affixes.some(a => a.school && itemAllows(a,item) && a.categories.includes(item.category) && !nativeAffinity(a,item));
+    tier.disabled = item?.category === none;
     if (!item) return;
     if (item.tiers.length && !item.tiers.includes(Number(tier.value)))
       tier.value = String(Math.max(...item.tiers));
     const details = [item.style, item.grip, item.crafted && item.category !== none ? 'Reforge for affixes' : null,
-      item.tiers.length && (item.tiers.length === 1 ? 'Tier ' : 'Tiers ') + item.tiers.join(', ')].filter(Boolean);
+      item.category !== none && item.tiers.length && (item.tiers.length === 1 ? 'Tier ' : 'Tiers ') + item.tiers.join(', ')].filter(Boolean);
     selected.append(element('strong',item.name),element('span',details.join(' · ')));
+    if (item.id==='minecraft:elytra') selected.append(element('span','Elytra bypass identification and reforging.'));
     if (!item.crafted) {
       const link = element('a','Loot sources');
       link.href = base+'loot/pools/#item='+encodeURIComponent(item.id);
@@ -162,6 +168,16 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
     if (a.suffix) text.append(element('p','Suffix · '+a.suffix,'af-suffix'));
     if (a.note) text.append(element('p',a.note));
     if (a.type === 'curio') text.append(element('p','Identified accessories roll one bonus from this group.'));
+    const match = pairFor(a);
+    if (match) {
+      const part = synergyPart(a), other = match.keys.find(k=>k!==part);
+      const note = element('p',match.name+' · '+parts[part]+' + ');
+      const partner = element('a',parts[other]);
+      partner.href = '?'+new URLSearchParams({category:'',pair:other,rarity:rarity.id,tier:tier.value});
+      note.append(partner);
+      text.append(note);
+    }
+    if (precision(a)) text.append(element('p','Seal of Precision triples this roll’s selection weight on eligible drops. It does not increase the stat value.'));
     const eligible = a.categories.filter(id => fits(a,id,rarity.id));
     text.append(element('p','Rolls on '+eligible.map(gearName).join(' · ')));
     let target = item;
@@ -199,6 +215,8 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
     row.querySelector('small').textContent = [...new Set([a.group,labels[a.type]].filter(Boolean))].join(' · ');
     const label=row.querySelector('.af-label');
     label.textContent = a.label;
+    const match=pairFor(a);
+    if(match)label.append(element('small',match.name+' · '+parts[synergyPart(a)],'af-pair-label'));
     if (a.school && !nativeAffinity(a,item)) label.append(element('small',a.school==='Generic'?'Requires magic gear':'Requires '+a.school+' affinity'));
     if (a.kind==='imbued_spell_trigger') label.append(element('small','Requires an imbued spell'));
     row.querySelector('.af-roll').textContent = rangeText(a,rarity.id,Number(tier.value));
@@ -248,7 +266,12 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
     showSlots();
     const terms = fold(search.value).split(' ').filter(Boolean);
     suggestItems(terms);
-    const searched = affixes.filter(a => matches(affixIndex.get(a),terms));
+    const hint = $('[data-pair-hint]');
+    const match = synergies.find(s=>s.id===pair.value||s.keys.includes(pair.value));
+    hint.hidden = !pair.value;
+    hint.textContent = match ? match.keys.map(k=>parts[k]).join(' + ')+'. '+match.effect
+      : pair.value==='precision' ? 'Triples the weight of eligible crit rolls for 30 minutes. The roll range stays the same.' : '';
+    const searched = affixes.filter(a => rollMatches(a,pair.value) && matches(affixIndex.get(a),terms));
     const relevant = searched.filter(a => (!cat || a.categories.includes(cat)) &&
       itemAllows(a,item) && (!item || conditional.checked || nativeAffinity(a,item)));
     const pool = relevant.filter(a => canRoll(a,cat,rarity.id));
@@ -280,15 +303,18 @@ for (const root of document.querySelectorAll('[data-affix-guide]')) {
       } else if (searched.length) {
         empty.append(action('Look across all gear',() => {category.value=''; item=null; render();}));
       } else if (search.value) empty.append(action('Clear search',()=>{search.value='';render();search.focus();}));
+      if (pair.value) empty.append(action('Clear combination',()=>{pair.value='';render();}));
     }
     updateURL();
   }
 
   $('[data-reset]').addEventListener('click',() => {
     tier.value='7';
+    pair.value='';
     rarity=rarities.at(-1);
     chooseGear(melee);
   });
+  pair.addEventListener('change',()=>{type='';expanded=null;render();});
   category.addEventListener('change',() => {item=null;render();});
   tier.addEventListener('change',render);
   search.addEventListener('input',render);

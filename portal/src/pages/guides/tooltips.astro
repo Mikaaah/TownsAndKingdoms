@@ -10,6 +10,7 @@ const sections = [
   { id: 'enchantment', label: 'Enchantments' },
 ];
 const sources = [...new Set(tooltips.map(tooltip => tooltip.source))].sort((a, b) => a.localeCompare(b));
+const schools = [...new Set(tooltips.flatMap(tooltip => tooltip.school ? [tooltip.school] : []))].sort();
 const caps = [
   ['Protection, Blast Protection, Fire Protection, Projectile Protection, Sharpness, Power', 'VII'],
   ['Fortune, Looting', 'V'],
@@ -21,9 +22,12 @@ const caps = [
 <Layout title="Spells, glyphs and enchantments" description="Look up spell effects, Ars glyphs and enchantments from TNK3’s English in-game tooltips.">
   <p class="eyebrow">Handbook / Reference</p>
   <h1>Spells, glyphs and enchantments</h1>
-  <p class="intro">Look up what an effect does before spending mana, ink or experience. This reference uses the English tooltip text shipped in {PACK_VERSION}.</p>
+  <p class="intro">Look up effects in {PACK_VERSION} by name, mod or spell school. Each Music spell includes its rank I recipe, mana cost and timing before equipment bonuses.</p>
   <nav class="toc-inline" aria-label="Reference sections">
-    {sections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
+    <a href="#lookup">Search effects</a>
+    {sections.map(section => <a href={href('guides/tooltips/#' + section.id)}>{section.label}</a>)}
+    <a href="?school=Music#lookup">Music scrolls</a>
+    <a href={href('custom-mods/resonant-arcana/changelog/#v142')}>School focuses and spellbooks</a>
     <a href="#pack-rules">Pack rules</a>
   </nav>
 
@@ -40,9 +44,19 @@ const caps = [
     <p>Use the <a href={href('guides/spellcasting/')}>spellcasting guide</a> for mana and casting, or the <a href={href('guides/apotheosis/')}>Apotheosis guide</a> for gear, gems and reforging.</p>
   </section>
 
-  <div class="lookup" data-tooltip-controls hidden>
+  <div id="lookup" class="lookup" data-tooltip-controls hidden>
     <label>Search effects <input type="search" data-tooltip-search placeholder="Name, effect or ID" /></label>
-    <label>Mod <select data-tooltip-source><option value="">All mods</option>{sources.map(source => <option value={source}>{source}</option>)}</select></label>
+    <label>Mod or Arcana school
+      <select data-tooltip-source>
+        <option value="">All mods</option>
+        <optgroup label="Mods">
+          {sources.map(source => <option value={source}>{source}</option>)}
+        </optgroup>
+        <optgroup label="Resonant Arcana schools">
+          {schools.map(school => <option value={'school:' + school}>{school}</option>)}
+        </optgroup>
+      </select>
+    </label>
     <p role="status" data-tooltip-status>{tooltips.length} effects</p>
   </div>
 
@@ -51,9 +65,13 @@ const caps = [
       <h2 id={`${id}-heading`}>{label}</h2>
       <dl class="tooltip-list">
         {tooltips.filter(tooltip => tooltip.kind === id).map(tooltip => (
-          <div id={`${id}-${tooltip.id.replace(':', '-')}`} data-tooltip-entry data-source={tooltip.source} data-effect-id={tooltip.id}>
-            <dt>{tooltip.name} <span>{tooltip.source}</span></dt>
+          <div id={`${id}-${tooltip.id.replace(':', '-')}`} data-tooltip-entry data-source={tooltip.source} data-school={tooltip.school} data-effect-id={tooltip.id}>
+            <dt>{tooltip.name} <span>{[tooltip.source, tooltip.school, tooltip.tier].filter(Boolean).join(' · ')}</span></dt>
             <dd>{tooltip.description}</dd>
+            {tooltip.music && <>
+              <dd class="score">{tooltip.music.role} · {tooltip.music.lead} · {tooltip.music.mana} mana · {tooltip.music.windup} s windup · {tooltip.music.duration} s performance · {tooltip.music.cooldown} s cooldown</dd>
+              <dd><strong>Rank I scroll</strong> · {tooltip.music.ingredients.join(' + ')}</dd>
+            </>}
           </div>
         ))}
       </dl>
@@ -66,21 +84,24 @@ const caps = [
   const search = controls?.querySelector<HTMLInputElement>('[data-tooltip-search]');
   const source = controls?.querySelector<HTMLSelectElement>('[data-tooltip-source]');
   const status = controls?.querySelector<HTMLElement>('[data-tooltip-status]');
+  const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/['’]/g, '').toLowerCase();
   const groups = [...document.querySelectorAll<HTMLElement>('[data-tooltip-section]')].map(section => ({
     section,
     entries: [...section.querySelectorAll<HTMLElement>('[data-tooltip-entry]')].map(element => ({
       element,
-      searchable: `${element.textContent} ${element.dataset.effectId}`.toLowerCase(),
+      searchable: normalize(`${element.textContent} ${element.dataset.effectId}`),
     })),
   }));
 
   function filterEffects() {
-    const words = search?.value.trim().toLowerCase().split(/\s+/).filter(Boolean) ?? [];
+    const words = normalize(search?.value ?? '').split(/\s+/).filter(Boolean);
+    const selected = source?.value;
     let total = 0;
     for (const { section, entries } of groups) {
       let visible = 0;
       for (const { element, searchable } of entries) {
-        const match = (!source?.value || element.dataset.source === source.value) && words.every(word => searchable.includes(word));
+        const inSource = !selected || element.dataset.source === selected || 'school:' + element.dataset.school === selected;
+        const match = inSource && words.every(word => searchable.includes(word));
         element.hidden = !match;
         if (match) visible++;
       }
@@ -91,8 +112,18 @@ const caps = [
   }
 
   if (controls) controls.hidden = false;
+  const school = new URLSearchParams(location.search).get('school');
+  if (school && source && [...source.options].some(option => option.value === 'school:' + school)) {
+    source.value = 'school:' + school;
+  }
   search?.addEventListener('input', filterEffects);
-  source?.addEventListener('change', filterEffects);
+  source?.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (source.value.startsWith('school:')) url.searchParams.set('school', source.value.slice(7));
+    else url.searchParams.delete('school');
+    history.replaceState(history.state, '', url);
+    filterEffects();
+  });
   filterEffects();
 </script>
 
@@ -108,6 +139,7 @@ const caps = [
   .tooltip-list dt { font-weight: 650; }
   .tooltip-list dt span { display: inline-block; margin-inline-start: .45rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
   .tooltip-list dd { margin: 3px 0 0; color: var(--muted); }
-  .tooltip-list > div, .tooltip-section, #pack-rules { scroll-margin-top: calc(var(--header-height) + 16px); }
+  .score { font-size: .9rem; }
+  .tooltip-list > div, .tooltip-section, #pack-rules, #lookup { scroll-margin-top: calc(var(--header-height) + 16px); }
   @media (max-width: 580px) { .lookup { grid-template-columns: 1fr; } }
 </style>

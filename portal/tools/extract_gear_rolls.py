@@ -1,9 +1,9 @@
-"""Rebuild the TNK 1.2.0 affix reference from the pack, Loot, Apotheosis and Iron's compat archives."""
+"""Rebuild the TNK 1.2.1 affix reference from the pack, Loot, Apotheosis and Iron's compat archives."""
 from collections import Counter
 import json, sys, re, zipfile
 from pathlib import Path
 
-# Only mods installed in Beyond the Forge 1.2.0 that participate in an affix condition.
+# Only mods installed in Beyond the Forge 1.2.1 that participate in an affix condition.
 MODS=set('irons_apothic apothic_compats curios aether create ars_nouveau twilightforest deeperdarker irons_spellbooks aces_spell_utils cataclysm_spellbooks'.split())
 CATEGORIES={
  'apotheosis:melee_weapon':'Melee weapons','apotheosis:bow':'Bows & crossbows','apotheosis:trident':'Tridents',

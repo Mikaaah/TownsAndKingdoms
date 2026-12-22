@@ -1,14 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { href } from '../lib/data';
+import { byAffix } from '../scripts/gear-rolls.mjs';
+import { blank, encodePlan, piece } from '../scripts/gear-builder.mjs';
+import { parts, synergies } from '../scripts/gear-synergies.mjs';
 import '../styles/gear.css';
+
+const examples: Record<string, { first: string, second: string, extra?: 'boots' | 'offhand' }> = {
+  shatter: { first: 'rolls/assault/winter', second: 'rolls/precision/falcon' },
+  'blood-ward': { first: 'melee/attribute/vampiric', second: 'rolls/resolve/heart', extra: 'offhand' },
+  'chain-lightning': { first: 'compat/apothic_compats/melee/mob_effect/shocking', second: 'melee/attribute/graceful' },
+  wildfire: { first: 'rolls/assault/cinder', second: 'armor/attribute/windswept', extra: 'boots' },
+};
+
+// Generate share links at build time through the same validator used by the planner.
+const sampleBuilds = await Promise.all(synergies.map(async ({id, name, keys, effect}) => {
+  const { first, second, extra } = examples[id];
+  const build = blank();
+  build.name = name;
+  const sword = piece('minecraft:diamond_sword', 5, 'mythic');
+  build.gear.mainhand = sword;
+  sword.affixes.push([first, 80]);
+  if (extra) {
+    const other = piece(extra === 'boots' ? 'minecraft:diamond_boots' : 'minecraft:shield', 5, 'mythic');
+    other.affixes.push([second, 80]);
+    build.gear[extra] = other;
+  } else {
+    sword.affixes.push([second, 80]);
+  }
+  const pair = keys.map(key => parts[key]).join(' + ');
+  return { name, pair, effect, example: [first, second], url: href('gear/#build=' + await encodePlan(build)) };
+}));
 ---
-<Layout title="Gear builder" description="Plan and share a Towns & Kingdoms loadout. Equip weapons, armor and Curios, tune affix rolls, add enchantments and socket gems." wide>
+<Layout title="Gear builder" description="Plan and share your equipment, compare affix rolls and gems, and check Armory sets, synergies, awakening paths, corruptions, Mythic keystones and Hunting Seals." wide>
   <article class="gb" data-builder-base={href()}>
     <p class="eyebrow">Tools / Equipment</p>
     <div class="gb-head">
-      <h1>Gear builder</h1>
-      <nav aria-label="Related pages"><a href={href('loot/affixes/')}>Affix guide</a> · <a href={href('skills/')}>Skilltree planner</a></nav>
+      <h1 id="gear-builder">Gear builder</h1>
+      <nav aria-label="Related pages">
+        <a class="button" href="#armory">Armory guide</a>
+        <a href={href('loot/affixes/')}>Affix guide</a>
+        <a href={href('skills/')}>Skilltree planner</a>
+      </nav>
     </div>
     <p class="intro">Pick a slot to change your gear, adjust its rolls and see your combined bonuses.</p>
     <div class="gb-tools" role="group" aria-label="Manage build">
@@ -36,12 +69,13 @@ import '../styles/gear.css';
       <section class="gb-total gb-panel">
         <h2>Affix &amp; gem totals</h2>
         <div id="gb-stats"></div>
-        <p>Includes numeric bonuses on selected gear. Base stats, enchantments and triggered effects are separate. Slot and combat conditions still apply.</p>
+        <p>Totals include numeric affix and gem bonuses. The builder checks equipped affixes for synergy matches. Synergy effects, other Armory traits, base stats and enchantments stay out of these totals.</p>
+        <div id="gb-pairs"></div>
       </section>
     </div>
     <div class="gb-notes">
-      <strong>Planning notes</strong>
-      <p>Based on Unidentified Loot 1.2.1 in Towns &amp; Kingdoms 3. Check <a href={href('loot/pools/')}>loot sources</a> and <a href={href('loot/')}>rarity odds</a> for your level. You can also model gear after reforging.</p>
+      <strong>Planning a drop?</strong>
+      <p>Check <a href={href('loot/pools/')}>which items can drop</a> and <a href={href('loot/#rarity')}>rarity odds</a> for your level. Use the guide below to check which bonuses your equipped items unlock together.</p>
     </div>
     <dialog id="gb-dialog" aria-labelledby="gb-title">
       <div class="gb-line"><h2 id="gb-title"></h2><button data-do="close" aria-label="Close dialog">×</button></div>
@@ -51,5 +85,172 @@ import '../styles/gear.css';
     </dialog>
     <div role="status" id="gb-message"></div>
   </article>
+  <section id="armory" class="armory" aria-labelledby="armory-title">
+    <p class="eyebrow">Unidentified Loot 1.3.0.4 · Equipment</p>
+    <h2 id="armory-title">Armory guide</h2>
+    <p>Swapping a chestplate can cost you a set bonus even if the new one has higher Quality. Hold <kbd>Shift</kbd> over the replacement to compare it with your equipped item before you switch.</p>
+    <nav aria-label="Armory topics">
+      <a href="#gear-quality">Quality &amp; traits</a>
+      <a href="#sets">Sets</a>
+      <a href="#synergies">Affix synergies</a>
+      <a href="#corruption">Corruption</a>
+      <a href="#awakening">Awakening</a>
+      <a href="#keystones">Keystones</a>
+      <a href="#hunting-seals">Hunting Seals</a>
+    </nav>
+
+    <section id="gear-quality">
+      <h3>How good is this roll?</h3>
+      <p><strong>Quality</strong> averages how close each scored affix came to its maximum for this item’s tier and rarity. Two scored rolls at 80% and 100% give 90% Quality. A <strong>Perfect</strong> item has every scored roll at its maximum. The builder shows partial quality until you fill the available affix slots.</p>
+      <p>Check the slot, effective stat changes and any points above a cap in the comparison. It accounts for passive set bonuses and corruption penalties. Use <kbd>Page Up</kbd> and <kbd>Page Down</kbd> for longer cards or hold <kbd>Alt</kbd> for the original tooltip. For <a href={href('guides/relics-and-artifacts/')}>Relics</a>, hold the research key shown on the card and watch the progress bar.</p>
+      <details>
+        <summary>How rare is a Perfect item?</summary>
+        <p>Once the rarity is known, the Perfect roll for eligible gear is 1 in 100 for Common, 1 in 250 for Uncommon, 1 in 500 for Rare, 1 in 750 for Epic, 1 in 1,000 for Legendary and 1 in 1,500 for Mythic. These odds apply to items with at least one scored affix.</p>
+      </details>
+      <p>Each eligible item rolls these traits independently when identified. An item can have several. They do not change its Quality, and reforging preserves them.</p>
+      <div class="table-wrap">
+        <table aria-label="Default trait chances for newly identified equipment">
+          <thead><tr><th scope="col">Trait</th><th scope="col">Default chance</th><th scope="col">Eligible gear</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Set</th><td>30%</td><td>Rare or better weapons, armor and shields</td></tr>
+            <tr><th scope="row">Corruption</th><td>4%</td><td>Rare or better weapons, armor and shields</td></tr>
+            <tr><th scope="row">Awakening</th><td>10%</td><td>Legendary or Mythic weapons with a supported path</td></tr>
+            <tr><th scope="row">Keystone</th><td>4%</td><td>Mythic weapons, armor and shields</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Crafted gear, Curios, Elytra and preset dungeon rewards skip these rolls. On Legendary, Mythic and Perfect gear, hold <kbd>Shift</kbd> to check its origin, owner history, kills and boss kills. Older gear starts recording when first seen.</p>
+    </section>
+
+    <section id="sets">
+      <h3>Equipment sets</h3>
+      <p>Count the armor you wear and the weapons or shields in your two hands. Curios and armor held in your hand never count. Bonuses stack, so four Winterguard pieces and two Stormstrider pieces give you armor, retaliation and movement speed.</p>
+      <div class="table-wrap">
+        <table aria-label="Cumulative set bonuses">
+          <thead><tr><th scope="col">Set</th><th scope="col">2 pieces</th><th scope="col">4 pieces</th><th scope="col">6 pieces</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ashen Monarch</th><td>+15% fire damage</td><td>+10% damage to burning enemies</td><td>Kill a burning hostile to deal 8 damage and ignite up to six foes within 4 blocks for 3 seconds. Cooldown of 2 seconds.</td></tr>
+            <tr><th scope="row">Winterguard</th><td>+4 armor</td><td>Chill non-boss attackers for 3 seconds. Cooldown of 2 seconds.</td><td>Take 25% less damage from slowed attackers.</td></tr>
+            <tr><th scope="row">Stormstrider</th><td>+10% movement speed</td><td>+15% arrow damage</td><td>Projectile hits on hostiles deal 50% extra damage, up to 16. Cooldown of 4 seconds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="synergies">
+      <h3>Affix synergies</h3>
+      <p>Combine two matching affixes on one item or across your equipped armor and hands. Hold <kbd>Shift</kbd> to see which half you still need. Duplicate pairs give the same bonus once. Base stats, gems, enchantments and Curio bonuses do not complete a pair.</p>
+      <div class="pairs">
+        {sampleBuilds.map(({ name, pair, effect, example, url }) => (
+          <div>
+            <h4>{name}</h4>
+            <strong>{pair}</strong>
+            <p>{effect}</p>
+            <span>{example.map((id, i) => <>{i === 1 && ' + '}<a href={href('loot/affixes/?affix=' + encodeURIComponent(id))}>{byAffix.get(id).name}</a></>)}</span>
+            <a class="example" href={url} target="_blank" rel="noopener" aria-label={`Open ${name} build in a new tab`}>Open {name} build ↗</a>
+          </div>
+        ))}
+      </div>
+      <p><strong>Stormheart</strong> counts as lightning despite its movement speed bonus. You still need a separate wind or movement speed affix for Wildfire.</p>
+    </section>
+
+    <section id="corruption">
+      <h3>Corruption</h3>
+      <p>Different corruptions can work together. Wearing two pieces with the same corruption applies its benefit and penalty only once.</p>
+      <div class="table-wrap">
+        <table aria-label="Corruption trade-offs">
+          <thead><tr><th scope="col">Corruption</th><th scope="col">Benefit</th><th scope="col">Penalty</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bloodthirsty</th><td>+25% life steal</td><td>−30% maximum health</td></tr>
+            <tr><th scope="row">Glass Cannon</th><td>+60% attack damage</td><td>−40% armor</td></tr>
+            <tr><th scope="row">Overcharged</th><td>+50% spell power</td><td>+35% mana cost, rounded up</td></tr>
+            <tr><th scope="row">Reckless</th><td>+40% attack speed</td><td>−25% armor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Bloodthirsty can supply the life steal for Blood Ward. Reckless can supply the attack speed for Chain Lightning.</p>
+    </section>
+
+    <section id="awakening">
+      <h3>Awaken a dormant weapon</h3>
+      <p>Use the <strong>same weapon</strong> for each stage. First kill 250 hostiles to unlock the passive. Then defeat five bosses to awaken it. Finally, kill the Ender Dragon to ascend. Earlier boss kills do not count toward later stages.</p>
+      <div class="table-wrap">
+        <table aria-label="Weapon awakening paths">
+          <thead><tr><th scope="col">Path</th><th scope="col">Stirring</th><th scope="col">Awakened</th><th scope="col">Ascended</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Eclipse <small>Swords and uchigatanas</small></th><td>+15% critical damage</td><td>Shadow slash</td><td>Twin shadow slash</td></tr>
+            <tr><th scope="row">Titan <small>Axes and heavy weapons</small></th><td>+0.5 melee reach</td><td>Slowing quake</td><td>Larger, stronger quake</td></tr>
+            <tr><th scope="row">Gale <small>Bows and crossbows</small></th><td>+15% arrow velocity</td><td>A gust hits another foe</td><td>A gust hits up to three more foes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Progress stays with the weapon. Awakened attacks share a 3-second cooldown.</p>
+    </section>
+
+    <section id="keystones">
+      <h3>Mythic keystones</h3>
+      <p>Only one keystone can be active. The game checks your <strong>main hand → offhand → chest → head → legs → feet</strong> in that order. Hold <kbd>Shift</kbd> to see the active effect. Reforging below Mythic makes the keystone dormant until the item is Mythic again.</p>
+      <dl>
+        <div><dt>Second Wind</dt><dd>Survive a lethal hit with 25% health and Resistance II for 2 seconds. Hits that bypass invulnerability ignore this effect. Cooldown of 5 minutes.</dd></div>
+        <div><dt>Spellblade</dt><dd>Cast a spell, then land a melee hit within 8 seconds for 40% extra damage.</dd></div>
+        <div><dt>Blood Pact</dt><dd>Cover missing mana at 1 HP per 10 mana. You must have at least 1 HP left after casting.</dd></div>
+        <div><dt>Executioner</dt><dd>Finish an ordinary hostile already below 12% health with a melee hit. Bosses, minibosses and players are exempt.</dd></div>
+        <div><dt>Afterimage</dt><dd>Every fifth qualifying melee strike repeats after 0.6 seconds. A sweep counts once.</dd></div>
+        <div><dt>Arcane Echo</dt><dd>Supported Iron’s attack spells have a 20% chance to repeat after 0.4 seconds at half power. Cooldown of 1 second.</dd></div>
+        <div><dt>Soul Harvest</dt><dd>Recover 5% of maximum mana on a hostile kill, up to once per second.</dd></div>
+      </dl>
+    </section>
+
+    <section id="hunting-seals">
+      <h3>Target drops with Hunting Seals</h3>
+      <p>Right-click a seal <strong>before collecting new loot</strong>. It favors eligible drops for 30 minutes. Already sealed gear keeps its original outcome. Check the timer with <code>/huntingseal</code>. Sneak and use another seal to switch. The timer survives death and runs while the server ticks, even when you log out.</p>
+      <p>Place a gold nugget in each corner of a crafting table, an amethyst shard at the top, paper at the bottom and string on each side. The center ingredient chooses the seal.</p>
+      <div class="table-wrap">
+        <table aria-label="Hunting Seal recipes and targets">
+          <thead><tr><th scope="col">Seal</th><th scope="col">Center ingredient</th><th scope="col">Favors</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Duelist</th><td>Iron Ingot</td><td>One-handed weapons</td></tr>
+            <tr><th scope="row">Colossus</th><td>Obsidian</td><td>Two-handed weapons</td></tr>
+            <tr><th scope="row">Arcanist</th><td>Ender Pearl</td><td>Magic equipment</td></tr>
+            <tr><th scope="row">Precision</th><td>Spectral Arrow</td><td>Critical chance and critical damage affixes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The first three seals double the weight of matching categories and triple the weight of matching items. Precision triples eligible critical affix weights. A seal cannot add gear outside your <a href={href('loot/pools/')}>loot pool</a> or guarantee a drop.</p>
+    </section>
+    <a href="#gear-builder">Back to the gear builder ↑</a>
+  </section>
   <script>import '../scripts/gear-ui.js';</script>
 </Layout>
+
+<style>
+  .gb-head nav { flex-wrap: wrap; }
+  .armory { max-width: 970px; border-top: 1px solid var(--border); margin-top: 36px; padding-top: 28px; }
+  .armory nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
+  .armory section { margin-block: 36px; }
+  .armory h3 { font-size: 22px; margin-bottom: 12px; }
+  .armory p { color: var(--muted); max-width: 79ch; }
+  .armory details { margin-bottom: 16px; }
+  .armory summary { cursor: pointer; color: var(--accent); font-weight: 550; }
+  .armory details p { margin-top: 8px; }
+  .armory table { min-width: 460px; font-variant-numeric: tabular-nums; }
+  #sets table, #awakening table { min-width: 650px; }
+  .armory :is(th, td) { padding: 12px 14px; }
+  .armory th[scope="row"] { text-transform: none; letter-spacing: normal; color: var(--text); font-size: 14px; vertical-align: top; border-top: 1px solid var(--border-soft); }
+  .armory th small { display: block; font-size: 13px; font-weight: normal; color: var(--subtle); }
+  .armory .table-wrap { margin-bottom: 16px; }
+  .pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr)); gap: 14px; margin-bottom: 16px; }
+  .pairs div { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); font-size: 15px; }
+  .pairs h4 { margin: 0 0 4px; font-size: 18px; }
+  .pairs strong { color: var(--subtle); font-weight: 500; font-size: 14px; }
+  .pairs p { margin: 12px 0; }
+  .pairs span { margin-top: auto; }
+  .pairs .example { align-self: flex-start; margin-top: 12px; color: var(--text); font-weight: 550; }
+  .armory dl div { display: grid; grid-template-columns: 145px 1fr; gap: 4px 18px; border-top: 1px solid var(--border-soft); padding-block: 12px; }
+  .armory dt { font-weight: 600; }
+  .armory dd { color: var(--muted); margin: 0; }
+  @media (max-width: 580px) {
+    .armory dl div { grid-template-columns: 1fr; }
+    .armory :is(th, td) { padding: 10px; }
+  }
+</style>

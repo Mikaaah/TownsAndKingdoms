@@ -1,4 +1,6 @@
 ---
+import { capes } from '../data/capes';
+import { PACK_VERSION } from '../data/release';
 import Layout from '../layouts/Layout.astro';
 import MechanicSection from '../components/MechanicSection.astro';
 import QuestIcon from '../components/QuestIcon.astro';
@@ -22,6 +24,7 @@ const nav = [
   {id:'leveling', label:'Leveling', icon:'skill_point'},
   {id:'origins', label:'Origins', icon:'mirror'},
   {id:'titles', label:'Titles', icon:'scroll'},
+  {id:'capes', label:'Capes', icon:'mirror'},
 ];
 const ascensionRecipe = 'recipes/#recipe=' + encodeURIComponent('tnk:endgame/mechanical_crafting/sigil_of_ascension');
 const badgeStyle = (id: string) => {
@@ -72,14 +75,14 @@ const badgeStyle = (id: string) => {
         <p>Check off the completed chapter in <strong>The Story</strong> to raise your cap. You still earn each level through XP.</p>
         <div class="table-wrap">
           <table aria-label="Character level cap after each Story milestone">
-            <thead><tr><th scope="col">After</th><th scope="col">1.1.1</th><th scope="col">1.1.2</th></tr></thead>
+            <thead><tr><th scope="col">After</th><th scope="col">1.1.1</th><th scope="col">{PACK_VERSION}</th></tr></thead>
             <tbody>{storyCaps.map(([chapter, previous, current]) => (
               <tr><th scope="row">{chapter}</th><td>{previous}</td><td>{current}</td></tr>
             ))}</tbody>
           </table>
         </div>
         <p>Chapter X opens the path to 105. At level 100, the five prestige levels unlock automatically.</p>
-        <p>When you update to 1.1.2, completed milestones count toward the new caps on login. You keep any higher cap you already earned.</p>
+        <p>Completed milestones count on login. You keep any higher cap you already earned. <a href={href('loot/#rarity')}>Check rarity odds at your level</a>.</p>
       </div>
     </div>
     <div class="mechanics-reference" aria-label="Leveling reference">
@@ -145,6 +148,19 @@ const badgeStyle = (id: string) => {
   </section>
 
 
+  <section id="capes" class="mechanics-section" aria-labelledby="capes-title">
+    <header class="mechanics-heading">
+      <QuestIcon name="mirror" size={34} />
+      <div><h2 id="capes-title">Capes and Elytra</h2><p>Open <strong>Character → Capes</strong> or run <code>/tnkcape</code>. Compare how each design looks on your back and on Elytra. Choose <strong>Owned</strong> to see what you can equip.</p></div>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Cape</th><th scope="col">How to unlock it</th></tr></thead>
+        <tbody>{capes.map(([name, source]) => <tr><th scope="row">{name}</th><td>{source}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Choose <strong>Equip</strong> to show a design or <strong>Remove</strong> to hide it. Your unlocked capes stay in the selector.</p>
+  </section>
 </Layout>
 
 <script src="../scripts/mechanics.js"></script>

@@ -162,3 +162,12 @@
 .af-conditional{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:10px 0}
 .af-conditional input{width:16px;min-height:16px;height:16px;accent-color:var(--accent);margin:0}
 .af-label small{display:block;color:var(--subtle);font-size:12px}
+.af-pair-filter{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.af-pair-filter label{font-weight:550}
+.af-pair-filter select{max-width:100%;font-size:14px;min-height:38px;flex:0 1 246px}
+.af-pair-filter span{flex:1 1 240px;line-height:1.55;color:var(--muted)}
+.af-label small.af-pair-label{color:var(--accent);margin-top:3px}
+.af-details p a{font:inherit;padding:0;text-decoration:underline;text-underline-offset:.2em}
+@container affixes (max-width:480px){
+  .af-pair-filter select{flex-basis:100%}
+}

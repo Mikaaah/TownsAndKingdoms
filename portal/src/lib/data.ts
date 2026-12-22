@@ -1,9 +1,10 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { currentRecipeData } from './recipe-updates.mjs';
 
 export function data(name: string, fallback: any = []): any {
   const file = join(process.cwd(), 'src/data', name + '.json');
-  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback;
+  return existsSync(file) ? currentRecipeData(name, JSON.parse(readFileSync(file, 'utf8'))) : fallback;
 }
 export const base = '/TownsAndKingdoms';
 export function href(path = '') { return base + '/' + path.replace(/^\/+/, ''); }

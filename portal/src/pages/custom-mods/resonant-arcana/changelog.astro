@@ -2,14 +2,37 @@
 import Layout from '../../../layouts/Layout.astro';
 import { href } from '../../../lib/data';
 import changelog from '../../../data/resonant-arcana-changelog.html?raw';
+import tooltips from '../../../data/tooltips.json';
 
 const overviewUrl = href('custom-mods/#resonant-arcana');
 const changelogUrl = href('custom-mods/resonant-arcana/changelog/');
+const spells = tooltips.filter(entry => entry.source === 'Resonant Arcana');
+const bySchool = (name: string) => href(`guides/tooltips/?school=${name}#lookup`);
+// Resonant Arcana 1.4.2, ArcanaSchool.java and SCHOOLS.md.
+const schools = [
+  ['Music', 'Note Block', 'Golden Grimoire', 20],
+  ['Gravity', 'Obsidian', 'Grimoire of Runic Echoes', 15],
+  ['Stellar', 'Firework Star', 'Grimoire of Stars', 20],
+  ['Shadow', 'Ink Sac', 'Book of the Dead', 20],
+  ['Soul', 'Soul Lantern', 'Book of the Dead', 20],
+  ['Venom', 'Spider Eye', 'Grimoire of Blood', 20],
+  ['Candy', 'Sugar', 'Mythic Grimoire', 15],
+  ['Magnetism', 'Lodestone', 'Grimoire of Runic Echoes', 15],
+  ['Primordial', 'Sniffer Egg', 'Grimoire of the Forest Spirit', 20],
+  ['Radiation', 'Slimeball', 'Grimoire of Blood', 20],
+  ['Abyssal', 'Nautilus Shell', 'Deathchill Grimoire', 20],
+  ['Forlorn', 'Phantom Membrane', 'Book of the Dead', 20],
+  ['Kraken', 'Prismarine Crystals', 'Grimoire of Stars', 20],
+  ['Yeti', 'Powder Snow Bucket', 'Deathchill Grimoire', 20],
+  ['Helvar', 'Nether Brick', 'Mythic Grimoire', 15],
+  ['Sandworm', 'Sand', 'Grimoire of the Forest Spirit', 20],
+  ['Dragon', 'Dragon’s Breath', 'Codex of the Phoenix', 25],
+] as const;
 ---
-<Layout title="Resonant Arcana changelog" description="Every Resonant Arcana change between 1.2.2 and 1.3.11 for NeoForge 1.21.1, with all 254 spells and the full Stellar audio update.">
+<Layout title="Resonant Arcana changelog" description="Find a spell school’s focus and spellbook, craft Music scrolls and follow the changes from Resonant Arcana 1.2.2 through 1.4.2.">
   <p class="eyebrow"><a href={href('custom-mods/')}>Custom mods</a> / Resonant Arcana</p>
   <h1>Resonant Arcana changelog</h1>
-  <p class="intro">From 1.2.2 to 1.3.11, with the balance and effects rework, all 21 new spells, changes to all 233 returning spells, and the Stellar audio updates.</p>
+  <p class="intro">Resonant Arcana 1.4.2 gives each of its {spells.length} spells a school. Use the school on your scroll to choose a spellbook and craft a matching upgrade orb.</p>
 
   <nav class="toc-inline mod-tabs" aria-label="Resonant Arcana sections">
     <a href={overviewUrl}>Overview</a>
@@ -17,12 +40,50 @@ const changelogUrl = href('custom-mods/resonant-arcana/changelog/');
   </nav>
 
   <nav class="toc-inline" aria-label="Changelog contents">
+    <a href="#v142">1.4.2 schools and casting</a>
+    <a href="#v140">1.4.0 Music spells</a>
     <a href="#v1311">1.3.11 release</a>
     <a href="#v131-development">Development history</a>
     <a href="#v130">1.3.0 rework</a>
     <a href="#v130-new-spells">New spells</a>
     <a href="#v130-returning-spells">Returning spells</a>
   </nav>
+
+  <section class="prose arcana-changelog" aria-labelledby="v142">
+    <h2 id="v142">1.4.1–1.4.2 · Scrolls and school power</h2>
+    <p>Hover over a scroll to check its school. Iron’s nine original schools keep their familiar artwork. The 17 schools below have their own spell power and resistance. Music scrolls have violet parchment and gold lettering. Candy uses Evocation parchment with pink lettering.</p>
+    <p><strong>Craft a +5% school upgrade orb.</strong> Place a blank Upgrade Orb in the center of a crafting table, put the focus directly above it and fill the remaining seven slots with Arcane Runes. For example, use a Firework Star to boost Meteor Dive with a Stellar orb.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Select a school to see its spells. The power bonus comes from the listed book.</caption>
+        <thead>
+          <tr><th scope="col">School</th><th scope="col">Spells</th><th scope="col">Focus</th><th scope="col">Spellbook</th><th scope="col">Power</th></tr>
+        </thead>
+        <tbody>
+          {schools.map(([name, focus, book, power]) => (
+            <tr>
+              <th scope="row"><a href={bySchool(name)}>{name}</a></th>
+              <td>{spells.filter(spell => spell.school === name).length}</td>
+              <td>{focus}</td><td>{book}</td><td>+{power}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Ten pieces received new arrangements. All 24 now lead into the first beat with a short musical pickup. The sound can overlap the opening beat by up to 0.6 seconds without delaying the cast. Interrupting the spell stops the pickup. Punchy no longer shows an extra hand when you conduct with a scroll.</p>
+
+    <h2 id="v140">1.4.0 · The Orchestra Update</h2>
+    <p><a href={bySchool('Music')}>Browse all 24 Music spells and rank I scroll recipes</a>. Each entry lists the lead instrument, mana cost, windup, performance time and cooldown.</p>
+    <ul>
+      <li><strong>11 boosts.</strong> Finish a boost to gain one use of Cadence. For a first cast, try Piper’s Quickstep and sprint on the beat to gain Speed II.</li>
+      <li><strong>10 attacks.</strong> Your next Music attack spends Cadence for 20% more direct damage. Each cast still deals at most 10% of a boss’s maximum health to that boss, including all repeated hits.</li>
+      <li><strong>3 defenses.</strong> Silver Parry, Cathedral of Silence and Sanctum of Glass protect you or your allies while preserving Cadence.</li>
+    </ul>
+    <p>You can move and aim while conducting one piece at a time. The baton appears automatically. Once the last beat lands, you can start another spell while the final chord fades.</p>
+    <h3>How long do buffs last?</h3>
+    <p>Lasting bonuses on 52 spells run for 10 minutes at rank I and 30 minutes at maximum rank. Recasting refreshes the timer. Healing pulses, parries, flight and other short effects keep their own timings. A Zodiac sign stays active after its orbit fades. Wait 32 seconds to switch signs.</p>
+    <p>Novice through Master spells reach rank X, Cataclysm spells reach V and God spells reach III. Each additional rank adds 25% of base spell power. <a href={href('guides/spellcasting/#school-of-music')}>Try your first two Music scrolls</a>.</p>
+  </section>
 
   <article class="prose arcana-changelog" set:html={changelog}></article>
 </Layout>

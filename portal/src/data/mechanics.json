@@ -114,7 +114,7 @@
       {
         "title": "Campaign ceilings",
         "body": [
-          "Characters begin with a level ceiling of 10. These are the configured loot brackets for 1.1.1. The Story skips some brackets.",
+          "Characters begin with a level ceiling of 10. The Story raises your cap after each chapter. At 100, prestige opens the path to 105.",
           "At a ceiling below level 100, XP pauses until you unlock the next bracket. Campaign unlocks can be shared with your team. XP, origins, titles and skill spending remain personal.",
           "Mark completed chapters in The Story to unlock the next cap. Exploration dimensions and the Wither remain accessible."
         ],
@@ -130,10 +130,6 @@
           {
             "Character ceiling": 30,
             "Highest ordinary rarity": "Epic"
-          },
-          {
-            "Character ceiling": 40,
-            "Highest ordinary rarity": "Legendary"
           },
           {
             "Character ceiling": 50,
@@ -152,11 +148,15 @@
             "Highest ordinary rarity": "Mythic"
           },
           {
+            "Character ceiling": 85,
+            "Highest ordinary rarity": "Mythic"
+          },
+          {
             "Character ceiling": 90,
             "Highest ordinary rarity": "Mythic"
           },
           {
-            "Character ceiling": 94,
+            "Character ceiling": 95,
             "Highest ordinary rarity": "Mythic"
           },
           {
@@ -3151,7 +3151,7 @@
   },
   "loot": {
     "title": "Unidentified Loot",
-    "summary": "Bring equipment discoveries home, reveal their identity and affixes, then keep, trade or salvage what you find.",
+    "summary": "Choose a Hunting Seal, check which items can drop and compare rarity odds. Use the Identifier to reveal up to seven pieces of equipment at once.",
     "equipmentEntries": 930,
     "tiers": [
       {
@@ -3266,7 +3266,7 @@
         "title": "The appraisal loop",
         "body": [
           "Find unidentified equipment in exploration loot or from eligible enemies. Its token carries the equipment category, loot tier, source and sealed roll information.",
-          "Bring it to an Identifier station to inspect the pool and reveal the result. Handheld identification is disabled; the station and Mechanical Identifier provide the reveal routes.",
+          "Inspect the possible results at an Identifier. Use the seven-slot tray to identify a batch or pipe XP fluid into a Mechanical Identifier.",
           "Identification at the manual station spends vanilla XP points after applying any available salvage credit.",
           "Keep a useful find, trade it, or salvage unwanted identified gear. Discoveries fill your personal collection and pool previews help you plan future expeditions."
         ]
@@ -3275,6 +3275,7 @@
         "title": "Equipment discovery",
         "body": [
           "Eligible ordinary hostile kills have a 2% equipment roll.",
+          "A Drygmy Henge has one 0.5% chance per completed cycle with an eligible hostile mob in a Containment Jar. Tier and rarity use the chosen mob’s captured level, up to 100. Extra jars expand the selection without raising the chance. Bosses and minibosses are excluded.",
           "Each eligible chest makes one draw. It can select equipment, a utility accessory or neither. An empty pool gives no item. Vanilla End City treasure uses a dedicated pool for players in the End."
         ],
         "rows": [
@@ -3303,7 +3304,7 @@
       {
         "title": "Tier, rarity and fighting style",
         "body": [
-          "Loot tier describes the equipment band. Rarity controls the quality of its roll. Neither is the weapon’s Epic Fight moveset or the production chapter used to craft machines.",
+          "Tier determines which equipment is available and the range of its bonuses. Rarity determines the available affix slots. Quality measures where the scored bonuses landed within their ranges.",
           "The ordinary pools list 930 entries across tiers 0 to 7. Common through Mythic are six separate rarity grades.",
           "Tier bounds the relative affix roll band. The band is a quality range for attribute rolls, not a direct percentage increase to attack damage."
         ],
@@ -3603,7 +3604,7 @@
       },
       {
         "title": "Rarity ceilings",
-        "body": "These are the 1.1.1 loot brackets. In 1.1.2, caps of 85 and 95 use the same rarity limit as 80 and 90. Your character level also determines which grades can roll.",
+        "body": "Both character level and your Story ceiling restrict ordinary rarity. For example, a ceiling of 60 permits Mythic drops, but your character must also reach level 51.",
         "rows": [
           {
             "Character ceiling": 10,
@@ -3616,10 +3617,6 @@
           {
             "Character ceiling": 30,
             "Highest ordinary rarity": "Epic"
-          },
-          {
-            "Character ceiling": 40,
-            "Highest ordinary rarity": "Legendary"
           },
           {
             "Character ceiling": 50,
@@ -3638,11 +3635,15 @@
             "Highest ordinary rarity": "Mythic"
           },
           {
+            "Character ceiling": 85,
+            "Highest ordinary rarity": "Mythic"
+          },
+          {
             "Character ceiling": 90,
             "Highest ordinary rarity": "Mythic"
           },
           {
-            "Character ceiling": 94,
+            "Character ceiling": 95,
             "Highest ordinary rarity": "Mythic"
           },
           {
@@ -4117,8 +4118,8 @@
       {
         "title": "Affixes and collections",
         "body": [
-          "Apotheosis supplies the affix system. The item’s loot tier and rarity shape its bounded roll while native item properties and supported custom weapon behavior remain part of the result.",
-          "Collection records, pool previews, rarity reveals and salvaging are enabled. Unseen collection entries can remain silhouettes until discovered."
+          "Hold Shift to compare a piece with your equipped gear. Check each affix’s percentage to see how close it came to its best roll. An item earns Perfect when all its scored rolls reach their maximum.",
+          "The Loot Journal records discoveries. Unseen items can appear as silhouettes. A Relic’s research prompt and progress appear on its gear card."
         ]
       }
     ]
