@@ -14,6 +14,7 @@
 - [Levels and Titles](https://mikaaah.github.io/TownsAndKingdoms/mechanics/)
 - [Recipes](https://mikaaah.github.io/TownsAndKingdoms/recipes/)
 - [Build Guides](https://mikaaah.github.io/TownsAndKingdoms/tutorials/)
+- [Drygmy farming](https://mikaaah.github.io/TownsAndKingdoms/guides/drygmy/)
 - [Epic Fight](https://mikaaah.github.io/TownsAndKingdoms/guides/epic-fight/)
 - [Loot & Appraisal](https://mikaaah.github.io/TownsAndKingdoms/loot/)
 - [TNK Loot affix guide](https://mikaaah.github.io/TownsAndKingdoms/loot/affixes/)

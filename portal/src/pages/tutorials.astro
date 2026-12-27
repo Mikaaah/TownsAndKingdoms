@@ -9,18 +9,23 @@ const guideLabels: Record<string, string> = {
   'tooltips': 'Spells, glyphs and enchantments',
 };
 
+const standalone: Record<string, { title: string; icon: string }> = {
+  tooltips: { title: guideLabels.tooltips, icon: 'bookred' },
+  drygmy: { title: 'Drygmy farming', icon: 'drygmy' },
+};
+
 const buildGroups = [
   { id: 'early-workshop', title: 'Early workshop', builds: ['cobble-generator', 'tree-farm', 'sapper', 'sophisticated-storage', 'create-troubleshooting'] },
   { id: 'advanced-machines', title: 'Advanced machines & storage', builds: ['ae2-network', 'aeronautics', 'excavator', 'walking-machines', 'linked-chests', 'nuclear', 'riftborne'] },
-  { id: 'magic', title: 'Magic & rituals', builds: ['spellcasting', 'tooltips', 'irons-spells', 'ars-nouveau', 'witchery', 'thaumaturge'] },
+  { id: 'magic', title: 'Magic & rituals', builds: ['spellcasting', 'tooltips', 'irons-spells', 'ars-nouveau', 'drygmy', 'witchery', 'thaumaturge'] },
   { id: 'equipment', title: 'Gear & accessories', builds: ['apotheosis', 'relics-and-artifacts'] },
   { id: 'adventure', title: 'Adventure, portals & bosses', builds: ['archies-dinosaurs', 'aether-portal', 'twilight-portal', 'otherside-portal', 'boss-respawning'] },
 ].map(group => ({
   id: group.id,
   title: group.title,
-  guides: group.builds.map(id => id === 'tooltips'
-    ? { id, title: guideLabels.tooltips, icon: 'bookred' }
-    : { id, ...data(id === 'walking-machines' ? 'walking-machine-guide' : 'early-builds/' + id) }),
+  guides: group.builds.map(id => ({
+    id, ...(standalone[id] ?? data(id === 'walking-machines' ? 'walking-machine-guide' : 'early-builds/' + id)),
+  })),
 }));
 ---
 <Layout title="Build guides" description="Step-by-step guides for workshop builds, advanced machines, magic, portals and boss rematches.">

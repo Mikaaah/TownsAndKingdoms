@@ -1,0 +1,773 @@
+[
+  {
+    "id": "minecraft:blaze",
+    "name": "Blaze",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Blaze Rod"
+  },
+  {
+    "id": "minecraft:breeze",
+    "name": "Breeze",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Breeze Rod"
+  },
+  {
+    "id": "minecraft:creeper",
+    "name": "Creeper",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Gunpowder",
+    "note": "The henge cannot trigger the music disc drop from a skeleton kill."
+  },
+  {
+    "id": "thaumaturge:cultist_cleric",
+    "name": "Crimson Cleric",
+    "mod": "Thaumaturge",
+    "status": "eligible",
+    "drops": "Crimson Rites, Gold Nugget",
+    "aliases": "Crimson Cultist, Cultists",
+    "note": "Crimson Rites has a 1.25% base chance before the henge selects drops."
+  },
+  {
+    "id": "thaumaturge:cultist_knight",
+    "name": "Crimson Knight",
+    "mod": "Thaumaturge",
+    "status": "eligible",
+    "drops": "Crimson Rites, Gold Nugget",
+    "aliases": "Crimson Cultist, Cultists",
+    "note": "Crimson Rites has a 1.25% base chance before the henge selects drops."
+  },
+  {
+    "id": "thaumaturge:cultist_ranger",
+    "name": "Crimson Ranger",
+    "mod": "Thaumaturge",
+    "status": "eligible",
+    "drops": "Crimson Rites, Gold Nugget",
+    "aliases": "Crimson Cultist, Cultists",
+    "note": "Crimson Rites has a 1.25% base chance before the henge selects drops."
+  },
+  {
+    "id": "thaumaturge:cultist_ranger_captain",
+    "name": "Crimson Ranger Captain",
+    "mod": "Thaumaturge",
+    "status": "eligible",
+    "drops": "Crimson Rites, Gold Nugget",
+    "aliases": "Crimson Cultist, Cultists",
+    "note": "Crimson Rites has a 10% base chance before the henge selects drops."
+  },
+  {
+    "id": "minecraft:enderman",
+    "name": "Enderman",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Ender Pearl"
+  },
+  {
+    "id": "minecraft:evoker",
+    "name": "Evoker",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Totem of Undying, Emerald",
+    "aliases": "Totems of Undying",
+    "note": "Use a vanilla Evoker. The Archevoker is blocked."
+  },
+  {
+    "id": "minecraft:ghast",
+    "name": "Ghast",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Ghast Tear, Gunpowder"
+  },
+  {
+    "id": "aether:mimic",
+    "name": "Mimic (Aether)",
+    "mod": "The Aether",
+    "status": "eligible",
+    "drops": "Chest, Golden Dart, Enchanted Dart, Poison Dart",
+    "aliases": "Aether Mimic",
+    "note": "The Artifacts Mimic and the Shulker Mimic are blocked."
+  },
+  {
+    "id": "minecraft:shulker",
+    "name": "Shulker",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Shulker Shell",
+    "aliases": "Shulker Shells",
+    "note": "The Shulker Mimic is a separate, blocked mob."
+  },
+  {
+    "id": "minecraft:skeleton",
+    "name": "Skeleton",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Bone, Arrow",
+    "note": "A regular skeleton in a jar can also roll Apotheosis gems and unidentified gear."
+  },
+  {
+    "id": "minecraft:slime",
+    "name": "Slime",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Slimeball",
+    "aliases": "Slime Ball",
+    "note": "Only the smallest slimes drop slimeballs."
+  },
+  {
+    "id": "aether:valkyrie",
+    "name": "Valkyrie",
+    "mod": "The Aether",
+    "status": "eligible",
+    "drops": "Victory Medal",
+    "note": "A regular Valkyrie can supply medals. The Valkyrie Queen is blocked."
+  },
+  {
+    "id": "minecraft:witch",
+    "name": "Witch",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Redstone Dust, Glowstone Dust, Gunpowder, Sugar, Spider Eye"
+  },
+  {
+    "id": "minecraft:wither_skeleton",
+    "name": "Wither Skeleton",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Wither Skeleton Skull, Coal, Bone",
+    "note": "A skull has a 2.5% base chance before the henge selects drops."
+  },
+  {
+    "id": "minecraft:zombie",
+    "name": "Zombie",
+    "mod": "Minecraft",
+    "status": "eligible",
+    "drops": "Rotten Flesh, Iron Ingot, Carrot, Potato"
+  },
+  {
+    "id": "minecraft:chicken",
+    "name": "Chicken",
+    "mod": "Minecraft",
+    "status": "ordinary",
+    "drops": "Feather, Raw Chicken"
+  },
+  {
+    "id": "minecraft:cow",
+    "name": "Cow",
+    "mod": "Minecraft",
+    "status": "ordinary",
+    "drops": "Leather, Raw Beef"
+  },
+  {
+    "id": "minecraft:iron_golem",
+    "name": "Iron Golem",
+    "mod": "Minecraft",
+    "status": "ordinary",
+    "drops": "Iron Ingot, Poppy",
+    "aliases": "Iron Golems, Iron Ingots",
+    "note": "TNK specifically enables iron golem drops."
+  },
+  {
+    "id": "cataclysm:the_baby_leviathan",
+    "name": "The Baby Leviathan",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "ordinary",
+    "drops": "Abyssal Egg",
+    "aliases": "Baby Leviathan",
+    "note": "The adult Leviathan is blocked. The baby has a separate loot table."
+  },
+  {
+    "id": "cataclysm:amethyst_crab",
+    "name": "Amethyst Crab",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Amethyst Crab Meat, Amethyst Crab Shell"
+  },
+  {
+    "id": "legendary_monsters:ancient_guardian",
+    "name": "Ancient Guardian",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Anchor Handle",
+    "note": "The Monstrous Anchor requires a player kill."
+  },
+  {
+    "id": "cataclysm:aptrgangr",
+    "name": "Aptrgangr",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Strange Key, Black Steel Ingot, Black Steel Nugget"
+  },
+  {
+    "id": "legendary_monsters:beheaded_knight",
+    "name": "Beheaded Knight",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Metal Debris, Somber Key Blade"
+  },
+  {
+    "id": "alexscaves:brainiac",
+    "name": "Brainiac",
+    "mod": "Alex’s Caves",
+    "status": "excluded",
+    "drops": "Green Soylent, Rotten Flesh, Charred Remnant"
+  },
+  {
+    "id": "legendary_monsters:endersent",
+    "name": "Chorusent",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Chorus Crystal",
+    "aliases": "Endersent",
+    "note": "The Chorus Blade and Chorus Mask require a player kill."
+  },
+  {
+    "id": "cataclysm:clawdian",
+    "name": "Clawdian",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Lacrima",
+    "note": "The boss reward requires a player kill. The native Chitin Claw drop is unconfirmed."
+  },
+  {
+    "id": "cataclysm:coralssus",
+    "name": "Coralssus",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Coral Chunk"
+  },
+  {
+    "id": "legendary_monsters:dune_sentinel",
+    "name": "Dune Sentinel",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Crystal of Sandstorm"
+  },
+  {
+    "id": "minecraft:elder_guardian",
+    "name": "Elder Guardian",
+    "mod": "Minecraft",
+    "status": "excluded",
+    "drops": "Wet Sponge, Tide Armor Trim, Prismarine Shard, Prismarine Crystals",
+    "aliases": "Tide Armor Trim Smithing Template",
+    "note": "The Guardian Eye comes from the Valkyrie Queen."
+  },
+  {
+    "id": "cataclysm:ender_golem",
+    "name": "Ender Golem",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Void Core",
+    "note": "The Ender Guardian is a separate, blocked boss."
+  },
+  {
+    "id": "legendary_monsters:fractured_apostle",
+    "name": "Fractured Apostle",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Book, Paper"
+  },
+  {
+    "id": "legendary_monsters:frostbitten_golem",
+    "name": "Frostbitten Golem",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Frozen Rune",
+    "note": "The Frostbitten Shield and The Great Frost require a player kill."
+  },
+  {
+    "id": "legendary_monsters:hovering_hurricane",
+    "name": "Hovering Hurricane",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Cloud Rod",
+    "note": "The Axe of Lightning and Wand of Clouds require a player kill."
+  },
+  {
+    "id": "cataclysm:ignited_revenant",
+    "name": "Ignited Revenant",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Burning Ashes",
+    "note": "Ignis is a separate, blocked boss."
+  },
+  {
+    "id": "cataclysm:kobolediator",
+    "name": "Kobolediator",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Kobolediator Skull, Koboleton Bone, Ancient Metal Ingot"
+  },
+  {
+    "id": "legendary_monsters:lava_eater",
+    "name": "Lava Eater",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Lava Eater’s Skin",
+    "note": "The Fiery Jaw and Fiery Boots require a player kill."
+  },
+  {
+    "id": "witchery:lilith",
+    "name": "Lilith",
+    "mod": "Witchery",
+    "status": "excluded",
+    "note": "No ordinary item drops are listed for Lilith."
+  },
+  {
+    "id": "legendary_monsters:mossy_golem",
+    "name": "Mossy Golem",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Totem of Moss",
+    "note": "The Mossy Hammer and Mossy Chestplate require a player kill."
+  },
+  {
+    "id": "legendary_monsters:resurrected_knight",
+    "name": "Resurrected Knight",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Metal Debris, Somber Key Ring"
+  },
+  {
+    "id": "legendary_monsters:skeletosaurus",
+    "name": "Skeletosaurus",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Dinosaur Bone",
+    "note": "The Dinosaur Bone Club and Dinosaur Bone Shield require a player kill."
+  },
+  {
+    "id": "deeperdarker:stalker",
+    "name": "Stalker",
+    "mod": "Deeper and Darker",
+    "status": "excluded",
+    "drops": "Soul Crystal"
+  },
+  {
+    "id": "cataclysm:the_prowler",
+    "name": "The Prowler",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Redstone Dust, Iron Ingot"
+  },
+  {
+    "id": "alexscaves:tremorzilla",
+    "name": "Tremorzilla",
+    "mod": "Alex’s Caves",
+    "status": "excluded",
+    "drops": "Uranium, Uranium Shard"
+  },
+  {
+    "id": "cataclysm:wadjet",
+    "name": "Wadjet",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "excluded",
+    "drops": "Ancient Metal Ingot"
+  },
+  {
+    "id": "legendary_monsters:warped_fungussus",
+    "name": "Warped Fungussus",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Warped Mushroom Cap Part"
+  },
+  {
+    "id": "legendary_monsters:withered_abomination",
+    "name": "Withered Abomination",
+    "mod": "Legendary Monsters",
+    "status": "excluded",
+    "drops": "Withered Bone",
+    "note": "The Withered Scythe requires a player kill."
+  },
+  {
+    "id": "twilightforest:alpha_yeti",
+    "name": "Alpha Yeti",
+    "mod": "The Twilight Forest",
+    "status": "blocked"
+  },
+  {
+    "id": "irons_spellbooks:citadel_keeper",
+    "name": "Ancient Knight",
+    "mod": "Iron’s Spells ’n Spellbooks",
+    "status": "blocked",
+    "aliases": "Citadel Keeper"
+  },
+  {
+    "id": "cataclysm:ancient_remnant",
+    "name": "Ancient Remnant",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked",
+    "eye": "Evil Eye"
+  },
+  {
+    "id": "legendary_monsters:annihilation_pursuer",
+    "name": "Annihilation Pursuer",
+    "mod": "Legendary Monsters",
+    "status": "blocked"
+  },
+  {
+    "id": "irons_spellbooks:archevoker",
+    "name": "Archevoker",
+    "mod": "Iron’s Spells ’n Spellbooks",
+    "status": "blocked"
+  },
+  {
+    "id": "block_factorys_bosses:infernal_dragon",
+    "name": "Ashlord, the Infernal Dragon",
+    "mod": "Bosses’Rise",
+    "status": "blocked",
+    "aliases": "Block Factory’s Bosses"
+  },
+  {
+    "id": "witchery:baba_yaga",
+    "name": "Baba Yaga",
+    "mod": "Witchery",
+    "status": "blocked"
+  },
+  {
+    "id": "create_thaumaturgy:brass_colossus",
+    "name": "Brass Colossus",
+    "mod": "Create Thaumaturgy",
+    "status": "blocked"
+  },
+  {
+    "id": "legendary_monsters:cloud_golem",
+    "name": "Cumulonimbus",
+    "mod": "Legendary Monsters",
+    "status": "blocked",
+    "aliases": "Cloud Golem"
+  },
+  {
+    "id": "witchery:death",
+    "name": "Death",
+    "mod": "Witchery",
+    "status": "blocked"
+  },
+  {
+    "id": "irons_spellbooks:fire_boss",
+    "name": "Echo of Tyros, First Flamebearer",
+    "mod": "Iron’s Spells ’n Spellbooks",
+    "status": "blocked",
+    "aliases": "Fire Boss"
+  },
+  {
+    "id": "minecraft:ender_dragon",
+    "name": "Ender Dragon",
+    "mod": "Minecraft",
+    "status": "blocked"
+  },
+  {
+    "id": "cataclysm:ender_guardian",
+    "name": "Ender Guardian",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked"
+  },
+  {
+    "id": "deep_aether:eots_controller",
+    "name": "Eye of the Storm (controller)",
+    "mod": "Deep Aether",
+    "status": "blocked"
+  },
+  {
+    "id": "deep_aether:eots_segment",
+    "name": "Eye of the Storm (segment)",
+    "mod": "Deep Aether",
+    "status": "blocked"
+  },
+  {
+    "id": "mowziesmobs:ferrous_wroughtnaut",
+    "name": "Ferrous Wroughtnaut",
+    "mod": "Mowzie’s Mobs",
+    "status": "blocked",
+    "eye": "Corrupted Eye"
+  },
+  {
+    "id": "alexscaves:forsaken",
+    "name": "Forsaken",
+    "mod": "Alex’s Caves",
+    "status": "blocked"
+  },
+  {
+    "id": "mowziesmobs:frostmaw",
+    "name": "Frostmaw",
+    "mod": "Mowzie’s Mobs",
+    "status": "blocked"
+  },
+  {
+    "id": "witchery:gulg",
+    "name": "Gulg",
+    "mod": "Witchery",
+    "status": "blocked"
+  },
+  {
+    "id": "block_factorys_bosses:underworld_knight",
+    "name": "Helvar, the Underworld Knight",
+    "mod": "Bosses’Rise",
+    "status": "blocked",
+    "eye": "Undead Eye",
+    "aliases": "Block Factory’s Bosses"
+  },
+  {
+    "id": "witchery:horned_huntsman",
+    "name": "Horned Huntsman",
+    "mod": "Witchery",
+    "status": "blocked"
+  },
+  {
+    "id": "alexscaves:hullbreaker",
+    "name": "Hullbreaker",
+    "mod": "Alex’s Caves",
+    "status": "blocked"
+  },
+  {
+    "id": "twilightforest:hydra",
+    "name": "Hydra",
+    "mod": "The Twilight Forest",
+    "status": "blocked"
+  },
+  {
+    "id": "cataclysm:ignis",
+    "name": "Ignis",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked",
+    "eye": "Nether Eye"
+  },
+  {
+    "id": "hybrid_aquatic:karkinos",
+    "name": "Karkinos",
+    "mod": "Hybrid Aquatic",
+    "status": "blocked"
+  },
+  {
+    "id": "twilightforest:knight_phantom",
+    "name": "Knight Phantom",
+    "mod": "The Twilight Forest",
+    "status": "blocked",
+    "aliases": "Knight Phantoms"
+  },
+  {
+    "id": "archaion:last_of_deepslate",
+    "name": "Last of Deepslate",
+    "mod": "Archaion",
+    "status": "blocked",
+    "eye": "Magical Eye"
+  },
+  {
+    "id": "witchery:leonard",
+    "name": "Leonard",
+    "mod": "Witchery",
+    "status": "blocked"
+  },
+  {
+    "id": "alexscaves:luxtructosaurus",
+    "name": "Luxtructosaurus",
+    "mod": "Alex’s Caves",
+    "status": "blocked",
+    "eye": "Lost Eye"
+  },
+  {
+    "id": "alexscaves:magnetron",
+    "name": "Magnetron",
+    "mod": "Alex’s Caves",
+    "status": "blocked"
+  },
+  {
+    "id": "cataclysm:maledictus",
+    "name": "Maledictus",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked",
+    "eye": "Cursed Eye"
+  },
+  {
+    "id": "artifacts:mimic",
+    "name": "Mimic (Artifacts)",
+    "mod": "Artifacts",
+    "status": "blocked",
+    "aliases": "Artifacts Mimic"
+  },
+  {
+    "id": "twilightforest:minoshroom",
+    "name": "Minoshroom",
+    "mod": "The Twilight Forest",
+    "status": "blocked"
+  },
+  {
+    "id": "witchery:mog",
+    "name": "Mog",
+    "mod": "Witchery",
+    "status": "blocked"
+  },
+  {
+    "id": "twilightforest:naga",
+    "name": "Naga",
+    "mod": "The Twilight Forest",
+    "status": "blocked"
+  },
+  {
+    "id": "block_factorys_bosses:kraken",
+    "name": "Nerakyss, the Kraken",
+    "mod": "Bosses’Rise",
+    "status": "blocked",
+    "aliases": "Block Factory’s Bosses"
+  },
+  {
+    "id": "cataclysm:netherite_monstrosity",
+    "name": "Netherite Monstrosity",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked"
+  },
+  {
+    "id": "legendary_monsters:overgrown_colossus",
+    "name": "Overgrown Colossus",
+    "mod": "Legendary Monsters",
+    "status": "blocked",
+    "eye": "Rogue Eye",
+    "note": "The henge cannot produce a Nature Crystal from this boss."
+  },
+  {
+    "id": "legendary_monsters:posessed_paladin",
+    "name": "Possessed Paladin",
+    "mod": "Legendary Monsters",
+    "status": "blocked",
+    "eye": "Cryptic Eye"
+  },
+  {
+    "id": "tnkcore:sculk_goliath",
+    "name": "Sculk Goliath",
+    "mod": "TNK Workshop",
+    "status": "blocked"
+  },
+  {
+    "id": "cataclysm:scylla",
+    "name": "Scylla",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked"
+  },
+  {
+    "id": "hybrid_aquatic:shell_beast",
+    "name": "Shell Beast",
+    "mod": "Hybrid Aquatic",
+    "status": "blocked"
+  },
+  {
+    "id": "legendary_monsters:shulker_mimic",
+    "name": "Shulker Mimic",
+    "mod": "Legendary Monsters",
+    "status": "blocked"
+  },
+  {
+    "id": "block_factorys_bosses:sandworm",
+    "name": "Sirok, the Sandworm",
+    "mod": "Bosses’Rise",
+    "status": "blocked",
+    "eye": "Old Eye",
+    "aliases": "Block Factory’s Bosses"
+  },
+  {
+    "id": "block_factorys_bosses:yeti",
+    "name": "Skor, the Yeti",
+    "mod": "Bosses’Rise",
+    "status": "blocked",
+    "aliases": "Block Factory’s Bosses"
+  },
+  {
+    "id": "aether:slider",
+    "name": "Slider",
+    "mod": "The Aether",
+    "status": "blocked",
+    "aliases": "The Slider"
+  },
+  {
+    "id": "twilightforest:snow_queen",
+    "name": "Snow Queen",
+    "mod": "The Twilight Forest",
+    "status": "blocked",
+    "eye": "Cold Eye"
+  },
+  {
+    "id": "aether:sun_spirit",
+    "name": "Sun Spirit",
+    "mod": "The Aether",
+    "status": "blocked"
+  },
+  {
+    "id": "irons_spellbooks:dead_king",
+    "name": "The Dead King",
+    "mod": "Iron’s Spells ’n Spellbooks",
+    "status": "blocked"
+  },
+  {
+    "id": "cataclysm:the_harbinger",
+    "name": "The Harbinger",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked",
+    "eye": "Black Eye"
+  },
+  {
+    "id": "cataclysm:the_leviathan",
+    "name": "The Leviathan",
+    "mod": "L_Ender’s Cataclysm",
+    "status": "blocked",
+    "eye": "Exotic Eye"
+  },
+  {
+    "id": "legendary_monsters:the_obliterator",
+    "name": "The Obliterator",
+    "mod": "Legendary Monsters",
+    "status": "blocked"
+  },
+  {
+    "id": "mowziesmobs:sculptor",
+    "name": "Tongbi, the Sculptor",
+    "mod": "Mowzie’s Mobs",
+    "status": "blocked"
+  },
+  {
+    "id": "twilightforest:lich",
+    "name": "Twilight Lich",
+    "mod": "The Twilight Forest",
+    "status": "blocked"
+  },
+  {
+    "id": "mowziesmobs:umvuthi",
+    "name": "Umvuthi, the Sunbird",
+    "mod": "Mowzie’s Mobs",
+    "status": "blocked"
+  },
+  {
+    "id": "twilightforest:ur_ghast",
+    "name": "Ur-Ghast",
+    "mod": "The Twilight Forest",
+    "status": "blocked"
+  },
+  {
+    "id": "aether:valkyrie_queen",
+    "name": "Valkyrie Queen",
+    "mod": "The Aether",
+    "status": "blocked",
+    "eye": "Guardian Eye"
+  },
+  {
+    "id": "minecraft:warden",
+    "name": "Warden",
+    "mod": "Minecraft",
+    "status": "blocked"
+  },
+  {
+    "id": "ars_nouveau:wilden_boss",
+    "name": "Wilden Chimera",
+    "mod": "Ars Nouveau",
+    "status": "blocked",
+    "eye": "Witch Eye",
+    "aliases": "Wilden Boss"
+  },
+  {
+    "id": "minecraft:wither",
+    "name": "Wither",
+    "mod": "Minecraft",
+    "status": "blocked",
+    "eye": "Wither Eye",
+    "note": "The henge cannot produce Nether Stars from a Wither."
+  }
+]

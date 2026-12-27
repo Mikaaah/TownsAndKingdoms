@@ -54,6 +54,7 @@
     }
   ],
   "links": [
+    { "label": "Invaders and gems in Drygmy farms", "path": "guides/drygmy/#invaders" },
     { "label": "Loot and appraisal", "path": "loot/" },
     { "label": "Boss encounters", "path": "bosses/" },
     { "label": "Relics and Artifacts", "path": "guides/relics-and-artifacts/" },

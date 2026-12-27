@@ -1,0 +1,289 @@
+---
+import '../../styles/handbook-guide.css';
+import Layout from '../../layouts/Layout.astro';
+import QuestIcon from '../../components/QuestIcon.astro';
+import EyeIcon from '../../components/EyeIcon.astro';
+import { data, href } from '../../lib/data';
+import { RELEASE_1_2_1 } from '../../data/release';
+
+type Mob = {
+  id: string;
+  name: string;
+  mod: string;
+  status: 'blocked' | 'excluded' | 'eligible' | 'ordinary';
+  drops?: string;
+  aliases?: string;
+  note?: string;
+  eye?: string;
+};
+const mobs: Mob[] = data('drygmy');
+const eyes = data('end-eyes');
+const blocked = mobs.filter(mob => mob.status === 'blocked').length;
+const excluded = mobs.filter(mob => mob.status === 'excluded').length;
+const examples = ['minecraft:skeleton', 'minecraft:iron_golem', 'minecraft:elder_guardian', 'cataclysm:ender_golem', 'cataclysm:ignis'];
+const records = [
+  ...examples.map(id => mobs.find(mob => mob.id === id)!),
+  ...mobs.filter(mob => !examples.includes(mob.id)).sort((a, b) => a.name.localeCompare(b.name)),
+];
+// This is an encounter modifier shared by multiple species, so it has no entity registry ID.
+records.splice(1, 0, {
+  name: 'Invader or Elite', mod: 'Apotheosis', id: '', status: 'ordinary',
+  aliases: 'Apothic Invaders Elites Skeleton Invader miniboss Sigil of Malice',
+  note: 'Check the base species first. An Invader keeps those drops. You need to fight it for its special equipment.',
+});
+
+const { loot } = data('mechanics');
+const levels = loot.sections.find((s: {title: string}) => s.title === 'Ordinary rarity by level').rows
+  .filter((row: Record<string, string>) => parseInt(row['Character level']) <= 100);
+const highest = levels.at(-1);
+const topics = [
+  ['lookup', 'Mob lookup'], ['setup', 'Build a farm'], ['drops', 'Regular drops'],
+  ['invaders', 'Invaders & gems'], ['gear', 'Gear calculator'], ['help', 'Troubleshooting'],
+];
+---
+<Layout title="Drygmy farming" description="Check which TNK3 mobs fit in a Containment Jar, what Drygmies can farm, and how the captured mob’s level affects Unidentified Loot.">
+  <p class="eyebrow"><a href={href('tutorials/#magic')}>Build guides</a> / Ars Nouveau · TNK3 {RELEASE_1_2_1.version}</p>
+  <div class="guide-heading">
+    <QuestIcon name="drygmy" size={44} />
+    <h1>Drygmy farming</h1>
+  </div>
+  <p class="intro">A Drygmy Henge collects drops without killing the mob. A regular skeleton and a skeleton Invader can both give you bones and arrows. Only the regular skeleton can give you unidentified gear, even if both are level 100.</p>
+  <nav class="guide-jumps" aria-label="Drygmy farming sections">
+    {topics.map(([id, title]) => <a href={'#' + id}>{title}</a>)}
+  </nav>
+
+  <section id="lookup" aria-labelledby="lookup-title">
+    <h2 id="lookup-title">What can I farm?</h2>
+    <p>TNK3 blocks <strong>{blocked} entity IDs</strong> from both Containment Jars and Drygmy drops. Another <strong>{excluded} bosses and minibosses</strong> can have ordinary drops but never grant the henge’s bonus gear roll. The lookup covers both lists and a selection of common farm targets.</p>
+    <div class="filters" hidden>
+      <label>Mob, mod or drop
+        <input id="mob-query" type="search" placeholder="Try Blaze, Void Core or Nether Eye" autocomplete="off" spellcheck="false" aria-controls="mob-results" />
+      </label>
+      <label>Henge result
+        <select id="mob-filter" aria-controls="mob-results">
+          <option value="all">All results</option>
+          <option value="eligible">Gear eligible</option>
+          <option value="ordinary">Regular drops only</option>
+          <option value="excluded">Bosses without gear ({excluded})</option>
+          <option value="blocked">Blocked ({blocked})</option>
+          <option value="eye">Eye bosses ({eyes.length})</option>
+        </select>
+      </label>
+      <button id="clear-mobs" type="button">Reset</button>
+    </div>
+    <div class="table-wrap">
+      <table id="mob-results" aria-label="Drygmy farming by mob">
+        <thead><tr><th scope="col">Mob</th><th scope="col">Henge result</th><th scope="col">Drops and restrictions</th></tr></thead>
+        <tbody>
+          {records.map(mob => {
+            const eye = mob.eye && eyes.find((entry: {bossId: string}) => entry.bossId === mob.id);
+            return <tr data-status={mob.status} data-terms={[mob.id, mob.name, mob.mod, mob.aliases, mob.drops, mob.eye, eye?.bossName].filter(Boolean).join(' ')} data-eye={eye ? eye.id : undefined}>
+              <th scope="row"><strong>{mob.name}</strong><small>{mob.mod}</small></th>
+              <td><span class="result">{mob.status === 'blocked' ? 'Blocked' : mob.status === 'eligible' ? 'Gear eligible' : 'Regular drops only'}</span></td>
+              <td>
+                {mob.drops && <span>{mob.drops}</span>}
+                {mob.note && <span class="note">{mob.note}</span>}
+                {eye && <a class="eye" href={href(eye.url)}><EyeIcon eye={eye} size={20} />Fight for the {eye.name}</a>}
+                {mob.status === 'blocked' && !eye && !mob.note && 'Cannot be jarred or farmed.'}
+                {mob.status !== 'blocked' && !mob.drops && !mob.note && 'Check the mob’s own loot conditions.'}
+                {!mob.id && <a href="#invaders">See Invader rewards</a>}
+              </td>
+            </tr>;
+          })}
+        </tbody>
+      </table>
+      <p class="no-mobs" hidden>No matches here. Try a shorter name or reset the filter. An unlisted mob may still have its own restrictions.</p>
+    </div>
+    <div class="result-footer">
+      <span role="status" id="mob-count"></span>
+      <button id="toggle-mobs" type="button" aria-controls="mob-results" hidden>Show all</button>
+    </div>
+    <p class="subtle fine">Gear eligibility assumes a regular hostile mob with a saved level in a jar. Drops are examples from the pack’s loot tables. Individual mods can impose additional capture or drop conditions.</p>
+  </section>
+
+  <section id="setup" class="guide-section" aria-labelledby="setup-title">
+    <h2 id="setup-title">Build your first farm</h2>
+    <ol class="steps">
+      <li><img src={href('media/drygmy/drygmy_shard.png')} width="36" height="36" alt="" />
+        <div><h3>1. Make a Drygmy Charm</h3>
+        Give a wild Drygmy a Wilden Horn, Spike or Wing and collect its Drygmy Token. Press <kbd>R</kbd> over the Drygmy Charm in JEI for the Enchanting Apparatus recipe.</div></li>
+      <li><QuestIcon name="drygmy" size={36} />
+        <div><h3>2. Summon a worker</h3>
+        Use the charm on Mossy Cobblestone. Leave the space above it clear. Once the henge forms, place a chest directly against one side. Use more charms on the same henge to add workers.</div></li>
+      <li><img src={href('media/clipboard/items/ars_nouveau-source_jar.webp')} width="36" height="36" alt="" />
+        <div><h3>3. Supply Source</h3>
+        Keep a filled Source Jar within <strong>7 blocks</strong>. The workers share a progress bar. After 20 contributions the henge produces loot and needs <strong>1,000 Source</strong> to recharge. An <a href={href('guides/ars-nouveau/#source-farm')}>Agronomic Sourcelink beside crops</a> can keep the jar filled.</div></li>
+      <li><img src={href('media/drygmy/ritual_containment.png')} width="36" height="36" alt="" />
+        <div><h3>4. Capture a mob</h3>
+        Place an empty Containment Jar and isolate your target within <strong>3 blocks</strong> of a Ritual Brazier. Use a Tablet of Containment on the brazier, then right-click it with an empty hand. Place the filled jar within <strong>10 blocks</strong> of the henge.</div></li>
+    </ol>
+    <p class="guide-tip"><strong>To farm only your jars,</strong> sneak and right-click the henge with an unbound Dominion Wand. Look for <em>Only Using Containment Jars</em>. Repeat to include nearby live mobs again.</p>
+  </section>
+
+  <section id="drops" class="guide-section" aria-labelledby="drops-title">
+    <div class="guide-heading"><img src={href('media/drygmy/experience_gem.png')} width="30" height="30" alt="" /><h2 id="drops-title">Regular drops and experience</h2></div>
+    <p>Ars Nouveau rolls each eligible mob’s loot table using a simulated player, then picks stacks from the combined results. Blaze Rods, Wither Skeleton Skulls and Crimson Rites can pass a standard player-kill check. Your sword’s Looting level does not transfer to the henge.</p>
+    <p><strong>For one material,</strong> keep the farm focused. If you want Blaze Rods, isolate Blazes. For a wider mix, add different species. Variety increases the output target, but every extra drop competes for space in the selection.</p>
+    <p>The henge can also produce <strong>Ars Nouveau Experience Gems</strong>. No mob dies, so you get no TNK combat XP, quest kills or boss defeat credit. A henge never opens a dungeon chest or rolls its rewards.</p>
+    <h3>Why do I get a material but no boss weapon?</h3>
+    <p>The Ancient Guardian can supply an <strong>Anchor Handle</strong> from its own loot table. Its <strong>Monstrous Anchor</strong> comes from a separate <a href={href('loot/pools/#boss=legendary_monsters%3Aancient_guardian')}>boss equipment pool</a> that requires a real player kill. Likewise, Chorusent can supply a Chorus Crystal. Its <a href={href('loot/pools/#boss=legendary_monsters%3Aendersent')}>Chorus Blade and Chorus Mask</a> require a fight. The loot catalog lists this mob as Endersent.</p>
+    <p>All <a href={href('bosses/#eye-routes')}>16 End Remastered Eye bosses</a> are blocked. Vanilla Evokers still give Totems of Undying and Elder Guardians can give Wet Sponges. Neither supplies an Eye.</p>
+  </section>
+
+  <section id="invaders" class="guide-section" aria-labelledby="invaders-title">
+    <div class="guide-heading"><QuestIcon name="job_hunter" size={28} /><h2 id="invaders-title">Apotheosis Invaders and Elites</h2></div>
+    <p>Capture depends on the underlying species. TNK counts Invaders and Elites as minibosses for the gear roll, even when their species is normally eligible. An Invader’s equipped weapon, armor and attached rewards such as the Sigil of Malice stay out of the farm.</p>
+    <div class="table-wrap">
+      <table class="rates" aria-label="Differences between gem and gear rolls">
+        <thead><tr><th scope="col">Reward</th><th scope="col">Chance</th><th scope="col">When it rolls</th></tr></thead>
+        <tbody>
+          <tr><td>Apotheosis gem</td><td>0.5%</td><td>Per eligible monster loot table, before the henge picks stacks. A rolled gem can miss the final selection.</td></tr>
+          <tr><td>Extra Apotheosis gem</td><td>4%</td><td>Only on a real player kill. The henge skips this roll.</td></tr>
+          <tr><td>Unidentified equipment</td><td>0.5%</td><td>Once per completed henge cycle with at least one eligible capture. This roll is separate from the gem roll.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For a chance at both gems and gear, try a jarred regular skeleton. Shulkers, slimes and ghasts qualify for TNK gear, but Apotheosis skips them for the monster gem roll.</p>
+    <p class="fine"><a href={href('guides/apotheosis/')}>How to socket gems and upgrade their purity</a></p>
+  </section>
+
+  <section id="gear" class="guide-section" aria-labelledby="gear-title">
+    <div class="guide-heading"><img src={href('media/loot/tokens/unidentified_weapon.png')} width="30" height="30" alt="" /><h2 id="gear-title">Unidentified gear calculator</h2></div>
+    <p>With at least one eligible jar, each henge gets <strong>one 0.5% chance per completed cycle</strong>. On success it picks one eligible jar at random. The mob’s saved level sets the gear tier and rarity odds, capped at level 100. The henge’s current dimension determines the <a href={href('loot/pools/')}>equipment pool</a>.</p>
+    <p>A level 100 skeleton and a level 20 zombie give the henge two equally likely choices. Removing the zombie keeps the same drop chance and makes every successful roll use level 100. Nearby players’ levels have no effect.</p>
+    <div class="calculator" data-gear-chance="0.005">
+      <div class="settings">
+        <label>Captured mob level
+          <select id="mob-level" disabled>
+            {levels.map((row: Record<string, string>) => <option data-odds={JSON.stringify(row)} selected={row === highest}>{row['Character level']}</option>)}
+          </select>
+        </label>
+        <label>Completed cycles
+          <select id="cycles" disabled>
+            {[100, 200, 500, 1000, 5000, 10000, 25000, 50000, 100000].map(n => <option value={n} selected={n === 10000}>{n.toLocaleString('en-US')}</option>)}
+          </select>
+        </label>
+        <div class="estimate" aria-live="polite">
+          <span>Expected gear drops <strong id="expected-gear">50</strong></span>
+          <span>Expected Mythics <strong id="expected-mythics">1.5</strong></span>
+          <span>Chance of at least one Mythic <strong id="mythic-chance">77.69%</strong></span>
+        </div>
+      </div>
+      <div class="distribution">
+        <h3>Rarity when gear drops</h3>
+        {loot.rarities.map(({name, color}: {name: string; color: string}) => (
+          <div class="grade" data-grade={name}>
+            <span>{name}</span>
+            <span class="track" aria-hidden="true"><span style={{'--rarity': color, width: highest[name]}}></span></span>
+            <strong>{highest[name]}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="subtle fine">Assumes all eligible captures are in the selected level range and a valid gear pool is available. These are averages. Even after 200 cycles, the chance of getting no equipment is about 37%.</p>
+    <p>Mythic gear first becomes possible at level 51. At levels 91–100, 3% of successful rolls are Mythic, or roughly one per 6,667 cycles. Take your tokens to an <a href={href('loot/#identify')}>Identifier</a> to reveal the equipment and check its <a href={href('gear/#armory')}>set bonuses and other properties</a>.</p>
+  </section>
+
+  <section id="help" class="guide-section" aria-labelledby="help-title">
+    <h2 id="help-title">Troubleshooting</h2>
+    <details><summary>My farm worked once and stopped.</summary>
+      <p>Check for a redstone signal, which turns the henge off. Check the Source Jar’s level and distance, then free up space in the adjacent chest. Keep the farm loaded while you test it.</p></details>
+    <details><summary>How many items should I get per cycle?</summary>
+      <p>The henge starts with a target of 1 item. Add 2 per distinct mob type and 1 per mob for the first 5 mobs. Five Blazes give a target of 8. Five different species give a target of 16. The henge picks whole stacks, so the last stack can take you over the target. An empty loot roll can still leave you with nothing.</p></details>
+    <details><summary>I get ordinary drops but no unidentified gear.</summary>
+      <p>Start with a naturally spawned hostile showing a TNK level. A loose mob can supply regular drops, but the bonus needs a filled jar with a saved level. An Invader, Elite, boss or miniboss cannot provide that roll. Check the <a href="#lookup">mob lookup</a> for restrictions.</p></details>
+    <details><summary>The jar says “Drygmy Blacklisted”.</summary>
+      <p>The henge skips that mob’s drops and XP. An older jar or one obtained another way cannot bypass the restriction.</p></details>
+    <details><summary>Why are there no Experience Gems?</summary>
+      <p>Ars combines the eligible mobs’ XP, takes a quarter and rounds down. It needs at least 4 XP after that calculation, so a lone low-XP mob can produce items without gems. Add more mobs or another high-XP species.</p></details>
+    <details><summary>What if my mob is missing from the lookup?</summary>
+      <p>Check whether its mod allows capture and whether the item appears in its ordinary drops. For example, the Sculksaur is outside TNK’s blocked list and its own loot table includes Sculk Toxin, Echo Shards, Diamonds and Netherite Scrap. Capture is unconfirmed in game, so test a single jar before building around it.</p></details>
+    <details><summary>Do extra Drygmies or jars increase my gear chance?</summary>
+      <p>More workers help the same henge finish cycles faster. More eligible jars change which level it may use. A second supplied henge gets its own roll each time it completes a cycle.</p></details>
+  </section>
+  <p class="fine subtle">Based on the <a href={RELEASE_1_2_1.clientDownload}>TNK3 1.2.1 release</a>, Ars Nouveau 5.14.0, Apotheosis 8.9.0, TNK Progression 1.1.16 and Unidentified Loot 1.3.0.4. The lookup reflects configured rules and loot tables. Server overrides can change results.</p>
+</Layout>
+
+<script src="../../scripts/drygmy.js"></script>
+
+<style>
+  h1 { margin: 0; }
+  .intro { margin-bottom: 12px; }
+  section > p { max-width: 76ch; color: var(--muted); }
+  p strong, .steps strong { color: var(--text); }
+  img { image-rendering: pixelated; }
+  .fine { margin: 14px 0; font-size: 14px; }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 12px; margin: 18px 0 16px; }
+  label { display: grid; gap: 5px; font-size: 14px; font-weight: 550; color: var(--muted); }
+  input, select, button { font-size: 16px; font-weight: 400; line-height: 1.4; }
+  #mob-results th:first-child { width: 25%; }
+  #mob-results tbody th { background: none; border-top: 1px solid var(--border-soft); color: var(--text); letter-spacing: normal; text-transform: none; font-size: 15px; vertical-align: top; }
+  tbody th, td { padding: 14px 16px; }
+  #mob-results small, .note { display: block; font-weight: 400; color: var(--subtle); }
+  td span + .note { margin-top: 3px; }
+  .result { white-space: nowrap; font-weight: 600; color: var(--gold-text); }
+  [data-status="blocked"] .result { color: var(--accent); }
+  [data-status="eligible"] .result { color: var(--success); }
+  .eye { display: flex; width: fit-content; align-items: center; gap: 8px; }
+  .note + a { margin-top: 4px; display: flex; }
+  .no-mobs { padding: 18px; margin: 0; }
+  .result-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; color: var(--subtle); font-size: 14px; }
+  .result-footer button { font-size: 14px; }
+  .steps { padding: 0; list-style: none; max-width: 80ch; }
+  .steps li { display: grid; grid-template-columns: 36px 1fr; gap: 18px; margin: 22px 0; color: var(--muted); }
+  .steps h3 { margin: 0 0 4px; color: var(--text); }
+  .rates td:nth-child(2) { color: var(--gold-text); font-weight: 600; }
+  .table-wrap + p { margin-top: 16px; }
+  .calculator { display: grid; grid-template-columns: 1fr 1.2fr; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+  .settings, .distribution { padding: clamp(16px, 2vw, 28px); min-width: 0; display: grid; gap: 12px; }
+  .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; align-items: end; }
+  .estimate { grid-column: 1 / -1; display: grid; gap: 10px; color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .estimate span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .estimate strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .estimate span:last-child { padding-top: 10px; border-top: 1px solid var(--border); }
+  .estimate span:last-child strong { color: var(--gold-text); }
+  .distribution { border-left: 1px solid var(--border); gap: 7px; }
+  .distribution h3 { margin-bottom: 4px; font-size: 17px; }
+  .grade { display: grid; align-items: center; grid-template-columns: 6rem 1fr 3.5rem; gap: 8px; font-size: 14px; }
+  .grade strong { text-align: right; font-weight: 550; font-variant-numeric: tabular-nums; }
+  .track { height: 8px; background: var(--bg); border-radius: 2px; overflow: hidden; }
+  .track span { display: block; height: 100%; background: var(--rarity); }
+  :global([data-theme="light"]) .track span { background: color-mix(in srgb, var(--rarity) 63%, #201125); }
+  details { border-top: 1px solid var(--border-soft); }
+  summary { padding: 14px 0; font-weight: 550; }
+  details[open] > summary { color: var(--gold-text); margin: 0; }
+  details p { max-width: 74ch; color: var(--muted); }
+  #help { margin-bottom: 32px; }
+  @media (max-width: 1050px) {
+    .calculator { grid-template-columns: 1fr; }
+    .distribution { border-left: 0; border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 680px), (min-width: 801px) and (max-width: 965px) {
+    .filters { grid-template-columns: minmax(0, 1fr) auto; }
+    .filters label:first-child { grid-column: 1 / -1; }
+    .table-wrap table, .filters label, .filters select { min-width: 0; }
+    #mob-results, #mob-results tbody { display: block; }
+    #mob-results thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    #mob-results tbody tr { display: grid; padding: 14px; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; overflow-wrap: anywhere; }
+    #mob-results tbody tr + tr { border-top: 1px solid var(--border-soft); }
+    #mob-results tbody th, #mob-results td { padding: 0; border: 0; width: auto; }
+    #mob-results td:last-child { grid-column: 1 / -1; }
+    .result { font-size: 13px; }
+    .rates th, .rates td { padding: 10px 8px; }
+    .rates th { font-size: 11px; }
+    .rates td { overflow-wrap: anywhere; }
+    .steps li { gap: 12px; }
+  }
+  @media (max-width: 500px) {
+    .rates, .rates tbody { display: block; }
+    .rates thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .rates tr { display: grid; grid-template-columns: 1fr auto; padding: 14px; gap: 6px 12px; }
+    .rates tr + tr { border-top: 1px solid var(--border-soft); }
+    .rates td { border: 0; padding: 0; }
+    .rates td:first-child { font-weight: 600; }
+    .rates td:last-child { grid-column: 1 / -1; color: var(--muted); }
+  }
+  @media (max-width: 400px) {
+    #mob-results tbody tr { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

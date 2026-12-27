@@ -14,7 +14,7 @@ test('navigation exposes the feature, custom-mod and community routes',()=>{
  for(const page of ['features/','releases/','custom-mods/','servers/','guides/server-setup/','discord/','support/','faq/'])assert(links.has('/TownsAndKingdoms/'+page),page);
  const pagesByGroup = {
   Character: ['guides/epic-fight','weapons','loot','loot/affixes','mechanics'],
-  Practical: ['recipes','mods','custom-mods','tutorials','guides/player-shops'],
+  Practical: ['recipes','mods','custom-mods','tutorials','guides/drygmy','guides/player-shops'],
   World: ['bosses','dungeons','dimensions'],
   Tools: ['skills','gear'],
  };
