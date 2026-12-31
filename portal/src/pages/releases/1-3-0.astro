@@ -1,0 +1,97 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { RELEASE_LOG_PATH } from '../../data/release';
+import { href } from '../../lib/data';
+---
+<Layout title="1.3.0 · Integrated Modulair Powersuit" description="Full TNK3 1.3.0 changelog covering powered armor, AE2 recipe selection, Create automation, crops, loot, Curios and world upgrades.">
+  <a class="button release-back" href={href(RELEASE_LOG_PATH)}><Icon name="chevron-left" size={16} /> Back to Update Log</a>
+  <p class="eyebrow">Beyond the Forge · 1.3.0</p>
+  <h1 id="top">Integrated Modulair Powersuit</h1>
+  <p class="intro">Build a powered suit in Chapter V, then decide how to spend each piece’s limited capacity. Start with a Jetpack or build a Modular Power Claw and turn it into a weapon.</p>
+  <p>Minecraft 1.21.1 · NeoForge 21.1.267 · Java 21 on client and server</p>
+  <nav aria-label="In this update">
+    <a href="#upgrade">Before updating</a><a href="#armor">Powersuit</a><a href="#mods">Mod changes</a><a href="#factory">Factories</a><a href="#farming">Farming</a><a href="#loot">Equipment and loot</a><a href="#quests">Progression and fixes</a>
+  </nav>
+  <div class="prose notes">
+    <section id="upgrade">
+      <h2>Before updating an existing world</h2>
+      <ol>
+        <li><strong>Empty the two Cataclysm-only ring slots and any charm slots granted by belts.</strong> Check their cosmetic slots too. Leave room in your inventory before removing the belts. Overflow can drop on the ground.</li>
+        <li>Move valuables away from Crop Critters blocks. The mod’s items, blocks and entities can disappear when the world loads without it.</li>
+        <li>Stop the game and server. Back up the entire instance, including player data and the server’s <code>config/tnk/</code> cape records. Test a copy first if players still have items in affected slots.</li>
+        <li>Use matching client and server versions. Remove older copies of Workshop and any standalone TNK XP Bridge. Keep Thaumic Punchy on clients only. Restart fully so the new items register.</li>
+      </ol>
+      <p><strong>Backpack XP conversion.</strong> When a backpack tank ticks, every 20 mB of standard legacy XP becomes 1 mB of Create liquid XP. One mB now holds one XP point. Fractional balances stay with the tank. Already converted XP and external tanks keep their contents. Check fluid filters for <code>create_enchantment_industry:experience</code>. To undo conversion, restore the matching backup.</p>
+    </section>
+    <section id="armor">
+      <h2>Your first powered suit</h2>
+      <p>Search for <strong>Integrated Modular Armor</strong> in JEI. Beta 52 adds four Mk.I armor pieces, the Modular Power Claw, the Armor Tinker Station and the Power Station. The pack provides <strong>126 recipes</strong> across Chapters V–X, with 97 Mechanical Crafting layouts and 29 Sequenced Assemblies. There are 81 armor upgrades and four claw weapons.</p>
+      <ol>
+        <li>Start in Chapter V with the Armor Tinker Station. Leave a space three blocks wide, two high and one deep. Place it at the bottom center.</li>
+        <li>Press <strong>R in JEI</strong> on the piece or module. Use Mechanical Crafters or follow the assembly sequence. When a sequence repeats, send the same workpiece through again. The station’s Fabrication tab only handles inventory crafting, so a factory recipe can appear unavailable there.</li>
+        <li>Select the armor piece or claw at the station and install the finished upgrade. A Jetpack uses all four load points on an empty Mk.I chestplate. Hold Jump to thrust and Sneak to hover.</li>
+        <li>Charge equipment in an AE2 Charger or supply the Power Station with FE and use the held piece on it. A fitted Heel Dynamo or Kinetic Dynamo can recharge the suit while sprinting.</li>
+      </ol>
+      <p>Chapter VI adds the Ore Scanner and Mechanical Extendo-Grip. Chapter VII brings the Kinetic Vortex and Plasma Ripper. Chapter VIII adds the Arcane Conduit and Mana Bank. Chapter IX introduces the Quantum Beacon Linker and Void Membrane. Chapter X finishes with the Annihilation Beam and Angel Ring Wings.</p>
+      <p><strong>Empty your Void Bubble first.</strong> Crafting the Void Membrane consumes the bubble and any XP stored inside it.</p>
+    </section>
+    <section id="mods">
+      <h2>Mod changes</h2>
+      <ul>
+        <li><strong>Added Polymorphic Energistics 0.4.1.</strong> When two recipes use the same ingredients, select the intended output in AE2’s Crafting Terminal or Pattern Encoding Terminal.</li>
+        <li><strong>Alchemical Lasers 1.1.5 → 1.1.6.</strong> Improved placement above belts and depots and revised the housing and lens visuals.</li>
+        <li><strong>Thaumic Punchy 1.0.4 → 1.0.5.</strong> Updated held foci and restored sword swings after offhand scans.</li>
+        <li><strong>Workshop 1.1.20 → 1.1.22.</strong> XP pumps, magnets and cooking upgrades use Create Enchantment Industry liquid XP. Mending and tank tooltips use the same conversion. A Bottle o’ Enchanting transfers 10 mB. Workshop also improves steel production and discards invalid End dragon fireballs before they force chunk loads.</li>
+        <li><strong>Fancy Tab Sections 6.2.1 → 7.0.</strong> Updated the creative inventory library for the powersuit equipment tab.</li>
+        <li><strong>Removed Crop Critters</strong> and its farming overrides. Critters and Companions stays in the pack.</li>
+      </ul>
+    </section>
+    <section id="factory">
+      <h2>Factory changes</h2>
+      <p><strong>Steel.</strong> Both Immersive Engineering blast furnaces process recipes five times faster at the same fuel cost per ingot. Powered preheaters can draw up to five times as much FE per tick. Feed iron and fuel into any face of a formed Crude Blast Furnace. Extract steel from the front and slag from the back. Mechanical Arms can feed an input funnel and collect from a depot under an output funnel.</p>
+      <p><strong>Electron Tubes.</strong> Either ingredient can sit on the belt or depot. Give the other to the Deployer. The standard tube uses an Iron Sheet and Polished Rose Quartz. The spectral version uses an Empty Tube and Polished Spectral Ruby. Existing lines keep their recipes.</p>
+      <p><strong>Shipyard.</strong> Compact rectangular layouts cover 35 parts where their source recipes are available. Old grids keep their original yields. Search <code>#tnk_shipyard</code> for parts or <code>#tnk_batches</code> for prepared batches. JEI hides duplicate grids, incomplete routes and old save conversions. Marked legacy batches can still be recovered manually. Ordinary unfinished Precision Mechanisms stay in their assembly line.</p>
+      <p><strong>Blaze Rods.</strong> Press five Blaze Powder in a Basin, then apply a reusable Rod Mold with a Deployer. Cut a Plate Mold with a Mechanical Saw to make the Rod Mold. The missing housing batch is also restored.</p>
+      <p><strong>Siliceous Compound.</strong> Heated mixing takes 20 recipe ticks for one, 30 for two, 40 for four or 50 for eight. Each unit still costs one sand and one Certus Quartz Dust.</p>
+    </section>
+    <section id="farming">
+      <h2>Crops, cloches and biofuel</h2>
+      <ul>
+        <li>Crop tags cover 85 harvest families. Equivalent corn, coffee, grains and vegetables work across more recipes. Seeds stay separate from harvests. Packing, seed returns and wine varieties keep their original identities.</li>
+        <li>Whole corn gives popcorn in a furnace and grilled corn in a smoker or on a campfire. Only whole cabbages can be cut into leaves.</li>
+        <li>Whole corn and raw coffee beans join the fermentable crops for Create Diesel Generators. With bone meal, basin fermentation makes 200 mB of ethanol and bulk fermentation makes 400 mB.</li>
+        <li>Garden Cloche recipes that take dirt can use Aether Dirt for a 10% shorter cycle or Rich Soil for a 20% shorter cycle. Wheat takes 640, 576 or 512 ticks respectively. Specialized soils such as sand, soul sand and end stone stay unchanged.</li>
+      </ul>
+    </section>
+    <section id="loot">
+      <h2>Curios and Unidentified Loot</h2>
+      <ul>
+        <li>Equip four rings in shared slots and two necklaces. The Ring of Grudged keeps its critical damage bonus. Create and Thaumaturge goggles work in functional Curio slots.</li>
+        <li>Kinetic and Hunting Belts still start with one or two charm slots. Each belt now grants at most five extra slots, depending on quality.</li>
+        <li>Eligible loot rolls increased by <strong>15% relative</strong>. Normal hostile mobs went from 2% to 2.3%, eligible Drygmy cycles from 0.5% to 0.575% and ordinary chests from 7% to 8.05%. Rarity weights and guaranteed boss rolls stay the same.</li>
+        <li>Identification can yield 24 more accessories, with 19 from Reliquified Ars Nouveau and five from Reliquified L’Ender’s Cataclysm.</li>
+        <li>Special Apotheosis invader and elite prizes require player kill credit. Unattended environmental farms can lose those rewards. Ordinary drops are unaffected.</li>
+      </ul>
+    </section>
+    <section id="quests">
+      <h2>Progression and other fixes</h2>
+      <ul>
+        <li>Chapters II–IX ask for 32 of each chapter’s mechanism. The tasks keep your items and existing quest IDs.</li>
+        <li>Arcane and Eclipse Mechanisms each take two assembly passes. Budget 800 mB of Dragon’s Breath per Arcane Mechanism and 400 mB of Uncommon Ink per Eclipse Mechanism.</li>
+        <li>Chapter IX accepts a regular three-minute Night Vision bottle. The separate checkmark remains. Quest text, tooltips and Ponder guidance reflect the changes.</li>
+        <li>Sophisticated Storage wood variants appear in JEI and creative tabs again. Higher-rank scrolls remain accessible through linked recipes. The Technomancy upgrade orb has its missing power definition, and singleplayer scroll binding matches servers.</li>
+        <li>The Acropolis can generate in six additional ocean biomes. Only newly generated terrain is affected.</li>
+      </ul>
+      <a href="#top">Back to top ↑</a>
+    </section>
+  </div>
+</Layout>
+<style>
+  .release-back{margin-bottom:1.5rem}
+  nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:1.5rem 0}
+  .notes{max-width:79ch;overflow-wrap:anywhere}
+  section{scroll-margin-top:6rem;margin-bottom:2rem}
+  #upgrade{border-left:3px solid #a85571;padding:.1rem 0 .1rem 1.25rem}
+  .notes li{margin-block:.5rem}
+</style>
